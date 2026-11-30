@@ -50,6 +50,7 @@ b,strong{font-weight:600}
 .sec{padding-top:var(--sec);padding-bottom:var(--sec)}
 .sec-top{padding-top:0}
 .band{background:var(--bg)}
+section[id],footer[id]{scroll-margin-top:56px}
 .eyebrow{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.02em;color:var(--sub)}
 .h2{margin:0;font-family:var(--display);font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-0.022em}
 .group-h{margin:64px 0 18px;font-size:17px;font-weight:600}
@@ -263,6 +264,7 @@ b,strong{font-weight:600}
   .role{gap:10px;padding:28px var(--inset)}
   .what{flex-basis:300px}
   .what h3{font-size:20px}
+  .bul.sub li:nth-child(n+2){display:none}   /* the phone shows each role's first line, as v3 does */
   .cell{--inset:20px}
   #experience .pair{gap:36px;padding-top:36px}
   .pair{gap:56px}
