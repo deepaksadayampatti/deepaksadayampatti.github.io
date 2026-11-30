@@ -15,7 +15,8 @@
     "alumni_of": [
       "George Mason University",
       "Anna University"
-    ]
+    ],
+    "resume": ""
   },
   "roles": [
     {
@@ -119,19 +120,23 @@
   "writing": [
     [
       "FIFA: Ronaldo vs Messi",
-      "Towards Data Science"
+      "Towards Data Science",
+      ""
     ],
     [
       "The Pythagorean Theorem in Sports",
-      "Medium"
+      "Medium",
+      ""
     ],
     [
       "Cracking the Code: Unraveling Cognitive Bias in Decision Making",
-      "LinkedIn article"
+      "LinkedIn article",
+      ""
     ],
     [
       "The 2010 Abu Dhabi Grand Prix, read as a decision problem",
-      "LinkedIn post"
+      "LinkedIn post",
+      ""
     ]
   ],
   "skills": [
@@ -1062,5 +1067,7 @@
         "referral-alerts"
       ]
     }
-  ]
+  ],
+  "_resume": "person.resume: the resume PDF's path under src/assets/ (for example resume.pdf). Empty until Deepak picks the file; the buttons then stay placeholders.",
+  "_writing": "writing: [title, where, url]. A url makes the row a link; empty leaves it as text."
 }

@@ -31,7 +31,8 @@ BUDGET = 50 * 1024
 READ_ATTRS = ("alt", "aria-label", "title")
 _PROFILE = json.loads((ROOT / "src" / "data" / "profile.json").read_text())
 _CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
-OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"]}
+# His own links, from the one data file: his email and LinkedIn, and any writing he links to.
+OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"]} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
 
 
 class Page(HTMLParser):

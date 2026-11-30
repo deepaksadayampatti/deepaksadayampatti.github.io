@@ -35,6 +35,12 @@ That builds `src/` into `site/` (ignored by git), prints each page's weight, and
 
 The card, the page, the sitemap entry and the "Eight projects" count all follow from that entry. No HTML to write.
 
+## Links
+
+- **Email** is a plain `mailto:`, so it opens the visitor's default mail app.
+- **Resume** downloads a PDF once `person.resume` in `profile.json` names a file in `src/assets/` (for example `resume.pdf`); the download is named after him. Until then the buttons are marked placeholders (`data-todo`). A PDF is a document file, so it also needs one line in `scripts/private-allowlist.txt`, with Deepak's yes to that exact file.
+- **Writing**: give a row a third item, its address, and it becomes a link with a chevron. The site checks let an outside link through only when it is one of his own in `profile.json`.
+
 ## Findability
 
 Every page has its own title, description, canonical address, Open Graph tags and a summary card. The home page carries `Person` JSON-LD. `site.launched` in `profile.json` is the one switch: while it is `false`, every page says `noindex` and `robots.txt` disallows everything; at launch, set it to `true` (Deepak's yes) and the pages become indexable and `robots.txt` points to the sitemap.

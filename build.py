@@ -57,13 +57,22 @@ def icon(name, size=18):
 
 
 # ---- drawn parts --------------------------------------------------------------------------------------------------
-def pill(kind, label, href, style, todo=False):
-    return '<a class="btn btn-%s" href="%s"%s>%s%s</a>' % (
-        style, href, ' data-todo="resume"' if todo else "", icon(kind, 17), label)
+def pill(kind, label, href, style):
+    return '<a class="btn btn-%s" href="%s">%s%s</a>' % (style, href, icon(kind, 17), label)
 
 
-def pills_part(email=True):
-    out = [pill("resume", "Resume", "#", "solid", todo=True)]
+RESUME = CONTACT.get("resume") and (SRC / "assets" / CONTACT["resume"]).exists() and CONTACT["resume"]
+
+
+def resume_attrs(root):
+    """The resume link: a download of the PDF in src/assets/ once Deepak has picked it, a marked placeholder before."""
+    if not RESUME:
+        return 'href="#" data-todo="resume"'
+    return 'href="%sassets/%s" download="%s Resume.pdf" type="application/pdf"' % (root, RESUME, CONTACT["name"])
+
+
+def pills_part(root, email=True):
+    out = ['<a class="btn btn-solid" %s>%sResume</a>' % (resume_attrs(root), icon("resume", 17))]
     if email:
         out.append(pill("email", "Email", "mailto:" + CONTACT["email"], "ghost"))
     out.append(pill("linkedin", "LinkedIn", CONTACT["linkedin"], "ghost"))
@@ -101,9 +110,15 @@ def roles_part(root):
 
 
 def rows_part(key, tile=False):
+    """A Settings-style list. A row with a url (the third item) is a link with a chevron; the others are text."""
     t = '<span class="row-tile">%s</span>' % icon("doc", 17) if tile else ""
-    return '<ul class="cell rows%s">%s</ul>' % (" rows-icon" if tile else "", "".join(
-        '<li class="row">%s<span class="row-main"><b>%s</b><span>%s</span></span></li>' % (t, a, b) for a, b in PROFILE[key]))
+    rows = []
+    for a, b, *url in PROFILE[key]:
+        inner = '%s<span class="row-main"><b>%s</b><span>%s</span></span>' % (t, a, b)
+        if url and url[0]:
+            inner = '<a class="row-link" href="%s">%s%s</a>' % (E(url[0]), inner, CHEV)
+        rows.append('<li class="row%s">%s</li>' % (" row-go" if url and url[0] else "", inner))
+    return '<ul class="cell rows%s">%s</ul>' % (" rows-icon" if tile else "", "".join(rows))
 
 
 def skills_part():
@@ -234,7 +249,7 @@ def render(text, settings, depth=0):
     drawn = {"work-cards": lambda: cards_part("work", root), "side-cards": lambda: cards_part("side", root),
              "roles": lambda: roles_part(root), "education": lambda: rows_part("education"),
              "recognition": lambda: rows_part("recognition"), "writing": lambda: rows_part("writing", tile=True),
-             "skills": skills_part, "pills": pills_part, "pills-contact": lambda: pills_part(email=False)}
+             "skills": skills_part, "pills": lambda: pills_part(root), "pills-contact": lambda: pills_part(root, email=False)}
 
     def include(m):
         name = m.group(1)
@@ -279,7 +294,7 @@ def build():
             "title": E(meta["title"]), "description": E(meta["description"]),
             "head_meta": head_meta(rel, meta), "body_class": meta.get("body", ""),
             "name": CONTACT["name"], "email": CONTACT["email"], "chev": CHEV,
-            "icon_email": icon("email", 17), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
+            "icon_email": icon("email", 17), "resume_attrs": resume_attrs(root), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
         }
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
