@@ -1,0 +1,6 @@
+# Paths the privacy scan lets through for one named kind, and why. One rule per line:
+#   <path glob> <kind> [kind…]   # reason
+# Kinds: key privkey ssn masked-ssn ein digits account uuid notion-id email document.
+# Never for schema/ or fixtures/ (scanned strictly), and never for words from the private list.
+# Add a rule only in the PR that needs it, with its reason. (Same format as lifeos scripts/private-allowlist.txt.)
+design/screenshots/*.png document   # Pictures of this site's own pages for pull requests; the pages show sample data and [bracketed] placeholders only
