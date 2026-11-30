@@ -7,7 +7,8 @@
 #     LIFEOS_PRIVATE_PATTERNS=<file> uses that one file only (tests). LIFEOS_SHAPES_ONLY=1 skips words (CI).
 #  2. Shapes, no list needed: keys and tokens, private key blocks, SSN, masked SSN, EIN, long digit runs,
 #     account numbers, real-looking email addresses, UUID and Notion ids, document files (pdf, heic, png…).
-# The path allowlist (scripts/private-allowlist.txt) never applies to schema/ or fixtures/, and never to words.
+# The path allowlist (scripts/private-allowlist.txt) never applies to schema/ or fixtures/, and never to words,
+# except a name written there as "@name <exact name>" with Deepak's yes: that exact name passes, nothing else.
 #   check-private.sh             added lines and files of the staged diff   (pre-commit hook)
 #   check-private.sh --msg FILE  a commit message                           (commit-msg hook)
 #   check-private.sh --all       every tracked file as it is now            (before every PR; CI)
@@ -150,8 +151,12 @@ hits=$(
   done
   # Words from the private list: never allowlisted.
   # One pass to name each hit's place (the public data has thousands of hits; a sed per hit took minutes).
+  # Names Deepak said yes to showing ("@name <exact name>" lines in the allowlist) are blanked first, exactly as
+  # written, so the name passes and every other use of a listed word is still caught.
   if [ -s "$LIST" ]; then
-    cut -f2- "$WORK" | grep -n -i -F -f "$LIST" | cut -d: -f1 |
+    names=$(sed -n 's/^@name[[:space:]]\{1,\}\([^#]*[^#[:space:]]\).*/\1/p' "$ALLOW" 2>/dev/null)
+    cut -f2- "$WORK" | NAMES="$names" perl -pe 'BEGIN { @n = grep { length } split /\n/, $ENV{NAMES} } for my $n (@n) { s/\Q$n\E/ /g }' |
+      grep -n -i -F -f "$LIST" | cut -d: -f1 |
       awk -F'\t' -v ok="$PUBLIC_OK" 'NR == FNR { want[$1]; next }
         (FNR in want) && index(ok, "|" $1 "|") == 0 { print $1 " (line " FNR " of the scan): word from the private list" }' - "$WORK"
   fi

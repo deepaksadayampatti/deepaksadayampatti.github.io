@@ -3,4 +3,15 @@
 # Kinds: key privkey ssn masked-ssn ein digits account uuid notion-id email document.
 # Never for schema/ or fixtures/ (scanned strictly), and never for words from the private list.
 # Add a rule only in the PR that needs it, with its reason. (Same format as lifeos scripts/private-allowlist.txt.)
+# "@name <exact name>" lets that one name, exactly as written, through the private word list; never a part of it.
 design/screenshots/*.png document   # Pictures of this site's own pages for pull requests; the pages show sample data and [bracketed] placeholders only
+src/data/contact.json email   # His own contact email, shown on the site with his yes (Nov 30); the one place it is written
+design/v3/project/*.html email   # The approved v3 design, which shows his contact email
+design/v3/gen/gen.py email   # The approved v3 design's generator, which holds his contact email
+design/v3/gen/*.png document   # Pictures of the approved v3 design, for comparison
+@name TheMathCompany   # His employer, named on the site with his yes (Nov 30)
+@name George Mason University   # His employer and school, named on the site with his yes (Nov 30)
+@name Deepak Sadayampatti   # His full name, shown on the site as on his resume and LinkedIn, with his yes (Nov 30)
+@name deepaksadayampatti@gmail.com   # His contact email, shown on the site with his yes (Nov 30)
+@name linkedin.com/in/deepak-sadayampatti   # His LinkedIn address, linked from the site with his yes (Nov 30)
+scripts/private-allowlist.txt email   # The @name line below that lets his contact email through

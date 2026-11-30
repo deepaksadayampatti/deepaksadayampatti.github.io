@@ -83,6 +83,21 @@ with tempfile.TemporaryDirectory() as t:
     git("add", "-A")
     code, err = scan(repo, {"LIFEOS_PRIVATE_PATTERNS": str(words)})
     expect("the privacy scan goes red on a word from the private list", code == 1 and "private list" in err and word not in err)
+    # A name with Deepak's yes ("@name" in the allowlist) passes exactly as written; the bare word still goes red.
+    name = "The" + word.capitalize() + "Company"
+    with open(repo / "scripts" / "private-allowlist.txt", "a") as f:
+        f.write("@name %s   # made up\n" % name)
+    (repo / "page.html").write_text("<p>Sample %s</p>\n" % name)
+    git("add", "-A")
+    code, _ = scan(repo, {"LIFEOS_PRIVATE_PATTERNS": str(words)})
+    expect("an exact @name passes the private list", code == 0)
+    (repo / "page.html").write_text("<p>Sample %s and %s</p>\n" % (name, word))
+    git("add", "-A")
+    code, _ = scan(repo, {"LIFEOS_PRIVATE_PATTERNS": str(words)})
+    expect("the bare word beside an @name still goes red", code == 1)
+
+    code, err = plant_in_site(tmp, '<p><a href="mailto:someone@example.%s">Sample</a></p>' % "com")
+    expect("a mailto to any other address goes red", code == 1 and "leaves the site" in err)
 
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
