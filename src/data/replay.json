@@ -1,15 +1,101 @@
 {
   "about": "One recorded Life OS run on sample data, as in mockup v2. Made-up text only; values in [brackets] wait for Deepak's word. Step 4 of the plan replaces this with a fixtures run.",
-  "lanes": ["Me", "Agent", "Checks", "Second model"],
-  "steps": [
-    {"name": "Brief", "lane": 0, "title": "I write the brief.", "line": "One sentence of what is needed and why. The agent reads the rulebook before anything else.", "log": "brief > \"Add a weekly summary to the Admin part.\"", "time": "[time]", "model": "None", "cost": "None"},
-    {"name": "Plan", "lane": 1, "title": "The agent plans, sized to the work.", "line": "Three steps and one pull request. Small, so it does not need my yes; a large plan would stop here and wait.", "log": "plan > 3 steps, 1 pull request, size S", "time": "[time]", "model": "[larger]", "cost": "[cost]"},
-    {"name": "Build", "lane": 1, "title": "It builds with tools, in small steps.", "line": "It read four files, wrote two and ran the tests before opening the pull request.", "log": "tools > read 4, wrote 2, tests 18 passed", "time": "[time]", "model": "[larger]", "cost": "[cost]"},
-    {"name": "Stopped", "lane": 2, "title": "A check stops the change.", "line": "A word that is not on the allow-list sat in a test file. We planted it for this recording. Nothing merges while a check is red.", "log": "scan > stopped: 1 word not on the allow-list, tests/sample.txt line 12", "time": "[time]", "model": "None", "cost": "None"},
-    {"name": "Fix", "lane": 1, "title": "The agent reads the failure and fixes it.", "line": "It swapped the word for sample text and ran the checks again. I was not needed.", "log": "fix > replaced with sample text, scan passed", "time": "[time]", "model": "[larger]", "cost": "[cost]"},
-    {"name": "Second read", "lane": 3, "title": "A smaller model reviews the diff.", "line": "A fresh reader with no stake in the work. No serious findings; one small one, taken.", "log": "review > 0 serious, 1 small, taken", "time": "[time]", "model": "[smaller]", "cost": "[cost]"},
-    {"name": "Merge", "lane": 0, "title": "Every check passed. It merges.", "line": "The brief, the plan, the review and the reasoning are kept word for word, so I can read later why it did what it did.", "log": "gate > all checks passed, merged, record saved", "time": "[total]", "model": "Two", "cost": "[total]"}
+  "lanes": [
+    "Me",
+    "Agent",
+    "Checks",
+    "Second model"
   ],
-  "start": 3,
-  "evals": {"total": 30, "failed_placeholder": [6, 13, 21, 27]}
+  "steps": [
+    {
+      "name": "Brief",
+      "lane": 0,
+      "title": "I write the brief.",
+      "line": "One sentence of what is needed and why. The agent reads the rulebook before anything else.",
+      "log": "brief > \"Add a weekly summary to the Admin part.\"",
+      "time": "[time]",
+      "model": "None",
+      "cost": "None"
+    },
+    {
+      "name": "Plan",
+      "lane": 1,
+      "title": "The agent plans, sized to the work.",
+      "line": "Size M, so it writes a plan and stops there. Nothing is built before my yes.",
+      "log": "plan > 3 steps, 1 pull request, size M",
+      "time": "[time]",
+      "model": "[larger]",
+      "cost": "[cost]"
+    },
+    {
+      "name": "Review",
+      "lane": 3,
+      "title": "Smaller models read the plan.",
+      "line": "Fresh readers with no stake in the work. Their review is a comment, never an approval; the agent checks each finding.",
+      "log": "review > 0 serious, 1 small, taken",
+      "time": "[time]",
+      "model": "[smaller]",
+      "cost": "[cost]"
+    },
+    {
+      "name": "Yes",
+      "lane": 0,
+      "title": "I read the plan and say yes.",
+      "line": "The plan, the review and what changed because of it, in one place.",
+      "log": "plan > yes",
+      "time": "[time]",
+      "model": "None",
+      "cost": "None"
+    },
+    {
+      "name": "Build",
+      "lane": 1,
+      "title": "It builds with tools, in small steps.",
+      "line": "It read four files, wrote two and ran the tests before opening the pull request.",
+      "log": "tools > read 4, wrote 2, tests 18 passed",
+      "time": "[time]",
+      "model": "[larger]",
+      "cost": "[cost]"
+    },
+    {
+      "name": "Stopped",
+      "lane": 2,
+      "title": "A check stops the change.",
+      "line": "A word that is not on the allow-list sat in a test file. We planted it for this recording. Nothing merges while a check is red: by rule, and by a hook on the Mac.",
+      "log": "scan > stopped: 1 word not on the allow-list, tests/sample.txt line 12",
+      "time": "[time]",
+      "model": "None",
+      "cost": "None"
+    },
+    {
+      "name": "Fix",
+      "lane": 1,
+      "title": "The agent reads the failure and fixes it.",
+      "line": "It swapped the word for sample text and ran the checks again. I was not needed.",
+      "log": "fix > replaced with sample text, scan passed",
+      "time": "[time]",
+      "model": "[larger]",
+      "cost": "[cost]"
+    },
+    {
+      "name": "Merge",
+      "lane": 1,
+      "title": "Every check passed. It merges.",
+      "line": "Leo, my lead agent, merges on green. The brief, the plan, the review and the reasoning are kept word for word, so I can read later why it did what it did.",
+      "log": "gate > 6 of 6 passed, merged, record saved",
+      "time": "[total]",
+      "model": "Two",
+      "cost": "[total]"
+    }
+  ],
+  "start": 5,
+  "evals": {
+    "total": 30,
+    "failed_placeholder": [
+      6,
+      13,
+      21,
+      27
+    ]
+  }
 }

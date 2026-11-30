@@ -58,10 +58,59 @@ def minify_css(text):
     text = re.sub(r"\s+", " ", text)
     text = re.sub(r" ?([{};,>]) ?", r"\1", text)
     text = re.sub(r"([^\d]): ", r"\1:", text)
+    text = re.sub(r"([:\s(,-])0\.(\d)", r"\1.\2", text)
+    text = re.sub(r"#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3\b", r"#\1\2\3", text)
+    # Short names for the custom properties: they are read only inside this stylesheet.
+    names = sorted(set(re.findall(r"--([a-z][\w-]*)", text)), key=lambda n: -text.count("--" + n))
+    short = {}
+    for i, n in enumerate(names):
+        short[n] = "".join("abcdefghijklmnopqrstuvwxyz"[k] for k in ([i] if i < 26 else [i // 26 - 1, i % 26]))
+    text = re.sub(r"--([a-z][\w-]*)", lambda m: "--" + short[m.group(1)], text)
     return text.replace(";}", "}").strip() + "\n"
 
 
-DRAWN = {"replay": replay_part, "evaldots": eval_dots_part}
+def minify_html(text):
+    """Drop the line breaks and indents between tags; nothing inside a tag or its text changes."""
+    return re.sub(r">\s*\n\s*<", "><", text)
+
+
+def loop_data():
+    return json.loads((SRC / "data" / "loop.json").read_text())
+
+
+def loop_part():
+    """The whole loop as one ordered list. Wide screens draw it as a racetrack: stages 1-7 along the top,
+    8-14 back along the bottom. Narrow screens read it top to bottom."""
+    data = loop_data()
+    stages = [(ph["name"], s) for ph in data["phases"] for s in ph["stages"]]
+    half = (len(stages) + 1) // 2
+    out = ['<div class="loop-wrap"><ol class="loop">']
+    for n, (phase, s) in enumerate(stages):
+        row, col = (1, n + 1) if n < half else (2, len(stages) - n)
+        out.append('<li class="%s" style="grid-area:%d/%d"><i></i><div><small>%02d · %s · %s</small>'
+                   '<b>%s</b><span>%s</span></div></li>'
+                   % ("stop" + (" gap" if s.get("gap") else "") + (" back" if row == 2 else ""), row, col, n + 1, E(phase), E(s["who"]),
+                      E(s["name"]), E(s["line"])))
+    out.append('</ol></div><p class="loop-gap"><i></i>%s</p>' % E(data["gap"]))
+    return "\n".join(out)
+
+
+def loop_small_part():
+    data = loop_data()
+    items = "".join('<li><b>%s</b><span>%s</span></li>' % (E(ph["name"]), E(" · ".join(s["name"] for s in ph["stages"])))
+                    for ph in data["phases"])
+    return '<ol class="loop-small">%s</ol>' % items
+
+
+def walk_part():
+    rows = "".join('<li><small>%02d · %s · %s</small><p>%s</p><code>%s</code></li>'
+                   % (n + 1, E(w["step"]), E(w["who"]), E(w["text"]), E(w["record"]))
+                   for n, w in enumerate(loop_data()["walk"]))
+    return '<ol class="walk">%s</ol>' % rows
+
+
+DRAWN = {"replay": replay_part, "evaldots": eval_dots_part, "loop": loop_part,
+         "loopsmall": loop_small_part, "walk": walk_part}
 
 
 def render(text, settings, depth=0):
@@ -104,7 +153,7 @@ def build():
         }
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(render(body, settings))
+        dest.write_text(minify_html(render(body, settings)))
         print("built", dest.relative_to(ROOT))
 
 

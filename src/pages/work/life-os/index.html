@@ -10,28 +10,25 @@
 <dl class="cs-facts">
 <div><dt>My role</dt><dd>Owner and builder. I wrote the rules; agents wrote most of the code.</dd></div>
 <div><dt>Running since</dt><dd>[month, year], every day</dd></div>
-<div><dt>Size</dt><dd>[250+] merged changes across [14] parts</dd></div>
+<div><dt>Size</dt><dd>263 pull requests merged in November, under 37 written rules</dd></div>
 <div><dt>Built with</dt><dd>Claude, Python, Swift, GitHub Actions, Linear</dd></div>
 </dl>
 </header>
 
-<figure class="cs-fig">
-<div class="lanes-big" role="img" aria-label="Diagram, sample run. Seven steps across four lanes: I write the brief; the agent plans and builds; a check stops the change; the agent fixes it; a second model reviews; it merges.">
-<div class="g">
-<span></span><span class="h">Brief</span><span class="h">Plan</span><span class="h">Build</span><span class="h stop">Stopped</span><span class="h">Fix</span><span class="h">Second read</span><span class="h">Merge</span>
-<span class="c name">Me</span><span class="c"><em></em></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"><em></em></span>
-<span class="c name">Agent</span><span class="c"></span><span class="c"><em></em></span><span class="c"><em></em></span><span class="c"></span><span class="c"><em></em></span><span class="c"></span><span class="c"></span>
-<span class="c name">Checks</span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"><em class="stop"></em></span><span class="c"></span><span class="c"></span><span class="c"></span>
-<span class="c name">Second model</span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"><em></em></span><span class="c"></span>
-</div>
-</div>
-<figcaption>One change, across the four who touch it. A recorded run on sample data; the stop was a planted drill.</figcaption>
-</figure>
+<section id="loop" class="wrap section-sm" aria-labelledby="loop-h">
+<p class="eyebrow">How it ships</p>
+<h2 id="loop-h" class="h2">One loop, from an idea to my phone and back.</h2>
+<p class="lede">Every change in Life OS goes round the same fourteen stages. Agents do most of the work; I say yes where the rules ask for it, and nothing merges unless the gate is green, by rule and by a hook on the Mac.</p>
+{{> loop}}
+</section>
 
 <article class="prose">
 <h2 class="h3">The problem</h2>
 <p>[Why I built a system of agents for my own life: what was slipping, and what a chat window could not do. One short paragraph.]</p>
 <p>[Why the rules came before the code. One short paragraph.]</p>
+<h2 class="h3 later">One change, start to finish</h2>
+<p>A Leo Voice change, told stage by stage. The change is a made-up example; the stages are the real ones.</p>
+{{> walk}}
 </article>
 
 <section class="wrap pull" aria-label="A line that matters">
@@ -54,7 +51,7 @@
 <h2 class="h3">Decisions and trade-offs</h2>
 <ul class="choices">
 <li><h3>One rulebook, read first</h3><dl><div><dt>Chose</dt><dd>A single written file, the same for every agent.</dd></div><div><dt>Gave up</dt><dd>Rules tuned inside each prompt.</dd></div></dl></li>
-<li><h3>A smaller model reviews the larger one</h3><dl><div><dt>Chose</dt><dd>A second read on every change, at [cost] each.</dd></div><div><dt>Gave up</dt><dd>[What the smaller model misses, from the eval set.]</dd></div></dl></li>
+<li><h3>Smaller models read every large plan</h3><dl><div><dt>Chose</dt><dd>A second read on every M or L plan, at [cost] each. A comment, never an approval.</dd></div><div><dt>Gave up</dt><dd>[What the smaller readers miss.] Code is not read by a second model yet.</dd></div></dl></li>
 <li><h3>The reasoning is kept, word for word</h3><dl><div><dt>Chose</dt><dd>Every brief and report saved beside the work.</dd></div><div><dt>Gave up</dt><dd>Short records that are quick to skim.</dd></div></dl></li>
 <li><h3>An allow-list, not a block-list</h3><dl><div><dt>Chose</dt><dd>Only approved words may appear in public files.</dd></div><div><dt>Gave up</dt><dd>Speed when adding a new screen.</dd></div></dl></li>
 </ul>
@@ -66,7 +63,7 @@
 <h2 id="cs-measured-h" class="h2">What passed, what failed, and what it cost.</h2>
 <div class="cs-stats">
 <div><b>[n of 30]</b><span>eval tasks passed, on sample data, run on every change</span></div>
-<div><b>[n]</b><span>changes stopped by a check before merge, of [250+]</span></div>
+<div><b>[n]</b><span>changes stopped by a check before merge, of 263 in November</span></div>
 <div><b>[cost]</b><span>for a typical change, build and review together</span></div>
 <div><b>[n]</b><span>times a change needed me after the brief, per [10]</span></div>
 </div>
@@ -98,7 +95,8 @@
 <ul class="checks">
 <li><b>Tests</b><span>Known inputs, known answers.</span></li>
 <li><b>Privacy scan</b><span>No personal record reaches the repository.</span></li>
-<li><b>Second-model review</b><span>A fresh reader on every change.</span></li>
+<li><b>Six checks on GitHub</b><span>Ending in one called gate; it passes only when the rest do.</span></li>
+<li><b>Plan review</b><span>Smaller readers on every large plan.</span></li>
 <li><b>Eval set</b><span>[30] tasks, scored, failures kept.</span></li>
 </ul>
 <p style="margin-top:20px;font-size:17px" class="muted">[See them run in the public repo]</p>
