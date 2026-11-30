@@ -4,7 +4,9 @@
 Each page in src/pages/ starts with one line of settings, <!-- {"title": ..., "description": ...} -->.
 In a page or partial, {{> name}} pulls in src/partials/name.html (or a part drawn here from src/data/),
 and {{name}} fills in a setting. Links are relative, so site/ works from any folder or address.
-Each project in src/data/projects.json also gets its own page, work/<slug>/index.html.
+Everything the site says lives in src/data/profile.json: the person, roles, lists and projects. Each project
+there gets its own page, work/<slug>/index.html, from one template here. The build also writes sitemap.xml and
+robots.txt, and prints each page's weight (its HTML plus the stylesheet).
 
     python3 build.py           build site/
     python3 build.py --serve   build, then serve site/ on http://localhost:8000
@@ -20,9 +22,10 @@ ROOT = Path(__file__).resolve().parent
 SRC, OUT = ROOT / "src", ROOT / "site"
 E = html.escape
 
-CONTACT = json.loads((SRC / "data" / "contact.json").read_text())
-PROJECTS = json.loads((SRC / "data" / "projects.json").read_text())["projects"]
+PROFILE = json.loads((SRC / "data" / "profile.json").read_text())
+SITE, CONTACT, PROJECTS = PROFILE["site"], PROFILE["person"], PROFILE["projects"]
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
+assert len(BY_SLUG) == len(PROJECTS), "two projects share a slug"
 
 
 # ---- icons: one stroke weight, drawn on a 24 grid ----------------------------------------------------------------
@@ -59,7 +62,7 @@ def pill(kind, label, href, style, todo=False):
         style, href, ' data-todo="resume"' if todo else "", icon(kind, 17), label)
 
 
-def pills_part(hero=True, email=True):
+def pills_part(email=True):
     out = [pill("resume", "Resume", "#", "solid", todo=True)]
     if email:
         out.append(pill("email", "Email", "mailto:" + CONTACT["email"], "ghost"))
@@ -67,19 +70,45 @@ def pills_part(hero=True, email=True):
     return '<div class="btns">%s</div>' % "".join(out)
 
 
-def card(p, root):
+def card(p, root, h):
+    """A project card. The whole card is one link; its title is a heading at level h, so the page outline
+    lists every project."""
     return ('<a class="card" href="%swork/%s/">'
             '<span class="tile k-%s">%s</span>'
             '<span class="card-tag">%s</span>'
-            '<span class="card-title">%s</span>'
+            '<h%d class="card-title">%s</h%d>'
             '<span class="card-line">%s</span>'
             '<span class="card-result">%s</span>'
             '<span class="go">Read the project %s</span></a>'
-            % (root, p["slug"], p["kind"], icon(p["icon"], 24), p["tag"], p["title"], p["line"], p["result"], CHEV))
+            % (root, p["slug"], p["kind"], icon(p["icon"], 24), p["tag"], h, p["title"], h, p["line"], p["result"], CHEV))
 
 
 def cards_part(group, root):
-    return '<div class="grid">%s</div>' % "".join(card(p, root) for p in PROJECTS if p["group"] == group)
+    return '<div class="grid">%s</div>' % "".join(card(p, root, 4) for p in PROJECTS if p["group"] == group)
+
+
+def roles_part(root):
+    out = []
+    for r in PROFILE["roles"]:
+        links = "".join('<a class="lk" href="%swork/%s/">%s %s</a>' % (root, BY_SLUG[s]["slug"], label, CHEV)
+                        for s, label in r["projects"])
+        out.append(
+            '<div class="role"><div class="when"><b class="num">%s</b><span>%s</span></div><div class="what">'
+            '<h3>%s</h3><p class="emp">%s</p><p class="role-line">%s</p><ul class="bul sub">%s</ul>%s</div></div>'
+            % (r["dates"], r["place"], r["title"], r["employer"], r["line"], "".join("<li>%s</li>" % b for b in r["bullets"]),
+               '<div class="role-links">%s</div>' % links if links else ""))
+    return '<div class="cell roles">%s</div>' % "".join(out)
+
+
+def rows_part(key, tile=False):
+    t = '<span class="row-tile">%s</span>' % icon("doc", 17) if tile else ""
+    return '<ul class="cell rows%s">%s</ul>' % (" rows-icon" if tile else "", "".join(
+        '<li class="row">%s<span class="row-main"><b>%s</b><span>%s</span></span></li>' % (t, a, b) for a, b in PROFILE[key]))
+
+
+def skills_part():
+    return '<dl class="cell rows kv">%s</dl>' % "".join(
+        '<div class="row"><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in PROFILE["skills"])
 
 
 def block(b):
@@ -89,34 +118,33 @@ def block(b):
     if "ul" in b:
         return '<div class="col"><ul class="bul">%s</ul></div>' % "".join("<li>%s</li>" % x for x in b["ul"])
     if "flow" in b:
-        steps = []
-        for i, (t, s) in enumerate(b["flow"]):
-            if i:
-                steps.append('<span class="flow-arrow" aria-hidden="true">%s</span>' % CHEV)
-            steps.append('<div class="flow-box"><b>%s</b><span>%s</span></div>' % (t, s))
-        return ('<div class="wrap"><div class="flow" role="img" aria-label="%s">%s</div></div>'
-                % (b["label"], "".join(steps)))
+        steps = "".join('<li class="flow-box"><b>%s</b><span>%s</span></li>' % (t, s) for t, s in b["flow"])
+        return '<div class="wrap"><ol class="flow" aria-label="%s">%s</ol></div>' % (b["label"], steps)
     if "split" in b:
         return '<div class="col"><div class="split">%s</div></div>' % "".join(
             '<div class="panel"><h3>%s</h3><ul class="bul">%s</ul></div>' % (h, "".join("<li>%s</li>" % x for x in items))
             for h, items in b["split"])
     if "stats" in b:
         return '<div class="col"><div class="stats">%s</div></div>' % "".join(
-            '<div><b class="num">%s</b><span>%s</span></div>' % (big, small) for big, small in b["stats"])
+            '<p><b class="num">%s</b> <span>%s</span></p>' % (big, small) for big, small in b["stats"])
     if "note" in b:
         return '<div class="col"><p class="note"><strong>%s</strong> %s</p></div>' % tuple(b["note"])
     sys.exit("build: unknown block %s" % list(b))
 
 
+def plain(s):
+    """Text for a title, a description or JSON-LD: tags dropped, entities read."""
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
 def project_page(p):
-    """A project page: the same template for all eight. Its first line is the page settings, like src/pages/."""
-    meta = {"title": "%s · %s" % (re.sub(r"&\w+;", "'", p["title"]), CONTACT["name"]),
-            "description": re.sub(r"<[^>]+>|&\w+;", "", p["lede"])}
+    """A project page: the same template for all of them. Its first line is the page settings, like src/pages/."""
+    meta = {"title": "%s · %s" % (plain(p["title"]), CONTACT["name"]), "description": plain(p["lede"]), "type": "article"}
     rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in p["summary"])
-    toc = "".join('<a class="lk" href="#%s">%s</a>' % (s["id"], s["nav"]) for s in p["sections"])
-    secs = "".join('<div class="col"><h2 class="sec-h" id="%s">%s</h2></div>%s'
-                   % (s["id"], s["title"], "".join(block(b) for b in s["blocks"])) for s in p["sections"])
-    more = "".join(card(BY_SLUG[s], "{{root}}") for s in p["next"])
+    toc = "".join('<li><a class="lk" href="#%s">%s</a></li>' % (s["id"], s["nav"]) for s in p["sections"])
+    secs = "".join('<section aria-labelledby="%s"><div class="col"><h2 class="sec-h" id="%s">%s</h2></div>%s</section>'
+                   % (s["id"], s["id"], s["title"], "".join(block(b) for b in s["blocks"])) for s in p["sections"])
+    more = "".join(card(BY_SLUG[s], "{{root}}", 3) for s in p["next"])
     body = (
         '{{> head}}\n{{> nav}}\n<main id="main">\n<article>\n'
         '<div class="hero hero-project"><div class="beam beam-project" aria-hidden="true"></div>'
@@ -125,12 +153,56 @@ def project_page(p):
         '<span class="tile tile-lg k-%s">%s</span>'
         '<p class="kicker">%s</p><h1 class="p-title">%s</h1><p class="lede">%s</p>'
         '<dl class="lit summary" aria-label="Summary">%s</dl></header></div>\n'
-        '<nav class="col toc" aria-label="On this page">%s</nav>\n%s\n</article>\n'
-        '<section class="wrap more" aria-label="More work"><p class="eyebrow">More work</p>'
-        '<h2 class="h2">Next project.</h2><div class="grid">%s</div>'
-        '<a class="lk lk-all" href="{{root}}#work">All eight projects %s</a></section>\n</main>\n{{> footer}}\n'
-        % (CHEV, p["kind"], icon(p["icon"], 28), p["kicker"], p["title"], p["lede"], rows, toc, secs, more, CHEV))
+        '<nav class="col toc" aria-label="On this page"><ul>%s</ul></nav>\n%s\n</article>\n'
+        '<section class="wrap more" aria-labelledby="more-h"><p class="eyebrow">More work</p>'
+        '<h2 class="h2" id="more-h">Next project.</h2><div class="grid">%s</div>'
+        '<a class="lk lk-all" href="{{root}}#work">All %s projects %s</a></section>\n</main>\n{{> footer}}\n'
+        % (CHEV, p["kind"], icon(p["icon"], 28), p["kicker"], p["title"], p["lede"], rows, toc, secs, more,
+           NUMBER.get(len(PROJECTS), str(len(PROJECTS))), CHEV))
     return "<!-- %s -->\n%s" % (json.dumps(meta), body)
+
+
+NUMBER = {6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+
+
+# ---- what search engines and link previews read -------------------------------------------------------------------
+def head_meta(rel, meta):
+    """Canonical address, robots, Open Graph and, on the home page, Person JSON-LD. Until launch every page
+    says noindex, and robots.txt says the same."""
+    if meta.get("absolute"):     # the 404 page: no canonical address of its own
+        return '<meta name="robots" content="noindex">'
+    path = "" if str(rel) == "index.html" else str(rel.parent) + "/"
+    url = SITE["url"] + path
+    out = ['<link rel="canonical" href="%s">' % url,
+           '<meta name="robots" content="%s">' % ("index, follow" if SITE["launched"] else "noindex"),
+           '<meta property="og:type" content="%s">' % ("profile" if not path else "article"),
+           '<meta property="og:site_name" content="%s">' % E(CONTACT["name"]),
+           '<meta property="og:title" content="%s">' % E(meta["title"]),
+           '<meta property="og:description" content="%s">' % E(meta["description"]),
+           '<meta property="og:url" content="%s">' % url,
+           '<meta name="twitter:card" content="summary">']
+    if not path:
+        person = {"@context": "https://schema.org", "@type": "Person", "name": CONTACT["name"], "url": SITE["url"],
+                  "jobTitle": CONTACT["job_title"], "email": "mailto:" + CONTACT["email"],
+                  "worksFor": {"@type": "Organization", "name": CONTACT["works_for"]},
+                  "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in CONTACT["alumni_of"]],
+                  "address": {"@type": "PostalAddress", "addressLocality": CONTACT["locality"], "addressRegion": CONTACT["region"]},
+                  "sameAs": [CONTACT["linkedin"]]}
+        out.append('<script type="application/ld+json">%s</script>' % json.dumps(person, separators=(",", ":")).replace("</", "<\\/"))
+    return "\n".join(out)
+
+
+def sitemap(rels):
+    urls = "".join("<url><loc>%s%s</loc></url>" % (SITE["url"], "" if str(r) == "index.html" else str(r.parent) + "/")
+                   for r in rels)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % urls)
+
+
+def robots():
+    if not SITE["launched"]:
+        return "# Not launched yet: nothing here is for search engines.\nUser-agent: *\nDisallow: /\n"
+    return "User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % SITE["url"]
 
 
 # ---- the build ----------------------------------------------------------------------------------------------------
@@ -158,9 +230,11 @@ def minify_html(text):
 
 def render(text, settings, depth=0):
     assert depth < 5, "partials nest too deep"
-    drawn = {"work-cards": lambda: cards_part("work", settings["root"]),
-             "side-cards": lambda: cards_part("side", settings["root"]),
-             "doc-icon": lambda: icon("doc", 17), "pills": lambda: pills_part(),"pills-contact": lambda: pills_part(email=False)}
+    root = settings["root"]
+    drawn = {"work-cards": lambda: cards_part("work", root), "side-cards": lambda: cards_part("side", root),
+             "roles": lambda: roles_part(root), "education": lambda: rows_part("education"),
+             "recognition": lambda: rows_part("recognition"), "writing": lambda: rows_part("writing", tile=True),
+             "skills": skills_part, "pills": pills_part, "pills-contact": lambda: pills_part(email=False)}
 
     def include(m):
         name = m.group(1)
@@ -193,21 +267,29 @@ def build():
     shutil.copytree(SRC / "assets", OUT / "assets")
     for css in (OUT / "assets").glob("*.css"):
         css.write_text(minify_css(css.read_text()))
+    css_bytes = sum(f.stat().st_size for f in (OUT / "assets").glob("*.css"))
+    listed = []
     for rel, text in sources():
         first, _, body = text.partition("\n")
         meta = json.loads(re.fullmatch(r"<!--\s*(\{.*\})\s*-->", first.strip()).group(1))
-        root = "../" * (len(rel.parts) - 1)
+        # The 404 page is served at any missing address, so its links start from the site's root.
+        root = "/" if meta.get("absolute") else "../" * (len(rel.parts) - 1)
         settings = {
             "_page": str(rel), "root": root, "home": root or "./",
             "title": E(meta["title"]), "description": E(meta["description"]),
-            "body_class": meta.get("body", ""),
+            "head_meta": head_meta(rel, meta), "body_class": meta.get("body", ""),
             "name": CONTACT["name"], "email": CONTACT["email"], "chev": CHEV,
-            "icon_email": icon("email", 17),
+            "icon_email": icon("email", 17), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
         }
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(minify_html(render(body, settings)))
-        print("built", dest.relative_to(ROOT))
+        if not meta.get("absolute"):
+            listed.append(rel)
+        print("built %-38s %5.1f KB with the stylesheet" % (dest.relative_to(OUT), (dest.stat().st_size + css_bytes) / 1024))
+    (OUT / "sitemap.xml").write_text(sitemap(listed))
+    (OUT / "robots.txt").write_text(robots())
+    print("built sitemap.xml (%d pages) and robots.txt (%s)" % (len(listed), "launched" if SITE["launched"] else "not launched: disallow all"))
 
 
 if __name__ == "__main__":

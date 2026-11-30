@@ -23,7 +23,7 @@
     --bg:#000000; --card:#1c1c1e; --tile:#2c2c2e;
     --ink:#f5f5f7; --sub:#a1a1a6;
     --line:rgba(84,84,88,0.6); --line-strong:rgba(120,120,128,0.7);
-    --acc:#2997ff; --tint:#0a84ff; --tint-hover:#339cff;
+    --acc:#2997ff; --tint:#0071e3; --tint-hover:#0077ed;   /* white text on the pill keeps 4.5:1 */
     --btn:#f5f5f7; --btn-hover:#ffffff; --on-btn:#1d1d1f; --ghost-hover:rgba(255,255,255,0.1);
     --nav:rgba(22,22,23,0.72);
     --lift:0 0 0 0.5px rgba(255,255,255,0.14), 0 22px 44px rgba(0,0,0,0.6);
@@ -51,8 +51,8 @@ b,strong{font-weight:600}
 .sec-top{padding-top:0}
 .band{background:var(--bg)}
 section[id],footer[id]{scroll-margin-top:56px}
-.eyebrow{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.02em;color:var(--sub)}
-.h2{margin:0;font-family:var(--display);font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-0.022em}
+.eyebrow{margin:0 0 12px;font-family:var(--text);line-height:1.5;font-size:14px;font-weight:600;letter-spacing:0.02em;color:var(--sub)}
+.h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(30px,2.4vw + 18px,44px);line-height:1.1;letter-spacing:-0.022em}
 .group-h{margin:64px 0 18px;font-size:17px;font-weight:600}
 .h2 + .key + .group-h{margin-top:56px}
 .ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -109,7 +109,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .hero-in{position:relative;padding-top:128px;padding-bottom:136px}
 .hero-row{display:flex;flex-wrap:wrap;gap:56px 80px;align-items:center}
 .hero-words{flex:3 1 520px;min-width:0}
-.name{margin:0;font-family:var(--display);font-weight:700;font-size:88px;line-height:1.02;letter-spacing:-0.035em}
+.name{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(38px,7.4vw + 8px,88px);line-height:1.02;letter-spacing:-0.035em}
 .value{margin:28px 0 0;font-family:var(--display);font-weight:600;font-size:28px;line-height:1.22;letter-spacing:-0.02em;
   max-width:23em;color:var(--sub)}
 .value b,.brief b,.lede b{color:var(--ink);font-weight:inherit}
@@ -117,7 +117,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .jump{display:none}
 
 /* ---- the one lit object: one light from above, one shadow below ---- */
-.lit{position:relative;margin:0;border-radius:var(--r-card);
+.lit{--sub:#aeaeb2;position:relative;margin:0;border-radius:var(--r-card);
   background:linear-gradient(180deg,#3a3a3d 0%,#232325 38%,#1c1c1e 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 0 0 0.5px rgba(255,255,255,0.08),0 40px 70px -24px rgba(0,0,0,0.9)}
 .lit > div{display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
@@ -145,7 +145,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .tile{width:44px;height:44px;border-radius:11px;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:22px}
 .tile .ico{stroke-width:1.9}
 .card-tag{font-size:13px;font-weight:600;color:var(--sub)}
-.card-title{margin-top:10px;font-family:var(--display);font-size:27px;font-weight:600;line-height:1.16;letter-spacing:-0.022em}
+.card-title{margin:10px 0 0;font-family:var(--display);font-size:27px;font-weight:600;line-height:1.16;letter-spacing:-0.022em}
 .card-line{margin-top:12px;font-size:16px;color:var(--sub)}
 .card-result{margin-top:16px;font-size:16px;line-height:1.45;font-weight:600;flex-grow:1}
 .card .go{margin-top:22px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
@@ -199,30 +199,33 @@ section[id],footer[id]{scroll-margin-top:56px}
 .hero-project .hero-in{padding-top:56px;padding-bottom:104px}
 .tile-lg{width:52px;height:52px;border-radius:13px;margin:36px 0 0;display:flex}
 .kicker{margin:22px 0 14px;font-size:15px;font-weight:600;color:var(--sub)}
-.p-title{margin:0;font-family:var(--display);font-weight:600;font-size:64px;line-height:1.04;letter-spacing:-0.034em}
+.p-title{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(34px,4.6vw + 12px,64px);line-height:1.04;letter-spacing:-0.034em}
 .lede{margin:26px 0 0;font-family:var(--display);font-size:24px;line-height:1.38;letter-spacing:-0.015em;color:var(--sub)}
 .summary{margin-top:56px;padding:14px 34px}
 .summary > div{gap:4px 24px;padding:18px 0}
 .summary dt{flex:0 0 120px;padding-top:3px}
 .summary dd{flex:1 1 320px;font-size:17px;line-height:1.5}
 .toc{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px;border-bottom:1px solid var(--line)}
+.toc ul{display:contents;list-style:none}
+.toc li{margin:0;padding:0}
 .toc .lk{min-height:48px}
 .sec-h{margin:88px 0 20px;font-family:var(--display);font-weight:600;font-size:36px;line-height:1.12;letter-spacing:-0.022em;scroll-margin-top:84px}
 .para{margin:0 0 18px;font-size:19px;line-height:1.6}
 /* the flow: a card holding boxes; the boxes' corners nest inside it */
-.flow{--r:var(--r-card);--pad:12px;background:var(--card);border-radius:var(--r);padding:var(--pad);
-  display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:16px 0 32px}
-.flow-box{flex:1 1 150px;background:var(--tile);border-radius:calc(var(--r) - var(--pad));padding:20px 18px;box-sizing:border-box;
+.flow{--r:var(--r-card);--pad:12px;background:var(--card);border-radius:var(--r);padding:var(--pad);list-style:none;
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:12px 28px;margin:16px 0 32px}
+.flow-box{position:relative;flex:1 1 140px;background:var(--tile);border-radius:calc(var(--r) - var(--pad));padding:20px 18px;box-sizing:border-box;
   display:flex;flex-direction:column;gap:6px}
 .flow-box b{font-size:16px;line-height:1.3}
 .flow-box span{font-size:14px;line-height:1.45;color:var(--sub)}
-.flow-arrow{flex:0 0 16px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.flow-box + .flow-box::before{content:"";position:absolute;left:-18px;top:50%;width:6px;height:6px;
+  border-top:1.6px solid var(--sub);border-right:1.6px solid var(--sub);transform:translateY(-50%) rotate(45deg)}
 .split{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px}
 .panel{flex:1 1 300px;background:var(--card);border-radius:24px;padding:28px;box-sizing:border-box}
 .panel h3{margin:0 0 16px;font-size:17px;font-weight:600}
 .stats{display:flex;flex-wrap:wrap;gap:20px 56px;margin:8px 0 28px}
-.stats > div{flex:1 1 240px}
-.stats b{display:block;font-family:var(--display);font-weight:600;font-size:72px;line-height:1;letter-spacing:-0.03em}
+.stats > p{flex:1 1 240px;margin:0}
+.stats b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(48px,5vw + 20px,72px);line-height:1;letter-spacing:-0.03em}
 .stats span{display:block;margin-top:12px;color:var(--sub)}
 .note{margin:0;padding:20px 24px;background:var(--card);border-radius:18px;font-size:16px;line-height:1.55;color:var(--sub)}
 .note strong{color:var(--ink)}
@@ -232,7 +235,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 /* ---- contact ---- */
 .contact{padding-top:0;padding-bottom:88px}
-.mail{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:600;font-size:48px;
+.mail{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:600;font-size:clamp(21px,4.4vw + 4px,48px);
   line-height:1.15;letter-spacing:-0.028em;text-decoration:none;overflow-wrap:anywhere;transition:color 0.2s var(--ease)}
 .mail:hover{color:var(--acc)}
 .contact .btns{margin-top:28px}
@@ -246,7 +249,6 @@ section[id],footer[id]{scroll-margin-top:56px}
   .hero-row{gap:48px}
   .hero-words,.glance{flex-basis:300px}
   .beam{left:0;width:auto;background:radial-gradient(90% 34% at 50% 66%,rgba(255,255,255,0.15) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0) 80%)}
-  .name{font-size:44px}
   .value{margin-top:20px;font-size:21px}
   .brief{font-size:17px}
   .glance{padding:10px 22px}
@@ -254,7 +256,6 @@ section[id],footer[id]{scroll-margin-top:56px}
   .jump{display:flex;margin-top:36px}
   .jump a{flex:1 1 0;text-align:center;font-size:15px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;
     align-items:center;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .h2{font-size:32px}
   .group-h{margin-top:40px}
   .h2 + .key + .group-h{margin-top:36px}
   .grid{grid-template-columns:1fr;gap:14px}
@@ -271,21 +272,45 @@ section[id],footer[id]{scroll-margin-top:56px}
   .pair > div{flex-basis:300px}
   .hero-project .hero-in{padding-top:24px;padding-bottom:64px}
   .tile-lg{margin-top:24px}
-  .p-title{font-size:40px}
   .lede{font-size:20px}
   .summary{margin-top:40px;padding:6px 22px}
   .summary dt{flex-basis:100%}
   .summary > div{padding:14px 0}
   .sec-h{margin-top:64px;font-size:28px}
   .para{font-size:17px}
-  .flow{flex-direction:column}
+  .flow{flex-direction:column;gap:28px}
   .flow-box{flex-basis:auto}
-  .flow-arrow{transform:rotate(90deg);height:16px}
-  .stats b{font-size:56px}
+  .flow-box + .flow-box::before{left:50%;top:-18px;transform:translateX(-50%) rotate(135deg)}
   .more{margin-top:56px;padding-top:64px}
-  .mail{font-size:25px}
   .contact{padding-bottom:56px}
   .fine{margin-top:48px}
+}
+
+.lost{padding-bottom:160px}
+.lost .lede{max-width:28em}
+
+/* ---- print: a project page on paper, black on white, nothing to tap ---- */
+@media print{
+  :root,.hero{--bg:#ffffff;--card:#ffffff;--tile:#ffffff;--ink:#000000;--sub:#3a3a3c;--line:#c7c7cc;--acc:#000000}
+  @page{margin:16mm}
+  body{font-size:11pt;background:#ffffff;color:#000000}
+  .bar,.skip,.btns,.back,.toc,.more,.jump,.beam,.go,.role-links,.contact .btns{display:none !important}
+  .hero{background:#ffffff;color:#000000}
+  .hero-in,.hero-project .hero-in{padding:0 0 12pt}
+  .lit{--sub:#3a3a3c;background:#ffffff;box-shadow:none;border:1px solid var(--line)}
+  .tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .wrap,.col{max-width:none;padding-left:0;padding-right:0}
+  .sec-h{margin-top:20pt;font-size:18pt;break-after:avoid}
+  .p-title,.name{font-size:28pt}
+  .lede{font-size:14pt}
+  .flow,.flow-box,.panel,.note,.card,.role,.row,.stats > p{break-inside:avoid;border:1px solid var(--line)}
+  .flow{border:0;padding:0}
+  .stats b{font-size:30pt}
+  .card{min-height:0;transform:none !important;box-shadow:none !important}
+  .contact{padding:12pt 0 0}
+  .mail{font-size:14pt}
+  .mail::after{content:none}
+  .fine{margin-top:12pt}
 }
 
 @media (prefers-reduced-motion: reduce){

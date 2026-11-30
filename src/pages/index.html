@@ -26,10 +26,10 @@
 </header>
 </div>
 
-<section id="work" class="band" aria-label="Work">
+<section id="work" class="band" aria-labelledby="work-h">
 <div class="wrap sec">
 <p class="eyebrow">Work</p>
-<h2 class="h2">Eight projects. Each opens to the full story.</h2>
+<h2 class="h2" id="work-h">{{count}} projects. Each opens to the full story.</h2>
 <ul class="key" aria-label="Colour key">
 <li><i class="k-data"></i>Data products</li>
 <li><i class="k-platform"></i>Platforms and strategy</li>
@@ -43,113 +43,35 @@
 </div>
 </section>
 
-<section id="experience" aria-label="Experience">
+<section id="experience" aria-labelledby="experience-h">
 <div class="wrap sec sec-top">
 <p class="eyebrow">Experience</p>
-<h2 class="h2">Where I have worked.</h2>
-<div class="cell roles">
-
-<div class="role">
-<div class="when"><b class="num">May 2024 &ndash; Present</b><span>Richmond, VA</span></div>
-<div class="what">
-<h3>Senior Data Analyst</h3>
-<p class="emp">Virginia Department of Taxation</p>
-<p class="role-line">I lead the data governance platform end to end, and I build the pipelines and dashboards myself.</p>
-<ul class="bul sub">
-<li>Built a Purview data governance platform cataloging 10,000+ tables across 20 databases with 10 internal teams: $2.5M in annual staff-time savings.</li>
-<li>Built 4+ Informatica pipelines from Oracle sources through the data lake and warehouse to cubes and Power BI.</li>
-<li>Enhanced 15+ enterprise tax dashboards, writing the SQL for new metrics.</li>
-</ul>
-<div class="role-links"><a class="lk" href="work/data-governance/">Data governance platform {{chev}}</a><a class="lk" href="work/data-strategy/">Enterprise data strategy {{chev}}</a></div>
-</div>
-</div>
-
-<div class="role">
-<div class="when"><b class="num">July 2021 &ndash; May 2024</b><span>Chicago, IL</span></div>
-<div class="what">
-<h3>Senior Data Scientist</h3>
-<p class="emp">TheMathCompany</p>
-<p class="role-line">Product owner and analytics lead on pharma, life sciences, retail and advertising client work.</p>
-<ul class="bul sub">
-<li>Product Owner of a 10-member team that launched US Oncology performance reporting: $2M in annual staff-time savings.</li>
-<li>Led 4 data engineers to bring Referral Maps and Alerts in house: $0.5M a year in vendor costs.</li>
-<li>Led 3 data engineers building a Customer 360 warehouse, fed by 5+ pipelines from 6 sources.</li>
-</ul>
-<div class="role-links"><a class="lk" href="work/referral-alerts/">Referral maps and alerts {{chev}}</a><a class="lk" href="work/oncology-reporting/">Oncology performance reporting {{chev}}</a></div>
-</div>
-</div>
-
-<div class="role">
-<div class="when"><b class="num">January 2020 &ndash; May 2021</b><span>Fairfax, VA</span></div>
-<div class="what">
-<h3>Graduate Research Assistant | GIS Analyst</h3>
-<p class="emp">George Mason University</p>
-<p class="role-line">Research and teaching alongside my master&rsquo;s degree.</p>
-<ul class="bul sub">
-<li>Built a Python Flask web application that made metadata updates for Virginia counties 80% more efficient, now used by the university&rsquo;s Geographic Department.</li>
-<li>Designed and taught 20 hours of workshops on Python, web scraping and data analysis for over 80 students.</li>
-</ul>
-</div>
-</div>
-
-<div class="role">
-<div class="when"><b class="num">June 2016 &ndash; October 2018</b><span>Bangalore, India</span></div>
-<div class="what">
-<h3>Decision Scientist</h3>
-<p class="emp">Mu Sigma Inc.</p>
-<p class="role-line">Analytics for the engineering and program teams of an online advertising platform. Trainee Decision Scientist until October 2017.</p>
-<ul class="bul sub">
-<li>Built a Random Forest churn model in Python on 600+ features, leading a team of 4.</li>
-<li>Ran an A/B test on a new ad feature and recommended the Go/No Go decision.</li>
-<li>Designed a SQL-fed Power BI dashboard for 3 publishers that cut Program Managers&rsquo; review time by 20%.</li>
-</ul>
-</div>
-</div>
-
-</div>
+<h2 class="h2" id="experience-h">Where I have worked.</h2>
+{{> roles}}
 <div class="pair">
 <div>
 <h3 class="group-h">Education</h3>
-<ul class="cell rows">
-<li class="row"><span class="row-main"><b>Master of Science, Data Analytics Engineering</b><span>George Mason University, Fairfax, VA. 2019 &ndash; 2021</span></span></li>
-<li class="row"><span class="row-main"><b>Bachelor of Science, Mechanical Engineering</b><span>Anna University, Chennai, India. 2016</span></span></li>
-</ul>
+{{> education}}
 </div>
 <div>
 <h3 class="group-h">Recognition</h3>
-<ul class="cell rows">
-<li class="row"><span class="row-main"><b>Value Award</b><span>TheMathCompany, October 2022</span></span></li>
-<li class="row"><span class="row-main"><b>Appreciation Award</b><span>TheMathCompany, August 2022</span></span></li>
-<li class="row"><span class="row-main"><b>Value Award</b><span>TheMathCompany, December 2021</span></span></li>
-<li class="row"><span class="row-main"><b>Epitome of Excellence, team award</b><span>TheMathCompany, October 2021</span></span></li>
-</ul>
+{{> recognition}}
 </div>
 </div>
 </div>
 </section>
 
-<section id="writing" class="band" aria-label="Writing and skills">
+<section id="writing" class="band" aria-labelledby="writing-h">
 <div class="wrap sec sec-top pair">
 <div>
 <p class="eyebrow">Writing</p>
-<h2 class="h2">Sport, statistics and decisions.</h2>
-<ul class="cell rows rows-icon">
-<li class="row"><span class="row-tile">{{> doc-icon}}</span><span class="row-main"><b>FIFA: Ronaldo vs Messi</b><span>Towards Data Science</span></span></li>
-<li class="row"><span class="row-tile">{{> doc-icon}}</span><span class="row-main"><b>The Pythagorean Theorem in Sports</b><span>Medium</span></span></li>
-<li class="row"><span class="row-tile">{{> doc-icon}}</span><span class="row-main"><b>Cracking the Code: Unraveling Cognitive Bias in Decision Making</b><span>LinkedIn article</span></span></li>
-<li class="row"><span class="row-tile">{{> doc-icon}}</span><span class="row-main"><b>The 2010 Abu Dhabi Grand Prix, read as a decision problem</b><span>LinkedIn post</span></span></li>
-</ul>
+<h2 class="h2" id="writing-h">Sport, statistics and decisions.</h2>
+{{> writing}}
 </div>
 <div>
 <p class="eyebrow">Skills</p>
 <h2 class="h2">What I work with.</h2>
-<dl class="cell rows kv">
-<div class="row"><dt>Analytics</dt><dd>SQL, Python, R, A/B testing, hypothesis testing, time series</dd></div>
-<div class="row"><dt>BI</dt><dd>Power BI, DAX, Microsoft Fabric, Tableau, ArcGIS</dd></div>
-<div class="row"><dt>Data engineering</dt><dd>Informatica, Databricks, Airflow, Snowflake, dbt, Microsoft Purview</dd></div>
-<div class="row"><dt>Product</dt><dd>Roadmaps, business requirements, user stories and epics, Agile Scrum, UAT, Jira</dd></div>
-<div class="row"><dt>AI engineering</dt><dd>Claude Code, agents, MCP servers, evaluation harnesses</dd></div>
-</dl>
+{{> skills}}
 </div>
 </div>
 </section>
