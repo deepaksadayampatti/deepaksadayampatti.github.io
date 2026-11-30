@@ -1,0 +1,41 @@
+# Every word a visitor may read on the site. An allow-list: a word not here fails the gate.
+# Add a word only in the pull request that uses it, after reading the page it appears on.
+# Lower case, any order; several words to a line. Made-up sample words are fine; real names,
+# employers, places and records never go here.
+
+a accent account across actions add added adding address addresses admin adoption after
+again agent agents ai alerts all allow allowed alongside alpenglow an and answers any
+anything app appear approved apps are as asks at automatic b baseline became becomes
+before behind benchmark beside between bike block book brief briefly broke brought build
+builder builds built button by c calm came can card career case caught change changed
+changes chat check checks chose claude clearing clinic clutter code come comes commit
+company's compared completeness content cookies cost costs could counts customer's dark
+dashboard dashboards data date day decide decides deciding decisions deepak deleting
+delivery deployed design designed designers device diagram dictation did diff do does
+drafted drafting drill each else email engineer engineering error eval every expected
+failed fails failure failures figure file files filled findings finish first fix fixed
+fixes folder for form forward found four fresh from gate gave github glow goatcounter
+granite grey ground grounds hand happens hard have here house how i if in ink inputs
+inside into ip iphone is it its job keeps kept knew known lanes large larger later layout
+leaves leo let's level levels library life limits line linear lines link linkedin list
+listed live logs looks mac made main manager marks matters may me measure measured
+measures medium menu merge merged merges message misses model money month most moves
+moving must my myself n native need needed needs never new newest next no none not notes
+nothing now number numbers of off offs on oncology one only opened opening or ordinary
+original os other out own owner page pages palette paragraph part parts pass passed passes
+paying people per person personal phone piece pieces pillars place placeholder plain
+plainly plan plans planted plants point press previous privacy private problem problems
+product products projects prompt public pull purpose put puts python quick raised ran rate
+reaches read reader reading reads real reason reasoning receipts record recorded recording
+records red referral renew replaced repo report reporting reports repository request
+result review reviews role rule rulebook rules run running runs résumé résumés s safe same
+sample sat saved say scan scored screen screens searching second see selected sending sent
+sentence serious service set settings seven short should shown shows signal signing since
+single site six size sized skim skip slip slipping small smaller snow so sort speech speed
+split stake stands start starts stay step steps stop stopped stops studies study summary
+sunk surprise swapped swift system taken talk task tasks team's test testing tests text
+that the them then they thing third thirty this three thursday time times title to today
+together told tool tools total touch trade tuned two txt type typical ui under up use used
+users uses ux vendor visitor visits voice wait waiting was water we week weekly went what
+when where which while white who why will window with without word words work would write
+writing written wrong wrote year yes you
