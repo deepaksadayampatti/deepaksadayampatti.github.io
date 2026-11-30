@@ -2,7 +2,7 @@
   "_about": "Everything the site says about Deepak, in one place: the build reads this file. Facts come from the resume repo (contact.yaml, facts.yaml, projects.yaml); nothing here is reworded beyond it. To add a project, add one entry to projects (see README). Project kinds: data (orange), platform (green), ai (indigo), opt (pink).",
   "site": {
     "url": "https://deepak2094.github.io/",
-    "launched": false
+    "launched": true
   },
   "person": {
     "name": "Deepak Sadayampatti",
@@ -1068,6 +1068,6 @@
       ]
     }
   ],
-  "_resume": "person.resume: the resume PDF's path under src/assets/ (for example resume.pdf). Empty until Deepak picks the file; the buttons then stay placeholders.",
+  "_resume": "person.resume: the resume PDF's path under src/assets/ (for example resume.pdf). Empty: no Resume button is shown anywhere.",
   "_writing": "writing: [title, where, url]. A url makes the row a link; empty leaves it as text."
 }
