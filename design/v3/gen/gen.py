@@ -10,7 +10,7 @@ SERIF = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 
 SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif"
 EMAIL = "deepaksadayampatti@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/deepak-sadayampatti"
-GITHUB = "https://github.com/Deepak2094"
+GITHUB = "https://github.com/deepaksadayampatti"
 RESUME = "resume.pdf"
 ARROW = CHEV
 
