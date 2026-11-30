@@ -1,7 +1,7 @@
 {
   "_about": "Everything the site says about Deepak, in one place: the build reads this file. Facts come from the resume repo (contact.yaml, facts.yaml, projects.yaml); nothing here is reworded beyond it. To add a project, add one entry to projects (see README). Project kinds: data (orange), platform (green), ai (indigo), opt (pink).",
   "site": {
-    "url": "https://deepak2094.github.io/",
+    "url": "https://deepaksadayampatti.github.io/",
     "launched": true
   },
   "person": {

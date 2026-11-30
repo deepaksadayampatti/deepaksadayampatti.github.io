@@ -1,6 +1,6 @@
 # Deepak
 
-The profile site, live at https://deepak2094.github.io/ (launched Nov 30 on Deepak's yes). A merge to `main` publishes `site/` through `.github/workflows/pages.yml`.
+The profile site, live at https://deepaksadayampatti.github.io/ (launched Nov 30 on Deepak's yes). A merge to `main` publishes `site/` through `.github/workflows/pages.yml`.
 
 Plain HTML and CSS, one stylesheet, no JS, and a standard-library Python build. No npm, no framework, no hosted fonts. The plan and its steps live in Linear (LIF-337, Plan · Career › Profile site redesign); this file only says how the repo works.
 

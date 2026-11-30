@@ -16,3 +16,4 @@ design/v3/gen/*.png document   # Pictures of the approved v3 design, for compari
 @name deepaksadayampatti@gmail.com   # His contact email, shown on the site with his yes (Nov 30)
 @name linkedin.com/in/deepak-sadayampatti   # His LinkedIn address, linked from the site with his yes (Nov 30)
 scripts/private-allowlist.txt email   # The @name line below that lets his contact email through
+@name deepaksadayampatti.github.io   # His site address after the account rename (launch, Nov 30, his yes)
