@@ -2,14 +2,16 @@
 """Checks on the built site/. Standard library only. Run after build.py.
 
     html     each page parses cleanly: doctype, lang, one title, a description, a viewport, one h1,
-             no skipped heading level, unique ids, balanced tags, alt on images, type on buttons
+             no skipped heading level, unique ids, balanced tags, alt on images, type on buttons;
+             every image sized (width and height, so nothing shifts) with an explicit loading; every page but
+             404.html has a canonical address and is listed in sitemap.xml, and robots.txt exists
     links    every link and file reference inside the site resolves, #fragments included; a bare "#"
              is allowed only on a link marked data-todo (Résumé and Email, until Deepak gives them);
-             a link leaves the site only to his own contact links in src/data/contact.json (the mailto:
-             and LinkedIn); no other outside link until launch
+             a link leaves the site only to his own contact links in src/data/profile.json (the mailto:
+             and LinkedIn); a link starting "/" or with the site's own address resolves from site/
     words    every word a visitor can read (text, alt, aria-label, title, description) is on
              checks/allowed-words.txt. An allow-list, not a block-list: a new word fails until a person adds it.
-    budgets  the home page's HTML and CSS stay under 50 KB
+    budgets  every page's HTML plus the stylesheet stays under 50 KB
 
     python3 checks/check_site.py [--site DIR] [--show-words]
 Hits name the page and the kind. Unknown words are counted, not printed, unless --show-words is given
@@ -27,7 +29,8 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 # Elements whose end tag HTML lets you leave out; this site always writes them, so they are checked like the rest.
 BUDGET = 50 * 1024
 READ_ATTRS = ("alt", "aria-label", "title")
-_CONTACT = json.loads((ROOT / "src" / "data" / "contact.json").read_text())
+_PROFILE = json.loads((ROOT / "src" / "data" / "profile.json").read_text())
+_CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
 OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"]}
 
 
@@ -54,6 +57,10 @@ class Page(HTMLParser):
             self.headings.append(int(tag[1]))
         if tag == "img" and "alt" not in a:
             self.problems.append("html: an image has no alt")
+        if tag == "img" and not (a.get("width") and a.get("height") and a.get("loading") in ("lazy", "eager")):
+            self.problems.append("html: an image needs width, height and loading")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.meta["_canonical"] = a.get("href", "")
         if tag == "button" and a.get("type") not in ("button", "submit", "reset"):
             self.problems.append("html: a button has no type")
         if tag == "meta" and a.get("name"):
@@ -118,6 +125,8 @@ def check(site, show_words=False):
         if line:
             allowed.update(line.split())
     allowed |= words_of([_CONTACT["name"], _CONTACT["email"]])   # his own name and email, from the one place they live
+    sm = site / "sitemap.xml"
+    sitemap = set(re.findall(r"<loc>([^<]+)</loc>", sm.read_text())) if sm.exists() else set()
     parsed = {}
     for p in pages:
         pg = Page()
@@ -149,6 +158,9 @@ def check(site, show_words=False):
             u = urlparse(url)
             if url in OUTSIDE_OK:
                 continue
+            if url.startswith(SITE_URL):
+                url = "/" + url[len(SITE_URL):]
+                u = urlparse(url)
             if u.scheme or u.netloc:
                 here.append(name + ": links: leaves the site (%s); no outside links until launch" % (u.netloc or u.scheme))
                 continue
@@ -156,7 +168,8 @@ def check(site, show_words=False):
                 if not todo:
                     here.append(name + ": links: a bare # link not marked data-todo")
                 continue
-            target = (p.parent / u.path).resolve() if u.path else p
+            base = site if u.path.startswith("/") else p.parent
+            target = (base / u.path.lstrip("/")).resolve() if u.path else p
             if target.is_dir():
                 target = target / "index.html"
             if not target.exists() or site.resolve() not in target.parents and target != site.resolve():
@@ -166,16 +179,26 @@ def check(site, show_words=False):
                 tp = parsed.get(Path(target)) or parsed.get(site / target.relative_to(site.resolve()))
                 if tp is None or u.fragment not in tp.ids:
                     here.append(name + ": links: #%s is not on %s" % (u.fragment, target.name))
+        if name != "404.html":
+            if not pg.meta.get("_canonical", "").startswith(SITE_URL):
+                here.append(name + ": html: no canonical address on " + SITE_URL)
+            elif pg.meta["_canonical"] not in sitemap:
+                here.append(name + ": html: not listed in sitemap.xml")
         unknown = sorted(words_of(pg.words) - allowed)
         if unknown:
             here.append(name + ": words: %d not on checks/allowed-words.txt" % len(unknown)
                         + (" (" + ", ".join(unknown) + ")" if show_words else ""))
         problems += here
-    home = site / "index.html"
-    size = home.stat().st_size + sum(f.stat().st_size for f in (site / "assets").glob("*.css"))
-    print("budgets: home HTML and CSS %.1f KB of %d KB" % (size / 1024, BUDGET // 1024))
-    if size >= BUDGET:
-        problems.append("index.html: budgets: home HTML and CSS are %.1f KB, over %d KB" % (size / 1024, BUDGET // 1024))
+    css = sum(f.stat().st_size for f in (site / "assets").glob("*.css"))
+    heaviest = 0
+    for p in pages:
+        size = p.stat().st_size + css
+        heaviest = max(heaviest, size)
+        if size >= BUDGET:
+            problems.append("%s: budgets: HTML and CSS are %.1f KB, over %d KB" % (p.relative_to(site), size / 1024, BUDGET // 1024))
+    print("budgets: heaviest page with the stylesheet %.1f KB of %d KB" % (heaviest / 1024, BUDGET // 1024))
+    if not (site / "robots.txt").exists():
+        problems.append("robots.txt: missing")
     return problems
 
 

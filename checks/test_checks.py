@@ -60,6 +60,12 @@ with tempfile.TemporaryDirectory() as t:
     expect("a skipped heading level goes red", code == 1 and "heading jumps" in err)
     code, err = plant_in_site(tmp, "<div><p>Sample</div>")
     expect("an unclosed tag goes red", code == 1 and "does not close" in err)
+    code, err = plant_in_site(tmp, '<p><img src="assets/site.css" alt="Sample"></p>')
+    expect("an image without width, height and loading goes red", code == 1 and "needs width, height and loading" in err)
+    site = tmp / "site"
+    (site / "sitemap.xml").write_text("<urlset></urlset>")
+    code, err = site_check(site)
+    expect("a page left out of sitemap.xml goes red", code == 1 and "not listed in sitemap.xml" in err)
 
     # The privacy scan, in a throwaway repo holding this repo's scan and allowlist.
     repo = tmp / "repo"
