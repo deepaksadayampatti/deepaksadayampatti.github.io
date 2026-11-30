@@ -1,7 +1,8 @@
 # Every word a visitor may read on the site. An allow-list: a word not here fails the gate.
 # Add a word only in the pull request that uses it, after reading the page it appears on.
-# Lower case, any order; several words to a line. Made-up sample words are fine; real names,
-# employers, places and records never go here.
+# Any order; several words to a line. Made-up sample words are fine. Real names and records never go here,
+# except his employers' names (his yes, Nov 30), written exactly as shown. His own name and email are read
+# from src/data/contact.json, not listed here.
 
 a accent account across actions add added adding address addresses admin adoption after
 again agent agents ai alerts all allow allowed alongside alpenglow an and answers any
@@ -50,3 +51,46 @@ their there through triage triager tried turn types unless unsure update version
 
 # Nov 30: the triager trial replaces the eval set
 call calls figures formal issues matched mine missed nights over suggested sweep switched these trial weakest
+
+# v3 (Nov 30): the home page and the eight project pages, read in full. Employer, school and place names
+# are his, with his yes to naming his employers; his name and email are his own.
+about abu act ad advertising affected against agile aim airflow alone  analysis analyst analytics anna
+annual another application appreciation arcgis architect architecture areas arrived article assets assistant
+august automated average award aws bachelor backlog bangalore based be being bend better bi bias binary both
+bought break bring budget building canada candidate car cars cases catalog cataloging catalogs catalogued
+center centers chain challenge challenges cheaper cheapest checking chennai chicago churn ci claims clean
+clear client client's cloudwatch coding cognitive collaboration colour com community compares complete
+constraints consultants contact context control core council counties course coursework covering covers
+cracking create created critical cross csv cubes curate curating cursor customer cut database databases
+databricks dax dbt dealers dealerships december decision define defined degree deliver
+deliverables delivered delta department deployment dhabi dictionary difficult dimension directed disparate
+drift drive during education efficiency efficient eight enable end ended endorsed engagement engineers
+enhanced enterprise epics epitome establish established estimate evaluation excellence executive experience
+external fabric facing fact fairfax feasible features fed feeding feeds field fifa finance find five flask
+flow flows follows forecasting forest foundation freight full functional gains game gated gather gathering
+geographic george gis git give glance glossary gmail go goals governance government graduate grand gurobi
+harnesses head healthcare helped highs hourly hours hypothesis identify il inc independent independently india
+influence informatica information initiative intake integer interviews january jenkins jira jobs july june k
+key lake launch launched leadership leading learning led left legacy lesson liaison librispeech lineage little
+loaded longer loops low lp machine make maker making management managers manufacturing many maps mason master
+master's mcp mechanical median meet member messi metadata method metrics mexico microphone microsoft mission
+mixed ml modelled modern monitoring monthly months more move movements ms mu named nba need network nfl notion
+observed october online open opens optimal optimization optimize oracle other's others ours outside owned
+owners ownership paid paperwork parakeet partnered path patients pay pays penalty performance person's persons
+pharma pile pilot pipeline pipelines plain planning plant platform platform's platforms playbook plugin plus
+post power practice predicted predictions present presentations presented priced primary prix process produce
+program programming programs projected proposal provider publishers purview pythagorean quality r rail random
+raw re reactive ready recognition recommended redefined redshift referrals releases rely replace replacing
+required requirements research response resume retail reviewed richmond roadmap roadmaps ronaldo
+salary saving savings says scale schedule scheduled schedules science sciences scientist scope scored scorer
+scoring scraping scrum season seasons sections senior sentences series server servers shape show sigma simple
+skills slowly snowflake soft solve solved solver some source sources spend spent sponsor sport sports sprint
+sql sqlite stack staff staged stakeholders standardize standardizing standards statistics stories story
+strategy students supply systems tableau tables takes targeted tariff tariffs taught tax taxation tdt teaching
+team teams tech technical technology templates than theorem things those
+tidied tied towards trades trained trainee transfer transportation travel turned typed typescript uat unclear
+university university's unraveling until updates us use user va value valued variables vendor's vendors venue
+virginia visualization vs warehouse warm way web weeks were whether worked workers working workshops worth x
+yearly years
+# His employers, written exactly so (the privacy scan passes only these exact names):
+TheMathCompany TheMathCompany's

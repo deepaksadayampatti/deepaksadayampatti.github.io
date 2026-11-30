@@ -5,7 +5,8 @@
              no skipped heading level, unique ids, balanced tags, alt on images, type on buttons
     links    every link and file reference inside the site resolves, #fragments included; a bare "#"
              is allowed only on a link marked data-todo (Résumé and Email, until Deepak gives them);
-             no link leaves the site yet (no public repo to point at)
+             a link leaves the site only to his own contact links in src/data/contact.json (the mailto:
+             and LinkedIn); no other outside link until launch
     words    every word a visitor can read (text, alt, aria-label, title, description) is on
              checks/allowed-words.txt. An allow-list, not a block-list: a new word fails until a person adds it.
     budgets  the home page's HTML and CSS stay under 50 KB
@@ -14,6 +15,7 @@
 Hits name the page and the kind. Unknown words are counted, not printed, unless --show-words is given
 (on the Mac only: CI logs never show them).
 """
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -25,6 +27,8 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 # Elements whose end tag HTML lets you leave out; this site always writes them, so they are checked like the rest.
 BUDGET = 50 * 1024
 READ_ATTRS = ("alt", "aria-label", "title")
+_CONTACT = json.loads((ROOT / "src" / "data" / "contact.json").read_text())
+OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"]}
 
 
 class Page(HTMLParser):
@@ -113,6 +117,7 @@ def check(site, show_words=False):
         line = line.split("#", 1)[0].strip().lower()
         if line:
             allowed.update(line.split())
+    allowed |= words_of([_CONTACT["name"], _CONTACT["email"]])   # his own name and email, from the one place they live
     parsed = {}
     for p in pages:
         pg = Page()
@@ -142,6 +147,8 @@ def check(site, show_words=False):
                 break
         for tag, url, todo in pg.links:
             u = urlparse(url)
+            if url in OUTSIDE_OK:
+                continue
             if u.scheme or u.netloc:
                 here.append(name + ": links: leaves the site (%s); no outside links until launch" % (u.netloc or u.scheme))
                 continue
