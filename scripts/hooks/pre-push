@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Main takes changes only through a green PR, merged on GitHub. This refuses any push from this Mac to main:
+# new commits, a forced push or deleting it. Other branches go through untouched.
+# Emergency override, always logged: LIFEOS_ALLOW_MAIN_PUSH="<reason>" git push ...
+set -u
+main="refs/heads/main"
+log="${HOME}/Library/Logs/lifeos/main-push-override.log"
+refused=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "$main" ] || continue
+  if [ -n "${LIFEOS_ALLOW_MAIN_PUSH:-}" ]; then
+    mkdir -p "$(dirname "$log")"
+    printf '%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(basename "$(git rev-parse --show-toplevel)")" "$local_sha" "$LIFEOS_ALLOW_MAIN_PUSH" >> "$log"
+    echo "main push allowed by override; logged in $log" >&2
+    continue
+  fi
+  if [[ "$local_sha" =~ ^0+$ ]]; then what="deleting main"; else what="pushing to main"; fi
+  echo "refused: $what. Main takes changes only through a PR whose gate is green; push a branch and open a PR instead." >&2
+  refused=1
+done
+exit "$refused"

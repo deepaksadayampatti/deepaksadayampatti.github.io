@@ -1,0 +1,98 @@
+# Every word a visitor may read on the site. An allow-list: a word not here fails the gate.
+# Add a word only in the pull request that uses it, after reading the page it appears on.
+# Any order; several words to a line. Made-up sample words are fine. Real names and records never go here,
+# except his employers' names (his yes, Nov 30), written exactly as shown. His own name and email are read
+# from src/data/contact.json, not listed here.
+
+a accent account across actions add added adding address addresses admin adoption after
+again agent agents ai alerts all allow allowed alongside alpenglow an and answers any
+anything app appear approved apps are as asks at automatic b baseline became becomes
+before behind benchmark beside between bike block book brief briefly broke brought build
+builder builds built button by c calm came can card career case caught change changed
+changes chat check checks chose claude clearing clinic clutter code come comes commit
+company's compared completeness content cookies cost costs could counts customer's dark
+dashboard dashboards data date day decide decides deciding decisions deepak deleting
+delivery deployed design designed designers device dictation did diff do does
+drafted drafting drill each else email engineer engineering error eval every
+failed fails failure figure file files finish first fix fixed
+fixes folder for form forward found four fresh from gate gave github glow goatcounter
+granite grey ground grounds hand happens hard have here house how i if in ink inputs
+inside into ip iphone is it its job keeps kept knew known large larger later
+leaves leo let's level levels library life limits line linear lines link linkedin list
+listed live logs looks mac made main manager marks matters may me measure measured
+measures medium menu merge merged merges message misses model money month most moves
+moving must my myself n native needed needs never new newest next no none not notes
+nothing now number numbers of off offs on oncology one only opened opening or ordinary
+original os other out own owner page pages palette paragraph part parts pass passed passes
+paying people per person personal phone piece pieces pillars place
+plainly plan plans planted plants point press previous privacy private problem problems
+product products projects prompt public pull purpose put puts python quick raised ran rate
+reaches read reading reads real reasoning receipts record recorded recording
+records red referral renew replaced repo report reporting reports repository request
+result review reviews role rule rulebook rules run running runs résumé résumés s safe same
+sample sat saved say scan screen screens searching second see selected sending sent
+sentence serious service set settings short should shows signal signing since
+single site six size sized skim skip slip slipping small smaller snow so sort speech speed
+split stake stands start starts stay step steps stopped stops studies study summary
+sunk surprise swapped swift system taken talk task team's test testing tests text
+that the them then they thing third this three thursday time times title to today
+together told tool tools total trade tuned two txt type typical ui under up used
+users uses ux vendor visitor visits voice waiting was water we week weekly went what
+when where which while white who why will window with without word words work would write
+writing written wrong wrote year yes you
+
+# Nov 30: the loop and the Leo Voice walk-through (verified stages)
+apple apple's approval archive ask back because branch business called catch checked close cloud comment duplicate ending
+example feature feedback feels fewer finding fourteen goes good green haiku hands held holds hook hooks idea
+internal issue keyboard l last lead learn loop m miss models night nightly note november offer once ones opus
+phrase prd priority project pushed reach readers replaces requests rest round saw script searches seat sets ship
+shipped ships simulator slow sonnet sorted stage stages started status still sweeps take tell ten testers testflight
+their there through triage triager tried turn types unless unsure update version whole wiring writes xcode yet
+
+# Nov 30: the triager trial replaces the eval set
+call calls figures formal issues matched mine missed nights over suggested sweep switched these trial weakest
+
+# v3 (Nov 30): the home page and the eight project pages, read in full. Employer, school and place names
+# are his, with his yes to naming his employers; his name and email are his own.
+about abu act ad advertising affected against agile aim airflow alone  analysis analyst analytics anna
+annual another application appreciation arcgis architect architecture areas arrived article assets assistant
+august automated average award aws bachelor backlog bangalore based be being bend better bi bias binary both
+bought break bring budget building canada candidate car cars cases catalog cataloging catalogs catalogued
+center centers chain challenge challenges cheaper cheapest checking chennai chicago churn ci claims clean
+clear client client's cloudwatch coding cognitive collaboration colour com community compares complete
+constraints consultants contact context control core council counties course coursework covering covers
+cracking create created critical cross csv cubes curate curating cursor customer cut database databases
+databricks dax dbt dealers dealerships december decision define defined degree deliver
+deliverables delivered delta department deployment dhabi dictionary difficult dimension directed disparate
+drift drive during education efficiency efficient eight enable end ended endorsed engagement engineers
+enhanced enterprise epics epitome establish established estimate evaluation excellence executive experience
+external fabric facing fact fairfax feasible features fed feeding feeds field fifa finance find five flask
+flow flows follows forecasting forest foundation freight full functional gains game gated gather gathering
+geographic george gis git give glance glossary gmail go goals governance government graduate grand gurobi
+harnesses head healthcare helped highs hourly hours hypothesis identify il inc independent independently india
+influence informatica information initiative intake integer interviews january jenkins jira jobs july june k
+key lake launch launched leadership leading learning led left legacy lesson liaison librispeech lineage little
+loaded longer loops low lp machine make maker making management managers manufacturing many maps mason master
+master's mcp mechanical median meet member messi metadata method metrics mexico microphone microsoft mission
+mixed ml modelled modern monitoring monthly months more move movements ms mu named nba need network nfl notion
+observed october online open opens optimal optimization optimize oracle other's others ours outside owned
+owners ownership paid paperwork parakeet partnered path patients pay pays penalty performance person's persons
+pharma pile pilot pipeline pipelines plain planning plant platform platform's platforms playbook plugin plus
+post power practice predicted predictions present presentations presented priced primary prix process produce
+program programming programs projected proposal provider publishers purview pythagorean quality r rail random
+raw re reactive ready recognition recommended redefined redshift referrals releases rely replace replacing
+required requirements research response resume retail reviewed richmond roadmap roadmaps ronaldo
+salary saving savings says scale schedule scheduled schedules science sciences scientist scope scored scorer
+scoring scraping scrum season seasons sections senior sentences series server servers shape show sigma simple
+skills slowly snowflake soft solve solved solver some source sources spend spent sponsor sport sports sprint
+sql sqlite stack staff staged stakeholders standardize standardizing standards statistics stories story
+strategy students supply systems tableau tables takes targeted tariff tariffs taught tax taxation tdt teaching
+team teams tech technical technology templates than theorem things those
+tidied tied towards trades trained trainee transfer transportation travel turned typed typescript uat unclear
+university university's unraveling until updates us use user va value valued variables vendor's vendors venue
+virginia visualization vs warehouse warm way web weeks were whether worked workers working workshops worth x
+yearly years
+# His employers, written exactly so (the privacy scan passes only these exact names):
+TheMathCompany TheMathCompany's
+# The 404 page (Nov 30).
+has home moved

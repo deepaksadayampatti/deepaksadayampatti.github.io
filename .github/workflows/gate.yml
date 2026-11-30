@@ -1,0 +1,37 @@
+name: gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: gate
+    # GitHub's machines, or a runner on the Mac while the free minutes are used up (lifeos docs/runbooks/ci-runner.md).
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-24.04"') }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: runner.environment == 'github-hosted'
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python3 build.py
+      - name: Site checks (html, links, word allow-list, budgets)
+        run: python3 checks/check_site.py
+      - name: Privacy scan (shapes; the private word list never leaves the Mac)
+        env:
+          LIFEOS_SHAPES_ONLY: "1"
+        run: |
+          bash scripts/check-private.sh --all
+          bash scripts/check-private.sh --history
+      - name: The checks can fail (planted words, links and shapes)
+        # An empty HOME, as on GitHub's machines: the Mac's private word list stays out of this test.
+        run: mkdir -p "$RUNNER_TEMP/home" && HOME="$RUNNER_TEMP/home" python3 checks/test_checks.py

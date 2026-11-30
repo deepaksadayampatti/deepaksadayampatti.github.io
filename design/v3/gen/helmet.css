@@ -1,0 +1,102 @@
+:root{
+  --bg:#f2f2f7; --band:#f2f2f7; --card:#ffffff; --tile:#f2f2f7;
+  --ink:#1d1d1f; --sub:#6e6e73;
+  --line:rgba(60,60,67,0.18); --line-strong:rgba(60,60,67,0.36);
+  --acc:#0066cc; --tint:#0071e3; --tint-hover:#0077ed; --on-acc:#ffffff;
+  --btn:#1d1d1f; --btn-hover:#3a3a3d; --on-btn:#ffffff; --ghost-hover:rgba(0,0,0,0.05);
+  --nav:rgba(242,242,247,0.72);
+  --lift:0 2px 6px rgba(0,0,0,0.06), 0 22px 44px rgba(0,0,0,0.14);
+  --k-data:#ff9500; --k-platform:#34c759; --k-ai:#5856d6; --k-opt:#ff2d55;
+  --ease:cubic-bezier(0.2,0.8,0.2,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000; --band:#000000; --card:#1c1c1e; --tile:#2c2c2e;
+    --ink:#f5f5f7; --sub:#a1a1a6;
+    --line:rgba(84,84,88,0.6); --line-strong:rgba(120,120,128,0.7);
+    --acc:#2997ff; --tint:#0a84ff; --tint-hover:#339cff;
+    --btn:#f5f5f7; --btn-hover:#ffffff; --on-btn:#1d1d1f; --ghost-hover:rgba(255,255,255,0.1);
+    --nav:rgba(22,22,23,0.72);
+    --lift:0 0 0 0.5px rgba(255,255,255,0.14), 0 22px 44px rgba(0,0,0,0.6);
+    --k-data:#ff9f0a; --k-platform:#30d158; --k-ai:#5e5ce6; --k-opt:#ff375f;
+  }
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg)}
+::selection{background:var(--tint);color:#ffffff}
+a{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--tint);outline-offset:3px;border-radius:8px}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+
+/* the black hero keeps its own colours in light and dark */
+.hero{--ink:#f5f5f7;--sub:#a1a1a6;--line:rgba(255,255,255,0.14);--line-strong:rgba(255,255,255,0.34);
+  --acc:#2997ff;--btn:#f5f5f7;--btn-hover:#ffffff;--on-btn:#1d1d1f;--ghost-hover:rgba(255,255,255,0.1);
+  background:#000000;color:var(--ink)}
+
+/* the one lit object: one light from above, one shadow below */
+.lit{background:linear-gradient(180deg,#3a3a3d 0%,#232325 38%,#1c1c1e 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 0 0 0.5px rgba(255,255,255,0.08), 0 40px 70px -24px rgba(0,0,0,0.9)}
+.beam{background:radial-gradient(60% 70% at 50% 0%,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0.05) 40%,rgba(255,255,255,0) 72%)}
+
+/* bar: glass, and the name arrives as the large title leaves */
+.nl{color:var(--ink);opacity:0.8;transition:opacity 0.2s var(--ease)}
+.nl:hover{opacity:1}
+@supports (animation-timeline: scroll()){
+  .navname{animation:navname linear both;animation-timeline:scroll(root);animation-range:150px 300px}
+  @keyframes navname{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* tappable text: the tint, with a chevron */
+.lk{color:var(--acc);text-decoration:none}
+.lk .chev,.card .chev{transition:transform 0.25s var(--ease)}
+.lk:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lk:hover .chev{transform:translateX(3px)}
+.back .chev{transform:rotate(180deg)}
+.back{color:var(--sub);transition:color 0.2s var(--ease)}
+.back:hover{color:var(--ink)}
+.mail{transition:color 0.2s var(--ease)}
+.mail:hover{color:var(--acc)}
+.go{color:var(--acc)}
+
+/* buttons react on press */
+.btn{transition:background-color 0.2s var(--ease),transform 0.2s var(--ease)}
+.btn-tint{background:var(--tint);color:#ffffff;border:1px solid transparent}
+.btn-tint:hover{background:var(--tint-hover)}
+.btn-solid{background:var(--btn);color:var(--on-btn);border:1px solid var(--btn)}
+.btn-solid:hover{background:var(--btn-hover)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn-ghost:hover{background:var(--ghost-hover)}
+.btn:active{transform:scale(0.96)}
+.btn:focus-visible{border-radius:999px}
+
+/* project tiles: matte at rest, lifted under the pointer like the Dock */
+.card{background:var(--card);transform-origin:center bottom;
+  transition:transform 0.38s var(--ease),box-shadow 0.38s var(--ease)}
+.card:focus-visible{border-radius:28px}
+.card:active{transform:scale(0.98);transition-duration:0.12s}
+@media (hover:hover){
+  .card:hover,.card:focus-visible{transform:translateY(-6px) scale(1.025);box-shadow:var(--lift);z-index:2}
+  .card:hover + .card,.card:has(+ .card:hover),
+  .card:focus-visible + .card,.card:has(+ .card:focus-visible){transform:translateY(-2px) scale(1.008)}
+  .card:hover .chev{transform:translateX(3px)}
+  .card:active{transform:translateY(-2px) scale(0.99)}
+}
+.k-data{background:var(--k-data)} .k-platform{background:var(--k-platform)}
+.k-ai{background:var(--k-ai)} .k-opt{background:var(--k-opt)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .navname{animation:none}
+  .card,.card:hover,.card:focus-visible,.card:hover + .card,.card:has(+ .card:hover),
+  .card:focus-visible + .card,.card:has(+ .card:focus-visible),.card:active,.btn,.btn:active{transform:none;transition:box-shadow 0.2s ease,background-color 0.2s ease}
+  .lk .chev,.card .chev,.lk:hover .chev,.card:hover .chev{transform:none;transition:none}
+  .back .chev{transform:rotate(180deg)}
+}
+
+/* Settings-style grouped cell */
+.cell{background:var(--card);border-radius:22px}
+.cell > :first-child{border-top:0 !important}
+.beam2{background:radial-gradient(46% 40% at 50% 52%,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.04) 45%,rgba(255,255,255,0) 75%)}
+.beam3{background:radial-gradient(90% 34% at 50% 66%,rgba(255,255,255,0.15) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0) 80%)}

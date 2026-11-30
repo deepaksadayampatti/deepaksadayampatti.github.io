@@ -1,0 +1,1073 @@
+{
+  "_about": "Everything the site says about Deepak, in one place: the build reads this file. Facts come from the resume repo (contact.yaml, facts.yaml, projects.yaml); nothing here is reworded beyond it. To add a project, add one entry to projects (see README). Project kinds: data (orange), platform (green), ai (indigo), opt (pink).",
+  "site": {
+    "url": "https://deepak2094.github.io/",
+    "launched": false
+  },
+  "person": {
+    "name": "Deepak Sadayampatti",
+    "email": "deepaksadayampatti@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/deepak-sadayampatti",
+    "job_title": "Senior Data Analyst",
+    "locality": "Richmond",
+    "region": "VA",
+    "works_for": "Virginia Department of Taxation",
+    "alumni_of": [
+      "George Mason University",
+      "Anna University"
+    ],
+    "resume": ""
+  },
+  "roles": [
+    {
+      "title": "Senior Data Analyst",
+      "employer": "Virginia Department of Taxation",
+      "dates": "May 2024 &ndash; Present",
+      "place": "Richmond, VA",
+      "line": "I lead the data governance platform end to end, and I build the pipelines and dashboards myself.",
+      "bullets": [
+        "Built a Purview data governance platform cataloging 10,000+ tables across 20 databases with 10 internal teams: $2.5M in annual staff-time savings.",
+        "Built 4+ Informatica pipelines from Oracle sources through the data lake and warehouse to cubes and Power BI.",
+        "Enhanced 15+ enterprise tax dashboards, writing the SQL for new metrics."
+      ],
+      "projects": [
+        [
+          "data-governance",
+          "Data governance platform"
+        ],
+        [
+          "data-strategy",
+          "Enterprise data strategy"
+        ]
+      ]
+    },
+    {
+      "title": "Senior Data Scientist",
+      "employer": "TheMathCompany",
+      "dates": "July 2021 &ndash; May 2024",
+      "place": "Chicago, IL",
+      "line": "Product owner and analytics lead on pharma, life sciences, retail and advertising client work.",
+      "bullets": [
+        "Product Owner of a 10-member team that launched US Oncology performance reporting: $2M in annual staff-time savings.",
+        "Led 4 data engineers to bring Referral Maps and Alerts in house: $0.5M a year in vendor costs.",
+        "Led 3 data engineers building a Customer 360 warehouse, fed by 5+ pipelines from 6 sources."
+      ],
+      "projects": [
+        [
+          "referral-alerts",
+          "Referral maps and alerts"
+        ],
+        [
+          "oncology-reporting",
+          "Oncology performance reporting"
+        ]
+      ]
+    },
+    {
+      "title": "Graduate Research Assistant | GIS Analyst",
+      "employer": "George Mason University",
+      "dates": "January 2020 &ndash; May 2021",
+      "place": "Fairfax, VA",
+      "line": "Research and teaching alongside my master&rsquo;s degree.",
+      "bullets": [
+        "Built a Python Flask web application that made metadata updates for Virginia counties 80% more efficient, now used by the university&rsquo;s Geographic Department.",
+        "Designed and taught 20 hours of workshops on Python, web scraping and data analysis for over 80 students."
+      ],
+      "projects": []
+    },
+    {
+      "title": "Decision Scientist",
+      "employer": "Mu Sigma Inc.",
+      "dates": "June 2016 &ndash; October 2018",
+      "place": "Bangalore, India",
+      "line": "Analytics for the engineering and program teams of an online advertising platform. Trainee Decision Scientist until October 2017.",
+      "bullets": [
+        "Built a Random Forest churn model in Python on 600+ features, leading a team of 4.",
+        "Ran an A/B test on a new ad feature and recommended the Go/No Go decision.",
+        "Designed a SQL-fed Power BI dashboard for 3 publishers that cut Program Managers&rsquo; review time by 20%."
+      ],
+      "projects": []
+    }
+  ],
+  "education": [
+    [
+      "Master of Science, Data Analytics Engineering",
+      "George Mason University, Fairfax, VA. 2019 &ndash; 2021"
+    ],
+    [
+      "Bachelor of Science, Mechanical Engineering",
+      "Anna University, Chennai, India. 2016"
+    ]
+  ],
+  "recognition": [
+    [
+      "Value Award",
+      "TheMathCompany, October 2022"
+    ],
+    [
+      "Appreciation Award",
+      "TheMathCompany, August 2022"
+    ],
+    [
+      "Value Award",
+      "TheMathCompany, December 2021"
+    ],
+    [
+      "Epitome of Excellence, team award",
+      "TheMathCompany, October 2021"
+    ]
+  ],
+  "writing": [
+    [
+      "FIFA: Ronaldo vs Messi",
+      "Towards Data Science",
+      ""
+    ],
+    [
+      "The Pythagorean Theorem in Sports",
+      "Medium",
+      ""
+    ],
+    [
+      "Cracking the Code: Unraveling Cognitive Bias in Decision Making",
+      "LinkedIn article",
+      ""
+    ],
+    [
+      "The 2010 Abu Dhabi Grand Prix, read as a decision problem",
+      "LinkedIn post",
+      ""
+    ]
+  ],
+  "skills": [
+    [
+      "Analytics",
+      "SQL, Python, R, A/B testing, hypothesis testing, time series"
+    ],
+    [
+      "BI",
+      "Power BI, DAX, Microsoft Fabric, Tableau, ArcGIS"
+    ],
+    [
+      "Data engineering",
+      "Informatica, Databricks, Airflow, Snowflake, dbt, Microsoft Purview"
+    ],
+    [
+      "Product",
+      "Roadmaps, business requirements, user stories and epics, Agile Scrum, UAT, Jira"
+    ],
+    [
+      "AI engineering",
+      "Claude Code, agents, MCP servers, evaluation harnesses"
+    ]
+  ],
+  "projects": [
+    {
+      "slug": "referral-alerts",
+      "group": "work",
+      "kind": "data",
+      "icon": "pin",
+      "tag": "TheMathCompany · Pharma",
+      "title": "Referral maps and alerts, brought in house",
+      "line": "Led four data engineers on a Databricks pipeline and referral models built on claims data.",
+      "result": "$0.5M a year in vendor costs ended. Predictions 20% better than the vendor&rsquo;s.",
+      "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
+      "lede": "A pharma client was paying an outside vendor for two things it could not shape. <b>I led the team that built both in house, in six months.</b>",
+      "summary": [
+        [
+          "My role",
+          "Led the initiative end to end."
+        ],
+        [
+          "Team",
+          "Four data engineers, off site, and a client-facing team."
+        ],
+        [
+          "Time",
+          "Six months: design, build, pilot, full deployment."
+        ],
+        [
+          "Result",
+          "<strong>$0.5M a year</strong> in vendor costs ended. Referral predictions <strong>20% better</strong> than the vendor&rsquo;s."
+        ],
+        [
+          "Stack",
+          "Databricks, Airflow, Delta Lake, AWS S3, Jenkins, Git, CloudWatch."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "Referral maps show how patients move from one healthcare provider to another. Referral alerts bring those movements to the field teams who act on them."
+            },
+            {
+              "p": "The client bought both from an outside vendor. That left little control over the business rules behind them, and the alerts arrived slowly and were not targeted."
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "What we built",
+          "title": "What we built",
+          "blocks": [
+            {
+              "p": "One pipeline on claims data, feeding referral models, feeding the maps and alerts that go to field teams."
+            },
+            {
+              "flow": [
+                [
+                  "Claims data",
+                  "Monthly and weekly feeds."
+                ],
+                [
+                  "Pipeline",
+                  "Databricks, Airflow and Delta Lake on AWS S3, with data quality checks."
+                ],
+                [
+                  "Referral models",
+                  "Observed and predicted referrals, with machine learning."
+                ],
+                [
+                  "Maps and alerts",
+                  "Provider-to-provider referral flows and provider influence scoring."
+                ],
+                [
+                  "Field teams",
+                  "Alerts delivered to the client&rsquo;s field systems."
+                ]
+              ],
+              "label": "Flow: claims data, then the pipeline, then referral models, then maps and alerts, then field teams"
+            },
+            {
+              "ul": [
+                "Releases through Jenkins and Git, so the business rules became ours to change.",
+                "Monitoring in CloudWatch.",
+                "Delivered in four steps: design, build, pilot, then full deployment."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part",
+          "nav": "My part",
+          "title": "My part, and the team&rsquo;s",
+          "blocks": [
+            {
+              "p": "I led this. I did not build the models myself, and the engineers built the pipeline. It matters to me that this page says so."
+            },
+            {
+              "split": [
+                [
+                  "What I did",
+                  [
+                    "Led the initiative end to end, from design to full deployment.",
+                    "Defined the provider-to-provider referral flows and the provider influence scoring for field teams.",
+                    "Directed four data engineers and led the model work.",
+                    "Ran sprint planning and the backlog, and worked with the client-facing team."
+                  ]
+                ],
+                [
+                  "What the team did",
+                  [
+                    "Built the claims-data pipeline on Databricks, Airflow and Delta Lake.",
+                    "Built and trained the referral models.",
+                    "Set up the data quality checks, releases and monitoring."
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "$0.5M",
+                  "a year in vendor costs, ended by replacing the legacy vendors."
+                ],
+                [
+                  "20%",
+                  "better referral predictions than the vendor&rsquo;s."
+                ]
+              ]
+            },
+            {
+              "note": [
+                "About the figure.",
+                "The $0.5M counts both deliverables, the maps and the alerts. TheMathCompany&rsquo;s public case study covers the alerts alone and reports $250K a year."
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "oncology-reporting",
+        "data-governance"
+      ]
+    },
+    {
+      "slug": "oncology-reporting",
+      "group": "work",
+      "kind": "data",
+      "icon": "chart",
+      "tag": "TheMathCompany · Pharma",
+      "title": "Oncology performance reporting",
+      "line": "Product Owner of a 10-member team and primary liaison across 6 cross-functional teams, on AWS Redshift.",
+      "result": "$2M in annual staff-time savings.",
+      "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
+      "lede": "Performance reporting for US Oncology stakeholders needed one product that six teams could build together. <b>As Product Owner, I led the team that launched it.</b>",
+      "summary": [
+        [
+          "My role",
+          "Product Owner of a 10-member team, and primary liaison across 6 cross-functional teams."
+        ],
+        [
+          "Teams",
+          "Data Engineering, Data Visualization, Business Engagement, Finance and Forecasting, and my own."
+        ],
+        [
+          "Result",
+          "<strong>$2M a year</strong> in staff-time savings."
+        ],
+        [
+          "Stack",
+          "AWS, with Redshift."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "US Oncology stakeholders needed performance reporting they could rely on, and the work behind it sat across six teams."
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "What we built",
+          "title": "What we built",
+          "blocks": [
+            {
+              "p": "A reporting product on AWS, with Redshift, that redefined performance reporting for US Oncology stakeholders."
+            }
+          ]
+        },
+        {
+          "id": "part",
+          "nav": "My part",
+          "title": "My part",
+          "blocks": [
+            {
+              "ul": [
+                "Product Owner of the 10-member team that launched the product.",
+                "Primary liaison between six cross-functional teams: Data Engineering, Data Visualization, Business Engagement, Finance and Forecasting, and my own.",
+                "Set the product roadmap."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "$2M",
+                  "a year in staff-time savings."
+                ],
+                [
+                  "6",
+                  "cross-functional teams working to one roadmap."
+                ]
+              ]
+            },
+            {
+              "note": [
+                "About the figure.",
+                "Staff time saved, valued at the average salary: the same method as the governance platform&rsquo;s figure."
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "data-governance",
+        "referral-alerts"
+      ]
+    },
+    {
+      "slug": "data-governance",
+      "group": "work",
+      "kind": "platform",
+      "icon": "db",
+      "tag": "Virginia Department of Taxation · Government",
+      "title": "A data governance platform for 10 teams",
+      "line": "A Microsoft Purview catalog of 10,000+ tables across 20 mission-critical databases.",
+      "result": "$2.5M in annual staff-time savings.",
+      "kicker": "Virginia Department of Taxation · Senior Data Analyst",
+      "lede": "Data was hard to find, and it was not clear who owned it. <b>I lead the platform that catalogs it, built with 10 internal teams.</b>",
+      "summary": [
+        [
+          "My role",
+          "Lead the data governance platform end to end."
+        ],
+        [
+          "Teams",
+          "10 internal teams, gathering, curating and standardizing enterprise data assets."
+        ],
+        [
+          "Scope",
+          "10,000+ tables across 20 mission-critical databases."
+        ],
+        [
+          "Result",
+          "<strong>$2.5M a year</strong> in staff-time savings."
+        ],
+        [
+          "Stack",
+          "Microsoft Purview, Informatica, Oracle, Power BI, Jira."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "People across the department spent hours finding answers. Data was difficult to find, ownership was unclear, and the sources were disparate."
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "What we built",
+          "title": "What we built",
+          "blocks": [
+            {
+              "p": "A data catalog in Microsoft Purview, covering the path data takes from its source to the reports people read."
+            },
+            {
+              "flow": [
+                [
+                  "Oracle sources",
+                  "The systems the department runs on."
+                ],
+                [
+                  "Data lake",
+                  "Raw data, loaded by Informatica pipelines."
+                ],
+                [
+                  "Warehouse",
+                  "Fact and dimension tables."
+                ],
+                [
+                  "Cubes",
+                  "Ready for analysis."
+                ],
+                [
+                  "Power BI",
+                  "The reports and dashboards people use."
+                ]
+              ],
+              "label": "Flow: Oracle sources, then the data lake, then the warehouse, then cubes, then Power BI"
+            },
+            {
+              "ul": [
+                "A data dictionary, data lineage and an endorsed business glossary in Purview.",
+                "10,000+ tables catalogued across 20 mission-critical databases.",
+                "Alongside it, I build Informatica pipelines and enterprise dashboards myself."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part",
+          "nav": "My part",
+          "title": "My part",
+          "blocks": [
+            {
+              "p": "I lead the platform end to end. I led the collaboration across 10 internal teams to gather, curate and standardize their data assets, and I turned what they needed into epics for the work."
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "$2.5M",
+                  "a year in staff-time savings."
+                ],
+                [
+                  "10,000+",
+                  "tables catalogued, across 20 databases."
+                ]
+              ]
+            },
+            {
+              "note": [
+                "About the figure.",
+                "Staff time saved: the hours people across teams no longer spend finding answers, valued at the average salary of technical staff. It is an estimate of time value, not a budget cut."
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "data-strategy",
+        "referral-alerts"
+      ]
+    },
+    {
+      "slug": "data-strategy",
+      "group": "work",
+      "kind": "platform",
+      "icon": "compass",
+      "tag": "Virginia Department of Taxation · Government",
+      "title": "An enterprise data strategy",
+      "line": "Defined with executive leadership and external consultants, from 60 interviews across 28 functional areas.",
+      "result": "Projected to deliver $1M+ a year in efficiency gains.",
+      "kicker": "Virginia Department of Taxation · Senior Data Analyst",
+      "lede": "Each business team worked with its data on its own. <b>I helped define one data strategy for the whole department.</b>",
+      "summary": [
+        [
+          "My role",
+          "Partnered with executive leadership and external consultants to define the strategy, and presented it to leadership."
+        ],
+        [
+          "Scope",
+          "60 interviews across 28 functional areas."
+        ],
+        [
+          "Status",
+          "The strategy is complete. The program is being established."
+        ],
+        [
+          "Result",
+          "<strong>$1M+ a year</strong> in efficiency gains, projected."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "The interviews found four challenges."
+            },
+            {
+              "ul": [
+                "Data is difficult to find.",
+                "Ownership is unclear.",
+                "Data sources are disparate.",
+                "Data management is reactive."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "The plan",
+          "title": "The plan",
+          "blocks": [
+            {
+              "p": "A roadmap in three stages, building on the Purview data governance platform, with a response to each challenge across people, process and technology."
+            },
+            {
+              "flow": [
+                [
+                  "Establish the foundation",
+                  "A data sponsor, a governance council and named data owners."
+                ],
+                [
+                  "Enable scale",
+                  "Governance standards, a community of practice and a modern warehouse."
+                ],
+                [
+                  "Optimize and create value",
+                  "Use cases tied to goals, and data quality measures."
+                ]
+              ],
+              "label": "Roadmap: establish the foundation, then enable scale, then optimize and create value"
+            }
+          ]
+        },
+        {
+          "id": "part",
+          "nav": "My part",
+          "title": "My part",
+          "blocks": [
+            {
+              "p": "I did not architect this. I worked with the external consultants and the executive leadership team to define the plan, helped identify the process, and created the strategy presentations and presented them to leadership."
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "$1M+",
+                  "a year in efficiency gains, projected."
+                ],
+                [
+                  "60",
+                  "interviews across 28 functional areas."
+                ]
+              ]
+            },
+            {
+              "note": [
+                "About the figure.",
+                "Projected until the program is established. Hours saved a week, times the people affected, times working weeks, times an hourly rate. At the low end, 200 people saving 2 hours a week for 50 weeks, at the median pay of information technology workers, comes to about $1.05M a year."
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "data-governance",
+        "oncology-reporting"
+      ]
+    },
+    {
+      "slug": "life-os",
+      "group": "side",
+      "kind": "ai",
+      "icon": "layers",
+      "tag": "Independent · AI agents",
+      "title": "Life OS, a personal system run by AI agents",
+      "line": "Built with Claude coding agents in Python, Swift and TypeScript. I write the rules and give each yes.",
+      "result": "Every change gated by CI, with 1,600+ automated tests and a five-step playbook.",
+      "kicker": "Independent · AI agents",
+      "lede": "A person&rsquo;s admin and open loops, held in the head. <b>I built a system of AI agents to close every open loop, with written rules and a gate on every merge.</b>",
+      "summary": [
+        [
+          "My role",
+          "All of it: the problem, the rules and the architecture. Claude coding agents write the code, and I give each yes."
+        ],
+        [
+          "Scope",
+          "One repository of 14 parts, in Python, Swift and TypeScript."
+        ],
+        [
+          "Checks",
+          "<strong>1,600+</strong> automated tests, and one required check on every merge."
+        ],
+        [
+          "Stack",
+          "Claude Code (Opus, Sonnet, Haiku), MCP, GitHub Actions, Notion, Linear."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "Admin, paperwork and open loops pile up, and they live in one person&rsquo;s head. The aim is simple to say: close every open loop."
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "What I built",
+          "title": "What I built",
+          "blocks": [
+            {
+              "p": "Every change follows the same five steps, and nothing merges until the gate is green."
+            },
+            {
+              "flow": [
+                [
+                  "Start",
+                  "The need, in plain words."
+                ],
+                [
+                  "Plan",
+                  "What will be built and why, reviewed before code."
+                ],
+                [
+                  "Build",
+                  "Agents write the code in small steps."
+                ],
+                [
+                  "Before merge",
+                  "One required check: tests, a privacy scan and the rules."
+                ],
+                [
+                  "Close",
+                  "The work tidied, and one lesson turned into a rule."
+                ]
+              ],
+              "label": "Playbook: start, then plan, then build, then before merge, then close"
+            },
+            {
+              "ul": [
+                "A written rulebook the agents read first.",
+                "An MCP server with 8 tools, and a plugin of 11 skills for agent work.",
+                "6 scheduled jobs, with a drift check that compares the job list with what is running.",
+                "Intake pipelines: rules read known templates, Claude reads the rest, and every proposal is checked against 100 rules and staged before it is written."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part",
+          "nav": "My part",
+          "title": "My part, and the agents&rsquo;",
+          "blocks": [
+            {
+              "split": [
+                [
+                  "What I do",
+                  [
+                    "Own the problem, the rules and the architecture.",
+                    "Brief the agents and review their plans.",
+                    "Give each yes before anything merges."
+                  ]
+                ],
+                [
+                  "What the agents do",
+                  [
+                    "Write the code, in Python, Swift and TypeScript.",
+                    "Review each other&rsquo;s work, with cheaper models checking.",
+                    "Run the scheduled jobs."
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "1,600+",
+                  "automated tests, run on every change."
+                ],
+                [
+                  "14",
+                  "parts in one repository, each behind the same gate."
+                ]
+              ]
+            },
+            {
+              "note": [
+                "About the figures.",
+                "Counts as of November 2026. The repository is private, and it holds made-up data only."
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "dictation",
+        "sports-schedules"
+      ]
+    },
+    {
+      "slug": "dictation",
+      "group": "side",
+      "kind": "ai",
+      "icon": "mic",
+      "tag": "Independent · Mac and iPhone",
+      "title": "An on-device dictation app",
+      "line": "A Parakeet speech model on Core ML, with a clean-up scorer over 182 test sentences. Shipped through TestFlight.",
+      "result": "1.44% word error rate at 166x real-time speed on LibriSpeech.",
+      "kicker": "Independent · Mac and iPhone",
+      "lede": "Dictation that runs on the device, so speech never leaves it. <b>I led the product and its evaluation; coding agents wrote the code.</b>",
+      "summary": [
+        [
+          "My role",
+          "Product and evaluation, with code by agents."
+        ],
+        [
+          "Platform",
+          "Mac and iPhone, in Swift. Shipped through TestFlight."
+        ],
+        [
+          "Model",
+          "Parakeet TDT 0.6B speech-to-text, on Core ML."
+        ],
+        [
+          "Result",
+          "<strong>1.44%</strong> word error rate at <strong>166x</strong> real-time speed on LibriSpeech."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "Replace a paid dictation app with one that runs on the device and keeps speech private."
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "What I built",
+          "title": "What I built",
+          "blocks": [
+            {
+              "flow": [
+                [
+                  "Speech",
+                  "From the microphone, on a Mac or an iPhone."
+                ],
+                [
+                  "Speech model",
+                  "Parakeet TDT 0.6B on Core ML, on the device."
+                ],
+                [
+                  "Clean-up",
+                  "Scored over 182 made-up test sentences."
+                ],
+                [
+                  "Text",
+                  "Typed where the cursor is."
+                ]
+              ],
+              "label": "Flow: speech, then the speech model, then clean-up, then text"
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "1.44%",
+                  "word error rate on the LibriSpeech benchmark."
+                ],
+                [
+                  "166x",
+                  "real-time speed, on an M5 Mac."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "life-os",
+        "supply-chain"
+      ]
+    },
+    {
+      "slug": "sports-schedules",
+      "group": "side",
+      "kind": "opt",
+      "icon": "cal",
+      "tag": "Independent · Optimization",
+      "title": "NBA and NFL schedule optimization",
+      "line": "Integer programs in Python and Gurobi, with hard rules, priced soft rules and warm starts.",
+      "result": "Complete schedules for a 256-game NFL season and a 1,230-game NBA season.",
+      "kicker": "Independent · Optimization · Master&rsquo;s coursework",
+      "lede": "A season schedule must meet hard rules and should meet many soft ones. <b>I built integer programs that produce complete seasons.</b>",
+      "summary": [
+        [
+          "Context",
+          "Coursework during my master&rsquo;s degree."
+        ],
+        [
+          "Method",
+          "Integer programming in Python and Gurobi."
+        ],
+        [
+          "Scope",
+          "A 256-game NFL season and a 1,230-game NBA season."
+        ],
+        [
+          "Result",
+          "Complete schedules for both seasons."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "Every game needs a date and a venue. Some rules can never break; others can bend, at a cost."
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "What I built",
+          "title": "What I built",
+          "blocks": [
+            {
+              "ul": [
+                "Hard rules as constraints that every schedule must meet.",
+                "Soft rules priced by penalty variables, so the solver trades them off.",
+                "Warm starts, then fix and re-solve, to reach a feasible season."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "15,458",
+                  "binary variables for the 256-game NFL season."
+                ],
+                [
+                  "68,019",
+                  "binary variables for the 1,230-game NBA season."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "supply-chain",
+        "life-os"
+      ]
+    },
+    {
+      "slug": "supply-chain",
+      "group": "side",
+      "kind": "opt",
+      "icon": "truck",
+      "tag": "Independent · Optimization",
+      "title": "Supply chain network optimization",
+      "line": "A transportation LP and a mixed-integer model for 77,988 cars from 12 plants to 160 dealerships.",
+      "result": "Manufacturing and tariffs drive 99.9% of the $1.09B yearly cost.",
+      "kicker": "Independent · Optimization · Master&rsquo;s coursework",
+      "lede": "A car maker ships 77,988 cars a year from 12 plants to 160 dealerships. <b>I modelled the network to find the cheapest plan, and whether new rail centers pay back.</b>",
+      "summary": [
+        [
+          "Context",
+          "Coursework during my master&rsquo;s degree."
+        ],
+        [
+          "Scope",
+          "9 models, 12 plants in the US, Canada and Mexico, 160 dealerships, 50 candidate rail transfer centers."
+        ],
+        [
+          "Method",
+          "A transportation LP, then a mixed-integer model of which rail centers to build."
+        ],
+        [
+          "Result",
+          "An optimal plan at <strong>$1.09B</strong> a year."
+        ]
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "nav": "The problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "p": "Which plant should build each car, how should it travel, and is any of the 50 candidate rail transfer centers worth building?"
+            }
+          ]
+        },
+        {
+          "id": "built",
+          "nav": "What I built",
+          "title": "What I built",
+          "blocks": [
+            {
+              "flow": [
+                [
+                  "Course data",
+                  "Plants, models, dealers and costs, in CSV."
+                ],
+                [
+                  "SQLite",
+                  "One database the models read."
+                ],
+                [
+                  "Transportation LP",
+                  "Build, freight and tariff costs."
+                ],
+                [
+                  "Mixed-integer model",
+                  "Which rail centers to build."
+                ],
+                [
+                  "Plan",
+                  "The cheapest way to make and move every car."
+                ]
+              ],
+              "label": "Flow: course data, then SQLite, then the transportation LP, then the mixed-integer model, then the plan"
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "nav": "The result",
+          "title": "The result",
+          "blocks": [
+            {
+              "stats": [
+                [
+                  "99.9%",
+                  "of the cost is manufacturing and tariffs."
+                ],
+                [
+                  "$1.09B",
+                  "a year, the optimal plan. No rail center pays back."
+                ]
+              ]
+            },
+            {
+              "note": [
+                "About the figure.",
+                "Re-solved in November 2026 with HiGHS on the course data, because the 2020 runs saved no plan."
+              ]
+            }
+          ]
+        }
+      ],
+      "next": [
+        "sports-schedules",
+        "referral-alerts"
+      ]
+    }
+  ],
+  "_resume": "person.resume: the resume PDF's path under src/assets/ (for example resume.pdf). Empty until Deepak picks the file; the buttons then stay placeholders.",
+  "_writing": "writing: [title, where, url]. A url makes the row a link; empty leaves it as text."
+}
