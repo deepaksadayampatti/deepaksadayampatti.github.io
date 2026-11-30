@@ -60,24 +60,24 @@
 <section class="on-night cs-measured" aria-labelledby="cs-measured-h">
 <div class="wrap">
 <p class="eyebrow">Measured</p>
-<h2 id="cs-measured-h" class="h2">What passed, what failed, and what it cost.</h2>
+<h2 id="cs-measured-h" class="h2">What matched, what missed, and what it cost.</h2>
 <div class="cs-stats">
-<div><b>[n of 30]</b><span>eval tasks passed, on sample data, run on every change</span></div>
+<div><b>47 of 51</b><span>Triage calls on status where the nightly agent matched mine, over six trial nights</span></div>
 <div><b>[n]</b><span>changes stopped by a check before merge, of 263 in November</span></div>
 <div><b>[cost]</b><span>for a typical change, build and review together</span></div>
 <div><b>[n]</b><span>times a change needed me after the brief, per [10]</span></div>
 </div>
 <div class="night-table">
 <table class="table">
-<thead><tr><th scope="col">Job</th><th scope="col">Pass rate</th><th scope="col">Cost a task</th><th scope="col">Time a task</th></tr></thead>
+<thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Cost a task</th><th scope="col">Time a task</th></tr></thead>
 <tbody>
-<tr><td>Build, larger model</td><td>[n%]</td><td>[cost]</td><td>[time]</td></tr>
-<tr><td>Build, smaller model</td><td>[n%]</td><td>[cost]</td><td>[time]</td></tr>
-<tr><td>Review, smaller model</td><td>[found n of n]</td><td>[cost]</td><td>[time]</td></tr>
+<tr><td>Build</td><td>Opus</td><td>[cost]</td><td>[time]</td></tr>
+<tr><td>Sweep and sort Triage</td><td>Sonnet</td><td>[cost]</td><td>[time]</td></tr>
+<tr><td>Read plans</td><td>Haiku</td><td>[cost]</td><td>[time]</td></tr>
 </tbody>
 </table>
 </div>
-<p class="cs-note">[Link: every task, its expected result and its run, in the public repo.] The set is small and I wrote it myself.</p>
+<p class="cs-note">Checks and one trial, not a formal eval set.</p>
 </div>
 </section>
 
@@ -97,7 +97,6 @@
 <li><b>Privacy scan</b><span>No personal record reaches the repository.</span></li>
 <li><b>Six checks on GitHub</b><span>Ending in one called gate; it passes only when the rest do.</span></li>
 <li><b>Plan review</b><span>Smaller readers on every large plan.</span></li>
-<li><b>Eval set</b><span>[30] tasks, scored, failures kept.</span></li>
 </ul>
 <p style="margin-top:20px;font-size:17px" class="muted">[See them run in the public repo]</p>
 
@@ -119,7 +118,7 @@
 
 <article class="prose" style="padding-top:120px">
 <h2 class="h3">Limits</h2>
-<p>This is my own system, not a paying customer's. One person uses it. The eval set is small and I wrote it myself. [What I would do first with a real customer's data and users.]</p>
+<p>This is my own system, not a paying customer's. One person uses it. There is no formal eval set yet; the figures here are checks and one trial. [What I would do first with a real customer's data and users.]</p>
 </article>
 
 <section class="next-band" aria-label="Next">

@@ -61,7 +61,7 @@
 <section class="wrap numbers" aria-label="In numbers">
 <div class="stats">
 <div class="stat"><b>263</b><span>pull requests merged in November, built by agents under 37 written rules</span></div>
-<div class="stat"><b>[n of 30]</b><span>tasks passed in the eval set, with every failure shown</span></div>
+<div class="stat"><b>6</b><span>checks every change passes before it merges, ending in one called gate</span></div>
 <div class="stat"><b>[n]</b><span>[the one number from the delivery work, with its baseline]</span></div>
 </div>
 </section>
@@ -159,30 +159,30 @@
 <section id="measured" class="measured" aria-labelledby="measured-h">
 <div class="wrap">
 <p class="eyebrow">Measured</p>
-<h2 id="measured-h" class="h2">What passed, what failed, and what it cost.</h2>
-<p class="lede">A small eval set of [30] tasks on sample data, run on every change. The failures stay on the page.</p>
+<h2 id="measured-h" class="h2">What matched, what missed, and what it cost.</h2>
+<p class="lede">Checks and one trial, not a formal eval set. The misses stay on the page.</p>
 
 <div class="m-grid">
 <div class="m-card m-evals">
-<div class="big"><b>[n]</b><span>of [30] tasks passed</span></div>
-<div class="dots" role="img" aria-label="Thirty marks, one per task. Sample layout: which marks are filled is a placeholder.">{{> evaldots}}</div>
-<div class="key"><span><i></i>Passed</span><span><i class="fail"></i>Failed, with the reason</span><span>Sample layout. Real marks after the first run.</span></div>
-<ul class="rows">
-<li><span>[Failure type 1, in plain words]</span><span class="muted">[n] tasks</span></li>
-<li><span>[Failure type 2, in plain words]</span><span class="muted">[n] tasks</span></li>
-<li><span>[What I changed after reading them]</span><span class="muted">[Every task and result]</span></li>
+<div class="big"><b>47</b><span>of 51 Triage calls matched mine</span></div>
+<p class="muted" style="margin-top:20px;max-width:520px">For six nights the triager only suggested, and I sorted the same 51 issues myself. Then it was switched on. It still holds for me what it is unsure of.</p>
+<ul class="meters">
+<li><span>Status</span><b>47 of 51</b><i><em style="width:92%"></em></i></li>
+<li><span>Type</span><b>44 of 51</b><i><em style="width:86%"></em></i></li>
+<li><span>Project</span><b>37 of 51</b><i><em style="width:73%"></em></i></li>
 </ul>
+<p class="muted" style="margin-top:20px;font-size:15px">Project was the weakest call: 14 misses in 51. [What I changed after reading them.]</p>
 </div>
 <div class="m-side">
 <div class="m-card">
 <span class="tag">The trade-off</span>
 <h3 class="serif" style="font-size:30px;line-height:1.12;letter-spacing:-0.015em;margin-top:8px">Which model does which job</h3>
 <table class="table">
-<thead><tr><th scope="col">Job</th><th scope="col">Pass rate</th><th scope="col">Cost</th><th scope="col">Time</th></tr></thead>
+<thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Cost</th><th scope="col">Time</th></tr></thead>
 <tbody>
-<tr><td>Build, larger model</td><td>[n%]</td><td>[cost]</td><td>[time]</td></tr>
-<tr><td>Build, smaller model</td><td>[n%]</td><td>[cost]</td><td>[time]</td></tr>
-<tr><td>Review, smaller model</td><td>[found n of n]</td><td>[cost]</td><td>[time]</td></tr>
+<tr><td>Build</td><td>Opus</td><td>[cost]</td><td>[time]</td></tr>
+<tr><td>Sweep and sort Triage</td><td>Sonnet</td><td>[cost]</td><td>[time]</td></tr>
+<tr><td>Read plans</td><td>Haiku</td><td>[cost]</td><td>[time]</td></tr>
 </tbody>
 </table>
 <p class="muted" style="margin-top:18px;font-size:15px">[One line: what I chose and what I gave up.]</p>
@@ -204,7 +204,7 @@
 <li><span class="n">02</span><div class="c"><small>The slip</small><span>[A second real one.]</span></div><div class="c"><small>The rule</small><span>[Its rule.]</span></div><div class="c"><small>The test</small><span>[Its test.]</span></div></li>
 <li><span class="n">03</span><div class="c"><small>The slip</small><span>[A third.]</span></div><div class="c"><small>The rule</small><span>[Its rule.]</span></div><div class="c"><small>The test</small><span>[Its test.]</span></div></li>
 </ol>
-<p class="limits"><strong>Limits.</strong> This is my own system, not a paying customer's. The eval set is small and I wrote it myself.</p>
+<p class="limits"><strong>Limits.</strong> This is my own system, not a paying customer's. There is no formal eval set yet; these are checks and one trial.</p>
 </div>
 </div>
 </section>

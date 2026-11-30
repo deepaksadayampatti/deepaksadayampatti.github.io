@@ -46,12 +46,6 @@ def replay_part():
     return "\n".join(out)
 
 
-def eval_dots_part():
-    ev = json.loads((SRC / "data" / "replay.json").read_text())["evals"]
-    fails = set(ev["failed_placeholder"])
-    return "".join('<i class="fail"></i>' if d in fails else "<i></i>" for d in range(ev["total"]))
-
-
 def minify_css(text):
     """Drop comments and spare spaces. The source in src/assets stays readable."""
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
@@ -109,7 +103,7 @@ def walk_part():
     return '<ol class="walk">%s</ol>' % rows
 
 
-DRAWN = {"replay": replay_part, "evaldots": eval_dots_part, "loop": loop_part,
+DRAWN = {"replay": replay_part, "loop": loop_part,
          "loopsmall": loop_small_part, "walk": walk_part}
 
 

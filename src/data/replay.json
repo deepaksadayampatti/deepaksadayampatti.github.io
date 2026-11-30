@@ -88,14 +88,5 @@
       "cost": "[total]"
     }
   ],
-  "start": 5,
-  "evals": {
-    "total": 30,
-    "failed_placeholder": [
-      6,
-      13,
-      21,
-      27
-    ]
-  }
+  "start": 5
 }
