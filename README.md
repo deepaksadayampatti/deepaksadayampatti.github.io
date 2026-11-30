@@ -60,12 +60,11 @@ GitHub's free plan cannot make `gate` required on a private repo, so until launc
 
 ### Where the gate runs
 
-On GitHub's machines by default. When the free Actions minutes run out, on a runner on Deepak's Mac, the same way lifeos does it (lifeos `docs/runbooks/ci-runner.md`). The result is still GitHub's own `gate` check on the pull request.
+On GitHub's machines, which are free for a public repo. The Mac runner that stood in while the repo was private (`leo-mac-site`) was removed on Nov 30, before the repo went public: on a public repo anyone's pull request could run code on the Mac. Never put a self-hosted runner on this repo again.
 
-- **Runner:** `leo-mac-site`, label `site-mac`, in `~/Developer/local-files/actions-runner-site` (outside git). Registered to this repo only; a runner serves one repo on a personal account, so lifeos's `leo-mac` cannot take these jobs.
-- **Service:** `actions.runner.Deepak2094-Deepak2094.github.io.leo-mac-site` (launchd). It runs while Deepak is logged in and the Mac is awake. Status: `cd ~/Developer/local-files/actions-runner-site && ./svc.sh status`.
-- **The switch:** the Mac: `gh variable set CI_RUNS_ON --repo Deepak2094/Deepak2094.github.io --body '["self-hosted","site-mac"]'`. GitHub's machines: `gh variable delete CI_RUNS_ON --repo Deepak2094/Deepak2094.github.io`.
-- **Before the repo goes public, remove this runner** (Deepak's yes, as any delete): on a public repo anyone's pull request could run code on the Mac. `./svc.sh stop && ./svc.sh uninstall && ./config.sh remove --token <a removal token>`, then delete the variable.
+### Publishing
+
+`pages.yml` builds `site/` and publishes it to GitHub Pages on every push to main. The gate has already passed on the pull request by then.
 
 ## Rules for this repo
 
