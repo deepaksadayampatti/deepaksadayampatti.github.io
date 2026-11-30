@@ -65,14 +65,17 @@ RESUME = CONTACT.get("resume") and (SRC / "assets" / CONTACT["resume"]).exists()
 
 
 def resume_attrs(root):
-    """The resume link: a download of the PDF in src/assets/ once Deepak has picked it, a marked placeholder before."""
-    if not RESUME:
-        return 'href="#" data-todo="resume"'
+    """The resume link: a download of the PDF in src/assets/ named in profile.json."""
     return 'href="%sassets/%s" download="%s Resume.pdf" type="application/pdf"' % (root, RESUME, CONTACT["name"])
 
 
+def resume_nav(root):
+    """The bar's Resume link, only once the file exists: a live site shows no button that goes nowhere."""
+    return '<a class="nl" %s>Resume</a>' % resume_attrs(root) if RESUME else ""
+
+
 def pills_part(root, email=True):
-    out = ['<a class="btn btn-solid" %s>%sResume</a>' % (resume_attrs(root), icon("resume", 17))]
+    out = ['<a class="btn btn-solid" %s>%sResume</a>' % (resume_attrs(root), icon("resume", 17))] if RESUME else []
     if email:
         out.append(pill("email", "Email", "mailto:" + CONTACT["email"], "ghost"))
     out.append(pill("linkedin", "LinkedIn", CONTACT["linkedin"], "ghost"))
@@ -294,7 +297,7 @@ def build():
             "title": E(meta["title"]), "description": E(meta["description"]),
             "head_meta": head_meta(rel, meta), "body_class": meta.get("body", ""),
             "name": CONTACT["name"], "email": CONTACT["email"], "chev": CHEV,
-            "icon_email": icon("email", 17), "resume_attrs": resume_attrs(root), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
+            "icon_email": icon("email", 17), "resume_nav": resume_nav(root), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
         }
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)

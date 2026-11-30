@@ -1,6 +1,6 @@
 # Deepak
 
-The profile site. **Private until launch; GitHub Pages is off.** Nothing here is public until the launch step and Deepak's yes.
+The profile site, live at https://deepaksadayampatti.github.io/ (launched Nov 30 on Deepak's yes). A merge to `main` publishes `site/` through `.github/workflows/pages.yml`.
 
 Plain HTML and CSS, one stylesheet, no JS, and a standard-library Python build. No npm, no framework, no hosted fonts. The plan and its steps live in Linear (LIF-337, Plan · Career › Profile site redesign); this file only says how the repo works.
 
@@ -38,7 +38,7 @@ The card, the page, the sitemap entry and the "Eight projects" count all follow 
 ## Links
 
 - **Email** is a plain `mailto:`, so it opens the visitor's default mail app.
-- **Resume** downloads a PDF once `person.resume` in `profile.json` names a file in `src/assets/` (for example `resume.pdf`); the download is named after him. Until then the buttons are marked placeholders (`data-todo`). A PDF is a document file, so it also needs one line in `scripts/private-allowlist.txt`, with Deepak's yes to that exact file.
+- **Resume** downloads a PDF once `person.resume` in `profile.json` names a file in `src/assets/` (for example `resume.pdf`); the download is named after him. Until then no Resume button is shown. A PDF is a document file, so it also needs one line in `scripts/private-allowlist.txt`, with Deepak's yes to that exact file.
 - **Writing**: give a row a third item, its address, and it becomes a link with a chevron. The site checks let an outside link through only when it is one of his own in `profile.json`.
 
 ## Findability
@@ -56,13 +56,13 @@ One required check, `gate` (`.github/workflows/gate.yml`), on every pull request
 
 Once per clone: `bash scripts/install-hooks.sh` (privacy scan on every commit and message; no push to main from the Mac).
 
-GitHub's free plan cannot make `gate` required on a private repo, so until launch the rule is kept by hand: merge only on green.
+Merge only on green.
 
 ### Where the gate runs
 
-On GitHub's machines, which are free for a public repo. The Mac runner that stood in while the repo was private (`leo-mac-site`) was removed on Nov 30, before the repo went public: on a public repo anyone's pull request could run code on the Mac. Never put a self-hosted runner on this repo again.
+On GitHub's machines (free for a public repo). The Mac runner `leo-mac-site` that ran it while the repo was private was removed before launch (Nov 30): on a public repo, anyone's pull request could run code on a self-hosted runner. Never add a self-hosted runner back to this repo.
 
-### Publishing
+## Publishing
 
 `pages.yml` builds `site/` and publishes it to GitHub Pages on every push to main. The gate has already passed on the pull request by then.
 
