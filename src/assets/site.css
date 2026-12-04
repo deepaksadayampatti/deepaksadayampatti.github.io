@@ -316,15 +316,10 @@ section[id],footer[id]{scroll-margin-top:56px}
   background:var(--button);color:#ffffff;font-size:14px;font-weight:700;line-height:1;margin-bottom:4px}
 .dia-step + .dia-step::before{content:"";position:absolute;left:-15px;top:50%;width:7px;height:7px;
   border-top:1.6px solid var(--rail);border-right:1.6px solid var(--rail);transform:translateY(-50%) rotate(45deg)}
-.dia-key{box-shadow:inset 0 0 0 2px var(--royal)}
-.dia-mark{position:absolute;top:18px;right:14px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:0.02em;color:var(--royal)}
 .dia-group{margin:8px 0 0;padding:8px;list-style:none;border:1.5px dashed var(--rail);border-radius:12px;display:flex;flex-direction:column;gap:6px}
 .dia-group li{background:var(--surface);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.35;color:var(--text)}
-.dia-end{background:var(--button);justify-content:center}
-.dia-end b.num{font-family:var(--display);font-size:34px;line-height:1.05;letter-spacing:-0.02em;color:#ffffff}
-.dia-step.dia-end > span{font-size:15px;line-height:1.45;color:#ffffff}
 /* Side by side, the steps share rows: every number, title and line of text starts at one height across the row,
-   however many lines a title takes. The result's figure sits in the number and title rows, so its line lines up too. */
+   however many lines a title takes. */
 @media (min-width:900.02px){@supports (grid-template-rows:subgrid){
   .dia-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(4,auto);row-gap:6px}
   .dia-step{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:inherit;align-content:start}
@@ -332,12 +327,33 @@ section[id],footer[id]{scroll-margin-top:56px}
   .dia-step > b{grid-row:2}
   .dia-step > span:not(.dia-n){grid-row:3}
   .dia-step > .dia-group{grid-row:4}
-  .dia-step.dia-end > b.num{grid-row:1 / 3;align-self:end}
 }}
 .dia-base{position:relative;margin:12px 0 0;padding:14px 16px;border:1.5px dashed var(--rail);border-radius:calc(var(--r) - var(--pad));
   font-size:15px;line-height:1.5;color:var(--muted)}
-.dia-base.dia-key{border:0}
-.dia-base .dia-mark{position:static;margin-right:8px}
+/* the altitude descent: one rail drops from the result to the stack, a node at each height */
+.alt{padding:24px 24px 24px 20px}
+.alt-levels{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:28px}
+.alt-lv{position:relative;padding-left:32px}
+.alt-lv::before{content:"";position:absolute;left:5px;top:6px;width:10px;height:10px;border-radius:50%;
+  background:var(--surface);box-shadow:0 0 0 2px var(--royal)}
+.alt-lv:first-child::before{background:var(--royal)}
+.alt-lv + .alt-lv::after{content:"";position:absolute;left:9.5px;top:-28px;height:30px;border-left:1.5px dashed var(--rail)}
+.alt-k{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--royal)}
+.alt-end{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.alt-end b.num{font-family:var(--display);font-size:44px;line-height:1;letter-spacing:-0.02em;color:var(--royal)}
+.alt-end span{font-size:17px;line-height:1.4;color:var(--ink)}
+.alt-chain{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px}
+.alt-chain li{position:relative;font-size:17px;font-weight:600;color:var(--ink)}
+.alt-chain li + li::before{content:"";position:absolute;left:-17px;top:50%;width:6px;height:6px;
+  border-top:1.6px solid var(--rail);border-right:1.6px solid var(--rail);transform:translateY(-50%) rotate(45deg)}
+.alt-stack{margin:0;font-size:15px;line-height:1.5;color:var(--text)}
+.alt .dia-base{margin-top:10px}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .alt-lv{animation:alt-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes alt-in{from{opacity:0;transform:translateY(16px)}}
+  }
+}
 .split{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px}
 .panel{flex:1 1 300px;background:var(--surface);border-radius:24px;padding:28px;box-sizing:border-box}
 .panel h3{margin:0 0 16px;font-size:17px;font-weight:600}

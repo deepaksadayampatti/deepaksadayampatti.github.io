@@ -319,14 +319,14 @@ def skills_part():
                % "".join(cards[6:]) if cards[6:] else ""))
 
 
-def block(b):
+def block(b, stack=None):
     """One block of a project section. Every block keeps to the reading column's margin."""
     if "p" in b:
         return '<div class="col"><p class="para">%s</p></div>' % b["p"]
     if "ul" in b:
         return '<div class="col"><ul class="bul">%s</ul></div>' % "".join("<li>%s</li>" % x for x in b["ul"])
     if "diagram" in b:
-        return diagram(b["diagram"])
+        return diagram(b["diagram"], stack)
     if "split" in b:
         return '<div class="col"><div class="split">%s</div></div>' % "".join(
             '<div class="panel"><h3>%s</h3><ul class="bul">%s</ul></div>' % (h, "".join("<li>%s</li>" % x for x in items))
@@ -339,22 +339,26 @@ def block(b):
     sys.exit("build: unknown block %s" % list(b))
 
 
-def diagram(d):
-    """A project's diagram, in the North Star's grammar: numbered steps left to right, a dashed box for a group,
-    one step outlined as my part, a strip for what runs underneath, and the result as the last box. Real text in
-    a list, so it reads aloud in order and turns to a column on a phone."""
-    def mark(x):
-        return '<em class="dia-mark">%s</em>' % x["mark"] if x.get("mark") else ""
+def diagram(d, stack=None):
+    """A project seen from four heights, top down: the result, what we built in one line, the inside of each
+    step, and the stack underneath. A rail on the left drops through them. Real text in a list, so it reads
+    aloud in order; the inside row turns to a column on a phone."""
     steps = []
     for n, s in enumerate(d["steps"], 1):
         items = ('<ol class="dia-group">%s</ol>' % "".join("<li>%s</li>" % i for i in s["items"])) if s.get("items") else ""
-        steps.append('<li class="dia-step%s"><span class="dia-n" aria-hidden="true">%d</span>%s<b>%s</b><span>%s</span>%s</li>'
-                     % (" dia-key" if s.get("mark") else "", n, mark(s), s["name"], s["line"], items))
-    steps.append('<li class="dia-step dia-end"><b class="num">%s</b><span>%s</span></li>' % tuple(d["end"]))
-    base = d.get("base")
-    base = ('<p class="dia-base%s">%s%s</p>' % (" dia-key" if base.get("mark") else "", mark(base), base["text"])) if base else ""
-    return '<div class="wrap"><figure class="dia"><ol class="dia-row" aria-label="%s">%s</ol>%s</figure></div>' % (
-        d["label"], "".join(steps), base)
+        steps.append('<li class="dia-step"><span class="dia-n" aria-hidden="true">%d</span><b>%s</b><span>%s</span>%s</li>'
+                     % (n, s["name"], s["line"], items))
+    chain = "".join("<li>%s</li>" % s["name"] for s in d["steps"])
+    under = "".join(x for x in (
+        '<p class="alt-stack">%s</p>' % stack if stack else "",
+        '<p class="dia-base">%s</p>' % d["base"]["text"] if d.get("base") else ""))
+    levels = [
+        ("The result", '<p class="alt-end"><b class="num">%s</b><span>%s</span></p>' % tuple(d["end"])),
+        ("What we built", '<ol class="alt-chain">%s</ol>' % chain),
+        ("Inside", '<ol class="dia-row">%s</ol>' % "".join(steps)),
+    ] + ([("Underneath", under)] if under else [])
+    return '<div class="wrap"><figure class="dia alt"><ol class="alt-levels" aria-label="%s">%s</ol></figure></div>' % (
+        d["label"], "".join('<li class="alt-lv"><p class="alt-k">%s</p>%s</li>' % lv for lv in levels))
 
 
 def plain(s):
@@ -376,7 +380,7 @@ def project_page(p):
     sections = [s for s in sections if s["blocks"]]
     toc = "".join('<li><a class="lk" href="#%s">%s</a></li>' % (s["id"], s["nav"]) for s in sections)
     secs = "".join('<section aria-labelledby="%s"><div class="col"><h2 class="sec-h" id="%s">%s</h2></div>%s</section>'
-                   % (s["id"], s["id"], s["title"], "".join(block(b) for b in s["blocks"])) for s in sections)
+                   % (s["id"], s["id"], s["title"], "".join(block(b, dict(p["summary"]).get("Stack")) for b in s["blocks"])) for s in sections)
     more = "".join(card(BY_SLUG[s], "{{root}}", 3) for s in p["next"])
     body = (
         '{{> head}}\n{{> nav}}\n<main id="main">\n<article>\n'
