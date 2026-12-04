@@ -18,6 +18,8 @@
   --px:32px; --sec:112px;
   /* corner sizes: a card and what sits inside it */
   --r-card:28px; --r-cell:22px;
+  /* picture colours, fixed here so a band (which turns Royal white) does not repaint the pictures */
+  --pic-a:var(--royal); --pic-m:var(--mid); --pic-l:var(--line);
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -149,6 +151,13 @@ section[id],footer[id]{scroll-margin-top:56px}
   transform-origin:center bottom;transition:transform 0.38s var(--ease),box-shadow 0.38s var(--ease)}
 .card:focus-visible{border-radius:var(--r-card)}
 .card:active{transform:scale(0.98);transition-duration:0.12s}
+/* project pictures: drawn by scripts/pictures.py from the colour map, one class per colour */
+.pic{display:block;width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+.pt{fill:var(--tint)}.pa{fill:var(--pic-a);stroke:var(--pic-a)}.pm{fill:var(--pic-m);stroke:var(--pic-m)}
+.pr{fill:var(--rail);stroke:var(--rail)}.ps{fill:var(--surface);stroke:var(--surface)}.pl{fill:var(--pic-l);stroke:var(--pic-l)}
+.pic [fill=none]{fill:none}
+.card-pic{display:block;width:100%;margin:0 0 24px}
+.p-pic{max-width:380px;margin:36px 0 0}
 .tile{width:44px;height:44px;border-radius:11px;background:var(--royal);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;margin-bottom:22px}
 .tile .ico{stroke-width:1.9}
 .card-tag{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--royal)}
