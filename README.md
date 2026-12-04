@@ -2,7 +2,7 @@
 
 The profile site, live at https://deepaksadayampatti.github.io/ (launched Nov 30 on Deepak's yes). A merge to `main` publishes `site/` through `.github/workflows/pages.yml`.
 
-Plain HTML and CSS, one stylesheet, no JS, and a standard-library Python build. No npm, no framework, no hosted fonts. The plan and its steps live in Linear (LIF-337, Plan · Career › Profile site redesign); this file only says how the repo works.
+Plain HTML and CSS, one stylesheet, no JS, and a standard-library Python build. No npm, no framework, no hosted fonts. The plan and its steps live in Linear (LIF-375 and its sub-issues); the rules for an AI working here are in `AGENTS.md`; this file only says how the repo works.
 
 ## Build and preview
 
