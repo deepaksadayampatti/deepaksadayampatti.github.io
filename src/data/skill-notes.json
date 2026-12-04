@@ -35,7 +35,8 @@
     "Test Automation": {"what": "Tests that run by themselves", "where": "Life OS, personal project", "how": "Gated every change with 1,600+ automated tests in CI."},
     "Automation": {"what": "Work that runs without a person", "where": "Document intake, personal project", "how": "Scheduled an intake pipeline to run every 15 minutes."},
 
-    "AWS: S3, EC2, Lambda, Redshift, DynamoDB, Athena, Glue, EMR, IAM": {"what": "Cloud services", "where": "TheMathCompany", "how": "Launched oncology reporting on Redshift, and led a claims pipeline into S3."},
+    "S3": {"what": "AWS file store", "where": "TheMathCompany", "how": "Led a claims pipeline into S3."},
+    "Redshift": {"what": "AWS data warehouse", "where": "TheMathCompany", "how": "Launched oncology reporting on Redshift."},
     "SageMaker": {"what": "AWS machine learning service", "where": "Personal projects", "how": "Used SageMaker in personal machine learning builds."},
     "Bedrock": {"what": "AWS service for AI models", "where": "Personal projects", "how": "Used Bedrock to call AI models in personal builds."},
     "QuickSight": {"what": "AWS dashboards", "where": "TheMathCompany", "how": "Used QuickSight for dashboards on client work."},

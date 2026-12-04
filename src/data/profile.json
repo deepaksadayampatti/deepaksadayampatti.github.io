@@ -207,7 +207,15 @@
     [
       "Cloud",
       [
-        "AWS: S3, EC2, Lambda, Redshift, DynamoDB, Athena, Glue, EMR, IAM",
+        "S3",
+        "Redshift",
+        "Athena",
+        "Glue",
+        "EMR",
+        "DynamoDB",
+        "Lambda",
+        "EC2",
+        "IAM",
         "SageMaker",
         "Bedrock",
         "QuickSight",

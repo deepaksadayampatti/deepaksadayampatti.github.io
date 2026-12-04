@@ -130,7 +130,7 @@ SKILL_ICON = {
     "Microsoft Purview": "book", "Data Governance": "shield", "Data Quality": "check", "Data Lineage": "branch",
     "Data Management": "folder", "Data Strategy": "compass",
     "CloudWatch": "pulse", "Data Testing": "list", "Test Automation": "loop", "Automation": "bolt",
-    "AWS: S3, EC2, Lambda, Redshift, DynamoDB, Athena, Glue, EMR, IAM": "cloud", "SageMaker": "cloud", "Bedrock": "cloud",
+    "S3": "cloud", "Redshift": "cloud", "Athena": "cloud", "Glue": "cloud", "EMR": "cloud", "DynamoDB": "cloud", "Lambda": "cloud", "EC2": "cloud", "IAM": "cloud", "SageMaker": "cloud", "Bedrock": "cloud",
     "QuickSight": "chart", "Power BI": "chart", "Tableau": "pie", "Microsoft Fabric": "layers", "DAX": "func",
     "Dashboards and KPIs": "gauge",
     "A/B Testing": "ab", "Hypothesis Testing": "flask", "Forecasting": "trend", "Time Series (ARIMAX)": "line",
