@@ -83,6 +83,19 @@ with tempfile.TemporaryDirectory() as t:
     expect("a picture with no description goes red", code == 1 and "no description" in err)
     code, err = plant_in_site(tmp, pic + '<rect class="pa" width="1" height="1"/>' * 400 + "</svg>")
     expect("a picture over 12 KB goes red", code == 1 and "over 12 KB" in err)
+    # Brand logos: their own colours pass only inside a logo, only if listed, and only if they stand out 3:1.
+    code, err = plant_in_site(tmp, '<p style="color:#' + '3776AB">Sample</p>')
+    expect("a logo colour outside a logo goes red", code == 1 and "not on the colour map" in err)
+    logo = '<svg class="logo%s" viewBox="0 0 24 24" aria-hidden="true"><path fill="%s" d="M0 0h24v24H0z"/></svg>'
+    code, err = plant_in_site(tmp, logo % ("", "#" + "D4A017"))
+    expect("a logo in an unlisted colour goes red", code == 1 and "not on the colour map" in err)
+    code, err = plant_in_site(tmp, logo % ("", "#" + "150458"))
+    expect("a faint logo with no tile goes red", code == 1 and "contrast: logo" in err)
+    multi = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path fill="#' + '8C4FFF" d="M0 0h64v64H0z"/><path fill="%s" d="M1 1h2v2H1z"/></svg>'
+    code, err = plant_in_site(tmp, multi % "#FFFFFF")
+    expect("a full-colour logo in its listed colours passes", "colour map" not in err and "contrast: logo" not in err)
+    code, err = plant_in_site(tmp, multi % ("#" + "D4A017"))
+    expect("a full-colour logo with one unlisted colour goes red", code == 1 and "not on the colour map" in err)
     code, err = plant_in_css(tmp, ".skip{", ".x{color:#" + "d4a017}\n.skip{")
     expect("an off-map colour in the stylesheet goes red", code == 1 and "not on the colour map" in err)
     code, err = plant_in_css(tmp, "--royal:#4F4285;", "--royal:#4F4285; --gold:#" + "d4a017;")
@@ -158,6 +171,33 @@ with tempfile.TemporaryDirectory() as t:
     (site / "assets" / "share.png").write_bytes(b"not a png")
     code, err = site_check(site)
     expect("a share card that is not a PNG goes red", code == 1 and "not a PNG" in err)
+
+    # Every project page descends from its result.
+    shutil.rmtree(site)
+    shutil.copytree(ROOT / "site", site)
+    page = site / "work" / "dictation" / "index.html"
+    page.write_text(page.read_text().replace('<figure class="dia alt">', '<figure>', 1))
+    code, err = site_check(site)
+    expect("a project page with no diagram goes red", code == 1 and "diagram:" in err)
+    # Every project page says, in one grey line, how its figure was counted.
+    shutil.rmtree(site)
+    shutil.copytree(ROOT / "site", site)
+    page = site / "work" / "dictation" / "index.html"
+    page.write_text(page.read_text().replace('<p class="basis">', '<p>', 1))
+    code, err = site_check(site)
+    expect("a project page with no basis line goes red", code == 1 and "basis:" in err)
+
+    # The step cards line up, measured in a browser: a planted misalignment goes red (skipped with no Chrome).
+    sys.path.insert(0, str(ROOT / "checks"))
+    import check_layout
+    if check_layout.chrome():
+        expect("the step cards as built line up", check_layout.check(ROOT / "site") == [])
+        bad = check_layout.check(ROOT / "site", ".dia-step:first-child > b{margin-top:12px!important}"
+                                 "@media (max-width:600px){.alt-k{margin-left:18px}}")
+        expect("step cards out of line go red", any(": cards:" in x for x in bad))
+        expect("a descent off its edge on a phone goes red", any(": edges:" in x for x in bad))
+    else:
+        print("  skip the layout checks: no Chrome here")
 
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

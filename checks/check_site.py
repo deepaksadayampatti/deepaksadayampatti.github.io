@@ -8,7 +8,7 @@
     links    every link and file reference inside the site resolves, #fragments included; a bare "#"
              is allowed only on a link marked data-todo (Résumé and Email, until Deepak gives them);
              a link leaves the site only to his own contact links in src/data/profile.json (the mailto:
-             and LinkedIn), his Medium pieces, and the GoatCounter script; a link starting "/" or with the site's own address resolves from site/
+             LinkedIn, GitHub and Medium), his Medium pieces, and the GoatCounter script; a link starting "/" or with the site's own address resolves from site/
     words    every word a visitor can read (text, alt, aria-label, title, description) is on
              checks/allowed-words.txt. An allow-list, not a block-list: a new word fails until a person adds it.
     never    no page says he is job hunting: the phrases in NEVER stay off every page
@@ -39,9 +39,16 @@ _CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
 # Phrases a profile never uses. Never add target roles here: this repo is public.
 NEVER = ("looking", "open to", "next role", "seeking", "available for")
 TOKENS = ("royal", "button", "band", "glow", "ink", "text", "muted", "page", "surface", "tint", "mid", "rail", "line")
+# The one exception to one colour plus neutrals: brand logos on skill chips, each in its own colour (his yes, Dec 4).
+LOGO_HEX = {c.upper() for k, v in json.loads((ROOT / "src" / "data" / "logos.json").read_text()).items()
+            if not k.startswith("_") for c, _ in (v.get("paths") or [[v["hex"], ""]])}
+LOGO = re.compile(r'<svg class="logo((?: tile-[ld])*)"[^>]*>((?:<path fill="#[0-9A-Fa-f]{6}"[^>]*/>)+)</svg>')
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)")
 COUNTER = "https://gc.zgo.at/count.js"   # GoatCounter's script, the one outside file a page loads (his yes, Dec 4)
-OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"], COUNTER} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
+OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"], _CONTACT["github"], _CONTACT["medium"], COUNTER} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
+# His public college and personal repos, linked from a skill's note (never work code, his word Dec 4).
+_NOTES = json.loads((ROOT / "src" / "data" / "skill-notes.json").read_text())["notes"]
+OUTSIDE_OK |= {_CONTACT["github"].rstrip("/") + "/" + n["repo"] for n in _NOTES.values() if n.get("repo")}
 
 
 class Page(HTMLParser):
@@ -177,6 +184,15 @@ def colour_problems(css_path, site):
                                      for f in sorted(site.rglob("*")) if f.suffix in (".html", ".svg")]
     for name, text in files:
         bad = set()
+        for tiles, body in LOGO.findall(text):
+            cs = re.findall(r'fill="(#[0-9A-Fa-f]{6})"', body)
+            bad |= {c for c in cs if c.upper() not in LOGO_HEX}
+            for mode, scope in (("l", light), ("d", dark)):
+                ground = scope["ink"] if " tile-" + mode in tiles else scope["page"]
+                best = max(cs, key=lambda c: ratio(c, ground))   # one colour that stands out is enough
+                if ratio(best, ground) < 3:
+                    problems.append("%s: contrast: logo %s in %s mode is %.1f:1, under 3:1" % (name, best, mode, ratio(best, ground)))
+        text = LOGO.sub("", text)
         for c in COLOUR.findall(text):
             if c.startswith("#"):
                 if hex6(c) not in allowed:
@@ -323,6 +339,11 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
             elif pg.meta["_canonical"] not in sitemap:
                 here.append(name + ": html: not listed in sitemap.xml")
             here += [name + ": share: " + x for x in share_problems(pg.meta, site)]
+            # Every project descends from its result, as a figure that opens on it (README, "diagram").
+            if name.startswith("work/") and not re.search(r'<figure class="dia alt">.*?class="alt-end"', p.read_text(), re.S):
+                here.append(name + ": diagram: a project page with no descent from its result")
+            if name.startswith("work/") and '<p class="basis">' not in p.read_text():
+                here.append(name + ": basis: a project page with no grey line saying how its figure was counted")
         said = " ".join(re.findall(r"[a-z]+", " ".join(pg.words).lower().replace("’", "'")))
         for phrase in NEVER:
             if re.search(r"\b%s\b" % phrase, said):

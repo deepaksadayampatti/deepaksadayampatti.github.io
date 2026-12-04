@@ -6,6 +6,7 @@
 # "@name <exact name>" lets that one name, exactly as written, through the private word list; never a part of it.
 design/screenshots/*.png document   # Pictures of this site's own pages for pull requests; the pages show sample data and [bracketed] placeholders only
 src/data/profile.json email   # His own contact email, shown on the site with his yes (Nov 30); the one place it is written
+src/data/profile.json digits   # The long post number in his Abu Dhabi LinkedIn post address, linked from Writing with his yes (Dec 4); no other long number lives here
 src/data/contact.json email   # Where the email lived before profile.json; still in this branch's history
 design/v3/project/*.html email   # The approved v3 design, which shows his contact email
 design/v3/gen/gen.py email   # The approved v3 design's generator, which holds his contact email
@@ -19,4 +20,5 @@ src/assets/share.png document   # The link-preview card: his photo, name and her
 scripts/private-allowlist.txt email   # The @name line below that lets his contact email through
 @name deepaksadayampatti.github.io   # His site address after the account rename (launch, Nov 30, his yes)
 @name medium.com/@deepak.sadayampatti   # His Medium address, linked from Writing with his yes (Dec 4)
+@name github.com/deepaksadayampatti   # His GitHub profile, linked at the top with his yes (Dec 4)
 @name deepaksadayampatti.goatcounter.com   # His GoatCounter dashboard, where the site sends visit counts, with his yes (Dec 4)

@@ -8,6 +8,8 @@
     "name": "Deepak Sadayampatti",
     "email": "deepaksadayampatti@gmail.com",
     "linkedin": "https://www.linkedin.com/in/deepak-sadayampatti",
+    "github": "https://github.com/deepaksadayampatti",
+    "medium": "https://medium.com/@deepak.sadayampatti",
     "job_title": "Senior Data Analyst",
     "locality": "Richmond",
     "region": "VA",
@@ -70,7 +72,7 @@
       "place": "Fairfax, VA",
       "line": "Research and teaching alongside my master&rsquo;s degree.",
       "bullets": [
-        "Built a Python Flask web application for the metadata updates of Virginia counties, now used by the university&rsquo;s Geographic Department.",
+        "Built a Python Flask web application for the metadata updates of Virginia counties, now used by the university library&rsquo;s GIS team.",
         "Designed and taught 20 hours of workshops on Python, web scraping and data analysis for over 80 students."
       ],
       "projects": []
@@ -101,20 +103,34 @@
   ],
   "recognition": [
     [
+      "Certificate of Recognition",
+      "Virginia Tax · 2026",
+      ["vt-cert"]
+    ],
+    [
+      "Coworker Kudos",
+      "Virginia Tax · 2026",
+      ["vt-kudos"]
+    ],
+    [
+      "3rd place, Data Governance Maturity Contest",
+      "Virginia, large agencies · 2025",
+      ["odga"]
+    ],
+    [
       "Value Award",
-      "TheMathCompany, October 2022"
+      "TheMathCompany · 2021 and 2022",
+      ["value21", "value22"]
     ],
     [
       "Appreciation Award",
-      "TheMathCompany, August 2022"
+      "TheMathCompany · 2022",
+      ["appr22"]
     ],
     [
-      "Value Award",
-      "TheMathCompany, December 2021"
-    ],
-    [
-      "Epitome of Excellence, team award",
-      "TheMathCompany, October 2021"
+      "Epitome of Excellence",
+      "TheMathCompany · 2021",
+      ["epitome"]
     ]
   ],
   "writing": [
@@ -136,7 +152,7 @@
     [
       "The 2010 Abu Dhabi Grand Prix, read as a decision problem",
       "LinkedIn post",
-      ""
+      "https://www.linkedin.com/feed/update/urn:li:activity:7358497118963068929/"
     ]
   ],
   "skills": [
@@ -150,19 +166,19 @@
         "Git",
         "PL/SQL",
         "Stored Procedures",
-        "Swift",
-        "TypeScript"
+        "TypeScript",
+        "Swift"
       ]
     ],
     [
       "Data engineering",
       [
-        "Informatica PowerCenter",
         "Snowflake",
         "dbt",
-        "ETL",
+        "Informatica",
         "Data Modeling",
         "Data Warehousing",
+        "ETL",
         "OLAP (Online Analytical Processing) Cubes",
         "NoSQL",
         "Unstructured Data"
@@ -173,9 +189,9 @@
       [
         "Microsoft Purview",
         "Data Governance",
+        "Data Quality",
         "Data Lineage",
         "Data Management",
-        "Data Quality",
         "Data Strategy"
       ]
     ],
@@ -195,11 +211,19 @@
       ]
     ],
     [
-      "Cloud",
+      "AWS and cloud services",
       [
-        "AWS: S3, EC2, Lambda, Redshift, DynamoDB, Athena, Glue, EMR, IAM",
-        "Bedrock",
+        "S3",
+        "Redshift",
+        "Athena",
+        "Glue",
+        "EMR",
+        "DynamoDB",
+        "Lambda",
+        "EC2",
+        "IAM",
         "SageMaker",
+        "Bedrock",
         "QuickSight",
         "Google Cloud"
       ]
@@ -208,9 +232,9 @@
       "Visualization and BI",
       [
         "Power BI",
-        "DAX",
-        "Microsoft Fabric",
         "Tableau",
+        "Microsoft Fabric",
+        "DAX",
         "ArcGIS",
         "SAP BusinessObjects",
         "Dashboards and KPIs"
@@ -221,8 +245,8 @@
       [
         "A/B Testing",
         "Hypothesis Testing",
-        "Time Series (ARIMAX)",
         "Forecasting",
+        "Time Series (ARIMAX)",
         "Predictive Modeling",
         "Rate and Mix Shift"
       ]
@@ -238,26 +262,26 @@
     [
       "Machine learning",
       [
-        "Linear and Logistic Regression",
-        "K-Means",
-        "Decision Trees",
-        "Random Forest",
-        "XGBoost",
         "Scikit-Learn",
         "Pandas",
         "NumPy",
+        "Jupyter",
+        "XGBoost",
         "Matplotlib",
         "Flask",
-        "Jupyter"
+        "Linear and Logistic Regression",
+        "Random Forest",
+        "Decision Trees",
+        "K-Means"
       ]
     ],
     [
       "Optimization",
       [
+        "Gurobi",
         "Linear and Integer Programming",
         "Supply Chain Optimization",
-        "Monte Carlo",
-        "Gurobi"
+        "Monte Carlo"
       ]
     ],
     [
@@ -318,8 +342,9 @@
       "title": "Referral maps and alerts, brought in house",
       "line": "Led four data engineers on a Databricks pipeline and referral models built on claims data.",
       "result": "$0.5M a year in vendor costs ended. Predictions 20% better than the vendor&rsquo;s.",
+      "basis": "Counts both the maps and the alerts.",
       "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
-      "lede": "A pharma client was paying an outside vendor for two things it could not shape. <b>I led the team that built both in house, in six months.</b>",
+      "lede": "<b>In six months, both came in house.</b> A pharma client was paying an outside vendor for referral maps and alerts, and could not shape them.",
       "summary": [
         [
           "My role",
@@ -365,66 +390,44 @@
               "p": "One pipeline on claims data, feeding referral models, feeding the maps and alerts that go to field teams."
             },
             {
-              "flow": [
-                [
-                  "Claims data",
-                  "Regular feeds."
+              "diagram": {
+                "label": "Architecture: claims data, then the Databricks pipeline run by Airflow, then referral models, then maps and alerts, ending in $0.5M a year",
+                "steps": [
+                  {
+                    "name": "Claims data",
+                    "line": "Monthly and weekly feeds, landed in AWS S3."
+                  },
+                  {
+                    "name": "Pipeline",
+                    "line": "Databricks, run by Airflow, on Delta Lake.",
+                    "items": [
+                      "Staging",
+                      "Transform",
+                      "Product"
+                    ]
+                  },
+                  {
+                    "name": "Referral models",
+                    "line": "Observed and predicted referrals, with machine learning."
+                  },
+                  {
+                    "name": "Maps and alerts",
+                    "line": "Referral flows and provider scoring, for field teams."
+                  }
                 ],
-                [
-                  "Pipeline",
-                  "Databricks, Airflow and Delta Lake on AWS S3, with data quality checks."
+                "end": [
+                  "$0.5M",
+                  "a year in vendor costs ended."
                 ],
-                [
-                  "Referral models",
-                  "Observed and predicted referrals, with machine learning."
-                ],
-                [
-                  "Maps and alerts",
-                  "Provider-to-provider referral flows and provider scoring."
-                ],
-                [
-                  "Field teams",
-                  "Alerts delivered to field teams."
-                ]
-              ],
-              "label": "Flow: claims data, then the pipeline, then referral models, then maps and alerts, then field teams"
+                "base": {
+                  "text": "Data quality checks at every layer, releases through Jenkins and Git, monitoring in CloudWatch."
+                }
+              }
             },
             {
               "ul": [
                 "Releases through Jenkins and Git, so the business rules became ours to change.",
-                "Monitoring in CloudWatch.",
                 "Delivered in four steps: design, build, pilot, then full deployment."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part, and the team&rsquo;s",
-          "blocks": [
-            {
-              "p": "I led this. I did not build the models myself, and the engineers built the pipeline. It matters to me that this page says so."
-            },
-            {
-              "split": [
-                [
-                  "What I did",
-                  [
-                    "Led the initiative end to end, from design to full deployment.",
-                    "Defined the provider-to-provider referral flows and the provider scoring for field teams.",
-                    "Directed four data engineers and led the model work.",
-                    "Ran sprint planning and the backlog, and worked with the client-facing team."
-                  ]
-                ],
-                [
-                  "What the team did",
-                  [
-                    "Built the claims-data pipeline on Databricks, Airflow and Delta Lake.",
-                    "Built and trained the referral models.",
-                    "Set up the data quality checks, releases and monitoring."
-                  ]
-                ]
               ]
             }
           ]
@@ -469,8 +472,9 @@
       "title": "Oncology performance reporting",
       "line": "Product Owner of a 10-member team and primary liaison across 6 cross-functional teams, on AWS Redshift.",
       "result": "$2M in annual staff-time savings.",
+      "basis": "Staff time, valued at average salary.",
       "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
-      "lede": "Performance reporting for the client&rsquo;s US oncology business needed one product that six teams could build together. <b>As Product Owner, I led the team that launched it.</b>",
+      "lede": "<b>Performance reporting for the client&rsquo;s US oncology business, launched as one product.</b>",
       "summary": [
         [
           "My role",
@@ -507,20 +511,33 @@
           "blocks": [
             {
               "p": "A reporting product on AWS, with Redshift, that redefined performance reporting for the client&rsquo;s US oncology business."
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
+            },
             {
-              "ul": [
-                "Product Owner of the 10-member team that launched the product.",
-                "Primary liaison between six cross-functional teams: engineering, visualization, business, finance and my own.",
-                "Set the product roadmap."
-              ]
+              "diagram": {
+                "label": "Flow: six teams, then one roadmap, then the reporting product, then the oncology business, ending in $2M a year",
+                "steps": [
+                  {
+                    "name": "Six teams",
+                    "line": "Engineering, visualization, business, finance and my own."
+                  },
+                  {
+                    "name": "One roadmap",
+                    "line": "Set by me, as Product Owner of a 10-member team."
+                  },
+                  {
+                    "name": "Reporting product",
+                    "line": "On AWS, with Redshift."
+                  },
+                  {
+                    "name": "US oncology business",
+                    "line": "Performance reporting they could rely on."
+                  }
+                ],
+                "end": [
+                  "$2M",
+                  "a year in staff-time savings."
+                ]
+              }
             }
           ]
         },
@@ -564,8 +581,9 @@
       "title": "A data governance platform across the department",
       "line": "A Microsoft Purview catalog of the department&rsquo;s enterprise databases, with lineage from source to report.",
       "result": "$2.5M in annual staff-time savings.",
+      "basis": "Staff time, valued at average salary.",
       "kicker": "Virginia Department of Taxation · Senior Data Analyst",
-      "lede": "People spent hours finding the right data. <b>I lead the platform that catalogs it, built with teams across the department.</b>",
+      "lede": "<b>A platform that catalogs the department&rsquo;s data.</b> Before it, people spent hours finding the right data.",
       "summary": [
         [
           "My role",
@@ -608,25 +626,34 @@
               "p": "A data catalog in Microsoft Purview, covering the path data takes from its source to the reports people read."
             },
             {
-              "flow": [
-                [
-                  "Source systems",
-                  "Operational databases."
+              "diagram": {
+                "label": "Flow: source systems, then the data lake, then the warehouse, then reports, with the Purview catalog across every step, ending in $2.5M a year",
+                "steps": [
+                  {
+                    "name": "Source systems",
+                    "line": "Operational databases."
+                  },
+                  {
+                    "name": "Data lake",
+                    "line": "Raw data, loaded by pipelines."
+                  },
+                  {
+                    "name": "Warehouse",
+                    "line": "Fact and dimension tables."
+                  },
+                  {
+                    "name": "Reports",
+                    "line": "The reports and dashboards people use."
+                  }
                 ],
-                [
-                  "Data lake",
-                  "Raw data, loaded by pipelines."
+                "end": [
+                  "$2.5M",
+                  "a year in staff-time savings."
                 ],
-                [
-                  "Warehouse",
-                  "Fact and dimension tables."
-                ],
-                [
-                  "Reports",
-                  "The reports and dashboards people use."
-                ]
-              ],
-              "label": "Flow: source systems, then the data lake, then the warehouse, then reports"
+                "base": {
+                  "text": "Across every step: the Purview catalog, with a data dictionary, lineage and a business glossary."
+                }
+              }
             },
             {
               "ul": [
@@ -634,16 +661,6 @@
                 "Thousands of tables catalogued across the enterprise databases.",
                 "Alongside it, I build Informatica pipelines and enterprise dashboards myself."
               ]
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "p": "I lead the platform end to end. I led the collaboration across business and technical teams to gather, curate and standardize their data assets, and I turned what they needed into epics for the work."
             }
           ]
         },
@@ -683,8 +700,9 @@
       "title": "An enterprise data strategy",
       "line": "Defined with executive leadership and external consultants, from interviews across the department&rsquo;s functional areas.",
       "result": "Projected to deliver $1M+ a year in efficiency gains.",
+      "basis": "A projection, not yet measured.",
       "kicker": "Virginia Department of Taxation · Senior Data Analyst",
-      "lede": "Each business team worked with its data on its own. <b>I helped define one data strategy for the whole department.</b>",
+      "lede": "<b>One data strategy for the whole department.</b> Before it, each business team worked with its data on its own.",
       "summary": [
         [
           "My role",
@@ -723,31 +741,32 @@
               "p": "A roadmap in three stages, building on the Purview data governance platform, with a response to each challenge across people, process and technology."
             },
             {
-              "flow": [
-                [
-                  "Establish the foundation",
-                  "Clear roles and ownership."
+              "diagram": {
+                "label": "Flow: interviews, then common challenges, then a roadmap in three stages, ending in $1M+ a year, projected",
+                "steps": [
+                  {
+                    "name": "Interviews",
+                    "line": "Across the department&rsquo;s functional areas."
+                  },
+                  {
+                    "name": "Common challenges",
+                    "line": "Finding, owning and managing data."
+                  },
+                  {
+                    "name": "Roadmap",
+                    "line": "People, process and technology, in three stages.",
+                    "items": [
+                      "Establish the foundation",
+                      "Enable scale",
+                      "Optimize and create value"
+                    ]
+                  }
                 ],
-                [
-                  "Enable scale",
-                  "Shared standards and practice."
-                ],
-                [
-                  "Optimize and create value",
-                  "Use cases tied to goals."
+                "end": [
+                  "$1M+",
+                  "a year in efficiency gains, projected."
                 ]
-              ],
-              "label": "Roadmap: establish the foundation, then enable scale, then optimize and create value"
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "p": "I did not architect this. I worked with the external consultants and the executive leadership team to define the plan, helped identify the process, and created the strategy presentations and presented them to leadership."
+              }
             }
           ]
         },
@@ -785,14 +804,15 @@
       "icon": "layers",
       "tag": "Independent · AI agents",
       "title": "Life OS, a personal system run by AI agents",
-      "line": "Built with Claude coding agents in Python, Swift and TypeScript. I write the rules and give each yes.",
+      "line": "Built in Python, Swift and TypeScript, with written rules and a gate on every merge.",
       "result": "Every change gated by CI, with 1,600+ automated tests and a five-step playbook.",
+      "basis": "Counts as of November 2026.",
       "kicker": "Independent · AI agents",
-      "lede": "A person&rsquo;s admin and open loops, held in the head. <b>I built a system of AI agents to close every open loop, with written rules and a gate on every merge.</b>",
+      "lede": "<b>A system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, a person&rsquo;s admin and open loops were held in the head.",
       "summary": [
         [
           "My role",
-          "All of it: the problem, the rules and the architecture. Claude coding agents write the code, and I give each yes."
+          "All of it: the problem, the rules and the architecture."
         ],
         [
           "Scope",
@@ -827,63 +847,42 @@
               "p": "Every change follows the same five steps, and nothing merges until the gate is green."
             },
             {
-              "flow": [
-                [
-                  "Start",
-                  "The need, in plain words."
+              "diagram": {
+                "label": "Playbook: start, then plan, then build, then before merge, where I give each yes, then close",
+                "steps": [
+                  {
+                    "name": "Start",
+                    "line": "The need, in plain words."
+                  },
+                  {
+                    "name": "Plan",
+                    "line": "Reviewed before code."
+                  },
+                  {
+                    "name": "Build",
+                    "line": "Agents write the code in small steps."
+                  },
+                  {
+                    "name": "Before merge",
+                    "line": "Tests, a privacy scan and the rules. Then my yes."
+                  },
+                  {
+                    "name": "Close",
+                    "line": "One lesson turned into a rule."
+                  }
                 ],
-                [
-                  "Plan",
-                  "What will be built and why, reviewed before code."
-                ],
-                [
-                  "Build",
-                  "Agents write the code in small steps."
-                ],
-                [
-                  "Before merge",
-                  "One required check: tests, a privacy scan and the rules."
-                ],
-                [
-                  "Close",
-                  "The work tidied, and one lesson turned into a rule."
+                "end": [
+                  "1,600+",
+                  "automated tests, run on every change."
                 ]
-              ],
-              "label": "Playbook: start, then plan, then build, then before merge, then close"
+              }
             },
             {
               "ul": [
                 "A written rulebook the agents read first.",
                 "An MCP server with 8 tools, and a plugin of 11 skills for agent work.",
-                "6 scheduled jobs, with a drift check that compares the job list with what is running.",
+                "5 scheduled jobs, with a drift check that compares the job list with what is running.",
                 "Intake pipelines: rules read known templates, Claude reads the rest, and every proposal is checked against 100 rules and staged before it is written."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part, and the agents&rsquo;",
-          "blocks": [
-            {
-              "split": [
-                [
-                  "What I do",
-                  [
-                    "Own the problem, the rules and the architecture.",
-                    "Brief the agents and review their plans.",
-                    "Give each yes before anything merges."
-                  ]
-                ],
-                [
-                  "What the agents do",
-                  [
-                    "Write the code, in Python, Swift and TypeScript.",
-                    "Review each other&rsquo;s work, with cheaper models checking.",
-                    "Run the scheduled jobs."
-                  ]
-                ]
               ]
             }
           ]
@@ -928,12 +927,13 @@
       "title": "An on-device dictation app",
       "line": "A Parakeet speech model on Core ML, with a clean-up scorer over 182 test sentences. Shipped through TestFlight.",
       "result": "1.44% word error rate at 166x real-time speed on LibriSpeech.",
+      "basis": "On LibriSpeech, on an M5 Mac.",
       "kicker": "Independent · Mac and iPhone",
-      "lede": "Dictation that runs on the device, so speech never leaves it. <b>I led the product and its evaluation; coding agents wrote the code.</b>",
+      "lede": "<b>Dictation that runs on the device, so speech never leaves it.</b>",
       "summary": [
         [
           "My role",
-          "Product and evaluation, with code by agents."
+          "Product and evaluation."
         ],
         [
           "Platform",
@@ -965,25 +965,35 @@
           "title": "What I built",
           "blocks": [
             {
-              "flow": [
-                [
-                  "Speech",
-                  "From the microphone, on a Mac or an iPhone."
+              "diagram": {
+                "label": "Flow: speech, then the speech model, then clean-up, then text, all on the device",
+                "steps": [
+                  {
+                    "name": "Speech",
+                    "line": "From the microphone, on a Mac or an iPhone."
+                  },
+                  {
+                    "name": "Speech model",
+                    "line": "Parakeet TDT 0.6B on Core ML."
+                  },
+                  {
+                    "name": "Clean-up",
+                    "line": "Scored over 182 made-up test sentences."
+                  },
+                  {
+                    "name": "Text",
+                    "line": "Typed where the cursor is."
+                  }
                 ],
-                [
-                  "Speech model",
-                  "Parakeet TDT 0.6B on Core ML, on the device."
+                "end": [
+                  "1.44%",
+                  "word error rate at 166x real-time speed."
                 ],
-                [
-                  "Clean-up",
-                  "Scored over 182 made-up test sentences."
-                ],
-                [
-                  "Text",
-                  "Typed where the cursor is."
-                ]
-              ],
-              "label": "Flow: speech, then the speech model, then clean-up, then text"
+                "base": {
+                  "text": "Every step runs on the device. Speech never leaves it.",
+                  "mark": "The point"
+                }
+              }
             }
           ]
         },
@@ -1021,8 +1031,9 @@
       "title": "NBA and NFL schedule optimization",
       "line": "Integer programs in Python and Gurobi, with hard rules, priced soft rules and warm starts.",
       "result": "Complete schedules for a 256-game NFL season and a 1,230-game NBA season.",
+      "basis": "Master&rsquo;s coursework, solved in Gurobi.",
       "kicker": "Independent · Optimization · Master&rsquo;s coursework",
-      "lede": "A season schedule must meet hard rules and should meet many soft ones. <b>I built integer programs that produce complete seasons.</b>",
+      "lede": "<b>Integer programs that produce complete seasons.</b> A season schedule must meet hard rules and should meet many soft ones.",
       "summary": [
         [
           "Context",
@@ -1057,6 +1068,37 @@
           "nav": "What I built",
           "title": "What I built",
           "blocks": [
+            {
+              "diagram": {
+                "label": "Flow: hard and soft rules, then an integer program, then warm starts, then a complete season",
+                "steps": [
+                  {
+                    "name": "Rules",
+                    "line": "Some can never break; others can bend, at a cost.",
+                    "items": [
+                      "Hard rules as constraints",
+                      "Soft rules priced by penalty variables"
+                    ]
+                  },
+                  {
+                    "name": "Integer program",
+                    "line": "Python and Gurobi."
+                  },
+                  {
+                    "name": "Warm starts",
+                    "line": "Then fix and re-solve."
+                  },
+                  {
+                    "name": "Season",
+                    "line": "Every game with a date and a venue."
+                  }
+                ],
+                "end": [
+                  "1,230",
+                  "games in a complete NBA season, and 256 for the NFL."
+                ]
+              }
+            },
             {
               "ul": [
                 "Hard rules as constraints that every schedule must meet.",
@@ -1100,12 +1142,13 @@
       "title": "Document intake: rules first, Claude second, a person for the doubt",
       "line": "Rules read what they know. Claude reads the rest. A person settles the doubt.",
       "result": "Known documents become records with no AI call.",
+      "basis": "Rules recounted on 30 November 2026.",
       "kicker": "Independent · AI agents",
-      "lede": "Paperwork arrives by post, email and download. <b>An AI reads it, but rules decide what gets written.</b>",
+      "lede": "<b>An AI reads the paperwork, but rules decide what gets written.</b> It arrives by post, email and download.",
       "summary": [
         [
           "My role",
-          "All of it: the design, the rules and the checks. Claude coding agents write the code, and I give each yes."
+          "All of it: the design, the rules and the checks."
         ],
         [
           "Method",
@@ -1137,29 +1180,35 @@
           "title": "What I built",
           "blocks": [
             {
-              "flow": [
-                [
-                  "Doors",
-                  "Documents come in by folder or email."
+              "diagram": {
+                "label": "Flow: doors, then rules, then Claude, then the gate, then the record",
+                "steps": [
+                  {
+                    "name": "Doors",
+                    "line": "Documents come in by folder or email."
+                  },
+                  {
+                    "name": "Rules",
+                    "line": "A known layout is read with no AI at all."
+                  },
+                  {
+                    "name": "Claude",
+                    "line": "Anything else, with personal details masked first."
+                  },
+                  {
+                    "name": "Gate",
+                    "line": "100+ rules check every proposal."
+                  },
+                  {
+                    "name": "Record",
+                    "line": "A test copy first. A doubt comes to me."
+                  }
                 ],
-                [
-                  "Rules",
-                  "A known layout is read by rules, with no AI at all."
-                ],
-                [
-                  "Claude",
-                  "Anything else goes to Claude, with personal details masked first."
-                ],
-                [
-                  "Gate",
-                  "Claude&rsquo;s answer is a proposal, never a write. Rules check every proposal."
-                ],
-                [
-                  "Record",
-                  "What passes goes to a test copy first. What is still in doubt comes to me."
+                "end": [
+                  "0",
+                  "AI calls for a known document."
                 ]
-              ],
-              "label": "Flow: doors, then rules, then Claude, then the gate, then the record"
+              }
             }
           ]
         },

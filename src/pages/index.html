@@ -11,23 +11,24 @@
 <img class="photo" src="{{root}}assets/photo.webp" width="480" height="480" alt="" loading="eager">
 <h1 class="name">Deepak Sadayampatti</h1>
 </div>
-<p class="value"><b>Senior Data Analyst.</b> I turn business needs into <b>data products people use</b>.</p>
+<p class="value"><b><span class="w" style="animation-delay:600ms">Senior</span> <span class="w" style="animation-delay:660ms">Data</span> <span class="w" style="animation-delay:720ms">Analyst</span> <span class="w" style="animation-delay:780ms">&amp;</span> <span class="w" style="animation-delay:840ms">Data</span> <span class="w" style="animation-delay:900ms">Product</span> <span class="w" style="animation-delay:960ms">Owner.</span></b> <span class="w" style="animation-delay:1020ms">I</span> <span class="w" style="animation-delay:1080ms">take</span> <span class="w" style="animation-delay:1140ms">data</span> <span class="w" style="animation-delay:1200ms">products</span> <span class="w" style="animation-delay:1260ms">from</span> <span class="w" style="animation-delay:1320ms">business</span> <span class="w" style="animation-delay:1380ms">need</span> <span class="w" style="animation-delay:1440ms">to</span> <span class="w" style="animation-delay:1500ms">launch,</span> <span class="w" style="animation-delay:1560ms">and</span> <span class="w" style="animation-delay:1620ms">build</span> <span class="w" style="animation-delay:1680ms">AI</span> <span class="w" style="animation-delay:1740ms">agent</span> <span class="w" style="animation-delay:1800ms">systems.</span></p>
 {{> pills}}
 </div>
 <dl class="lit glance" aria-label="At a glance">
 <div><dt>Now</dt><dd>Senior Data Analyst, Virginia Department of Taxation</dd></div>
-<div><dt>Before</dt><dd>Senior Data Scientist, TheMathCompany. Decision Scientist, Mu Sigma</dd></div>
+<div><dt>Before</dt><dd><ol class="steps"><li>Senior Data Scientist, TheMathCompany <span class="yr">2021&ndash;2024</span></li><li>Decision Scientist, Mu Sigma <span class="yr">2016&ndash;2018</span></li></ol></dd></div>
 <div><dt>Education</dt><dd>MS, Data Analytics Engineering, George Mason University</dd></div>
 <div><dt>Based in</dt><dd>Richmond, Virginia</dd></div>
 </dl>
 </div>
 </header>
+{{> agents}}
 </div>
 
 <section id="experience" class="band" aria-labelledby="experience-h">
 <div class="wrap sec">
-<h2 class="h2" id="experience-h">Where I have worked.</h2>
-<p class="lede">I have worked across government, pharma and life sciences, retail and ad tech. I have <b>led project teams of 3 to 10</b>, and I still <b>build the pipelines and dashboards myself</b>. Independently, I design and run <b>a system of AI agents</b>.</p>
+<h2 class="h2" id="experience-h">Experience</h2>
+<p class="lede">Government, pharma and life sciences, retail and ad tech. I have <b>led project teams of 3 to 10</b> and still <b>build the pipelines and dashboards myself</b>. Independently, I design and run <b>a system of AI agents</b>.</p>
 {{> roles}}
 <div class="pair">
 <div>
@@ -44,7 +45,7 @@
 
 <section id="work" aria-labelledby="work-h">
 <div class="wrap sec sec-top">
-<h2 class="h2" id="work-h">{{count}} projects. Each opens to the full story.</h2>
+<h2 class="h2" id="work-h">Selected work</h2>
 <h3 class="group-h">At work</h3>
 {{> work-cards}}
 <h3 class="group-h">Independent</h3>
@@ -54,14 +55,14 @@
 
 <section id="skills" class="band" aria-labelledby="skills-h">
 <div class="wrap sec sec-top">
-<h2 class="h2" id="skills-h">What I work with.</h2>
+<h2 class="h2" id="skills-h">Skills</h2>
 {{> skills}}
 </div>
 </section>
 
 <section id="writing" aria-labelledby="writing-h">
 <div class="wrap sec sec-top">
-<h2 class="h2" id="writing-h">Sport, statistics and decisions.</h2>
+<h2 class="h2" id="writing-h">Writing</h2>
 {{> writing}}
 </div>
 </section>
@@ -77,5 +78,21 @@ if (!CSS.supports("animation-timeline", "view()") && "IntersectionObserver" in w
   }), {rootMargin: "-40% 0px -59% 0px"});
   document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
 }
+/* A skill's note stays inside the screen, and Escape closes it. */
+document.querySelectorAll(".has-note").forEach(chip => {
+  const note = chip.querySelector(".tip");
+  const fit = () => {
+    chip.classList.remove("shut");
+    note.style.left = note.style.transform = "";
+    const edge = 16;
+    if (innerWidth <= 600) { note.style.left = edge - chip.getBoundingClientRect().left + "px"; return; }
+    const r = note.getBoundingClientRect();
+    const shift = r.left < edge ? edge - r.left : r.right > innerWidth - edge ? innerWidth - edge - r.right : 0;
+    if (shift) note.style.transform = "translateX(calc(-50% + " + shift + "px))";
+  };
+  chip.addEventListener("mouseenter", fit);
+  chip.addEventListener("focusin", fit);
+  chip.addEventListener("keydown", e => { if (e.key === "Escape") chip.classList.add("shut"); });
+});
 </script>
 {{> footer}}
