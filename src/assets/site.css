@@ -1,10 +1,10 @@
-/* Slate and tie indigo: one colour plus neutrals (AGENTS.md). The colour map is the twelve tokens below, light then dark;
+/* Slate and tie indigo: one colour plus neutrals (AGENTS.md). The colour map is the thirteen tokens below, light then dark;
    every colour in this file is one of them, white, black, or a see-through version of one of these.
    checks/check_site.py holds the token names and the contrast floors: Text 10:1; Ink, Muted, Royal and white on
-   Band or Button 7:1; Rail on Page 3:1; Line and Mid are never text. A new colour needs his yes. */
+   Band, Glow (the lit corner of the hero) or Button 7:1; Rail on Page 3:1; Line and Mid are never text. A new colour needs his yes. */
 
 :root{
-  --royal:#4F4285; --button:#4F4285; --band:#352C63;
+  --royal:#4F4285; --button:#4F4285; --band:#2B2147; --glow:#40327D;
   --ink:#2A262F; --text:#33373D; --muted:#4E535A;
   --page:#F4F5F7; --surface:#FFFFFF; --tint:#F3ECF4;
   --mid:#CDD1D7; --rail:#7B818A; --line:#E1E4E8;
@@ -23,7 +23,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --royal:#BCB3E6; --button:#4F4285; --band:#352C63;
+    --royal:#BCB3E6; --button:#4F4285; --band:#2B2147; --glow:#40327D;
     --ink:#F4F5F7; --text:#DDE0E5; --muted:#A9AEB6;
     --page:#16181B; --surface:#1E2125; --tint:#322D38;
     --mid:#4A4F57; --rail:#727882; --line:#2D3136;
@@ -117,9 +117,9 @@ section[id],footer[id]{scroll-margin-top:56px}
 .back .chev{transform:rotate(180deg)}
 
 /* ---- the hero sits on Band and keeps its colours in light and dark ---- */
-.hero{--ink:#FFFFFF;--text:#F4F5F7;--muted:rgba(255,255,255,0.8);--royal:#FFFFFF;--line:rgba(255,255,255,0.18);--mid:rgba(255,255,255,0.4);
+.hero{--ink:#FFFFFF;--text:#FFFFFF;--muted:rgba(255,255,255,0.8);--royal:#FFFFFF;--line:rgba(255,255,255,0.18);--mid:rgba(255,255,255,0.4);
   --button:#FFFFFF;--btn:#FFFFFF;--on-btn:var(--band);--ghost-hover:rgba(255,255,255,0.1);
-  position:relative;overflow:clip;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.18)),var(--band);color:var(--text)}
+  position:relative;overflow:clip;background:linear-gradient(160deg,var(--glow) 0%,var(--band) 75%);color:var(--text)}
 .hero .btn-tint{color:var(--band)}
 .hero a:focus-visible{outline-color:#FFFFFF}
 .hero-in{position:relative;padding-top:128px;padding-bottom:136px}

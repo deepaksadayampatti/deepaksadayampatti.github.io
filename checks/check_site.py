@@ -38,7 +38,7 @@ _CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
 # His own links, from the one data file: his email and LinkedIn, and any writing he links to.
 # Phrases a profile never uses. Never add target roles here: this repo is public.
 NEVER = ("looking", "open to", "next role", "seeking", "available for")
-TOKENS = ("royal", "button", "band", "ink", "text", "muted", "page", "surface", "tint", "mid", "rail", "line")
+TOKENS = ("royal", "button", "band", "glow", "ink", "text", "muted", "page", "surface", "tint", "mid", "rail", "line")
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)")
 OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"]} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
 
@@ -154,9 +154,9 @@ def scopes(css):
     return light, dark, (props(hm.group(1)) if hm else {})
 
 
-# Floors: (fore, ground, floor). Text 10:1; Ink, Muted and Royal 7:1; white on Band and Button 7:1; Rail on Page 3:1.
+# Floors: (fore, ground, floor). Text 10:1; Ink, Muted and Royal 7:1; white on Band, Glow and Button 7:1; Rail on Page 3:1.
 FLOORS = [(f, g, 10 if f == "text" else 7) for f in ("ink", "text", "muted", "royal") for g in ("page", "surface")] \
-    + [("#FFFFFF", "band", 7), ("#FFFFFF", "button", 7), ("rail", "page", 3)]
+    + [("#FFFFFF", "band", 7), ("#FFFFFF", "glow", 7), ("#FFFFFF", "button", 7), ("rail", "page", 3)]
 
 
 def colour_problems(css_path, site):
@@ -187,15 +187,17 @@ def colour_problems(css_path, site):
             fc, gc = scope.get(f, f), scope.get(g, g)
             if fc.startswith("#") and gc.startswith("#") and ratio(fc, gc) < floor:
                 problems.append("site.css: contrast: %s on %s in %s is %.1f:1, under %d:1" % (f, g, mode, ratio(fc, gc), floor))
-    for f in ("ink", "text", "muted", "royal"):
-        fc = hero.get(f)
-        if fc and fc.startswith("rgba"):   # see-through white or black, flattened onto Band
-            *c, a = [float(n) for n in re.findall(r"[\d.]+", fc)[:4]]
-            b = rgb(hex6(light["band"]))
-            fc = "#" + "".join("%02X" % round(a * x + (1 - a) * y) for x, y in zip(c, b))
-        if fc and fc.startswith("#") and ratio(fc, light["band"]) < (10 if f == "text" else 7):
-            problems.append("site.css: contrast: %s on Band in the hero is %.1f:1, under %d:1"
-                            % (f, ratio(fc, light["band"]), 10 if f == "text" else 7))
+    # The hero fades from Glow (top left) to Band; its text must clear the floor on both ends.
+    for g in ("band", "glow"):
+        for f in ("ink", "text", "muted", "royal"):
+            fc = hero.get(f)
+            if fc and fc.startswith("rgba"):   # see-through white or black, flattened onto the ground
+                *c, a = [float(n) for n in re.findall(r"[\d.]+", fc)[:4]]
+                b = rgb(hex6(light[g]))
+                fc = "#" + "".join("%02X" % round(a * x + (1 - a) * y) for x, y in zip(c, b))
+            if fc and fc.startswith("#") and ratio(fc, light[g]) < (10 if f == "text" else 7):
+                problems.append("site.css: contrast: %s on %s in the hero is %.1f:1, under %d:1"
+                                % (f, g.capitalize(), ratio(fc, light[g]), 10 if f == "text" else 7))
     return problems
 
 

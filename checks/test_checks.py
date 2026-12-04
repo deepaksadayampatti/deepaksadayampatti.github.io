@@ -93,6 +93,8 @@ with tempfile.TemporaryDirectory() as t:
     expect("Muted under its floor in dark goes red", code == 1 and "in dark" in err)
     code, err = plant_in_css(tmp, "--muted:rgba(255,255,255,0.8);", "--muted:rgba(255,255,255,0." + "4);")
     expect("Muted under its floor on the Band hero goes red", code == 1 and "on Band in the hero" in err)
+    code, err = plant_in_css(tmp, "--glow:#40327D;", "--glow:#" + "8A7FC0;")   # a lit corner too pale for white text
+    expect("a hero Glow too pale for its text goes red", code == 1 and "on Glow in the hero" in err)
     code, err = plant_in_css(tmp, ".skip{", ".x{background:var(--tint);color:var(--ink)}\n.skip{")
     expect("text on the tint goes red", code == 1 and "text on the tint" in err)
     code, err = plant_in_css(tmp, "list-style:none;overflow:clip}", "list-style:none;overflow:" + "hidden}")
