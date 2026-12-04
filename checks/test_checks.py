@@ -91,6 +91,11 @@ with tempfile.TemporaryDirectory() as t:
     expect("a logo in an unlisted colour goes red", code == 1 and "not on the colour map" in err)
     code, err = plant_in_site(tmp, logo % ("", "#" + "150458"))
     expect("a faint logo with no tile goes red", code == 1 and "contrast: logo" in err)
+    multi = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path fill="#' + '8C4FFF" d="M0 0h64v64H0z"/><path fill="%s" d="M1 1h2v2H1z"/></svg>'
+    code, err = plant_in_site(tmp, multi % "#FFFFFF")
+    expect("a full-colour logo in its listed colours passes", "colour map" not in err and "contrast: logo" not in err)
+    code, err = plant_in_site(tmp, multi % ("#" + "D4A017"))
+    expect("a full-colour logo with one unlisted colour goes red", code == 1 and "not on the colour map" in err)
     code, err = plant_in_css(tmp, ".skip{", ".x{color:#" + "d4a017}\n.skip{")
     expect("an off-map colour in the stylesheet goes red", code == 1 and "not on the colour map" in err)
     code, err = plant_in_css(tmp, "--royal:#4F4285;", "--royal:#4F4285; --gold:#" + "d4a017;")

@@ -288,10 +288,13 @@ def logo(item):
     if item not in LOGOS:
         return ('<svg class="ico sk" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">%s</svg>'
                 % SKILL_DRAW[SKILL_ICON[item]]) if item in SKILL_ICON else ""
-    c, (light, dark) = LOGOS[item]["hex"], tokens()
-    tile = [m for m, s in (("l", light), ("d", dark)) if contrast(c, s["page"]) < 3]
-    return '<svg class="logo%s" viewBox="0 0 24 24" aria-hidden="true"><path fill="%s" d="%s"/></svg>' % (
-        "".join(" tile-" + m for m in tile), c, LOGOS[item]["d"])
+    entry, (light, dark) = LOGOS[item], tokens()
+    paths = entry.get("paths") or [[entry["hex"], entry["d"]]]
+    # A full-colour logo needs only one of its colours to stand out; a one-colour logo needs its one.
+    tile = [m for m, s in (("l", light), ("d", dark)) if max(contrast(c, s["page"]) for c, _ in paths) < 3]
+    return '<svg class="logo%s" viewBox="%s" aria-hidden="true">%s</svg>' % (
+        "".join(" tile-" + m for m in tile), entry.get("vb", "0 0 24 24"),
+        "".join('<path fill="%s" d="%s"/>' % (c, d) for c, d in paths))
 
 
 def chip(item):

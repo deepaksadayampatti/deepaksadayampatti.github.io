@@ -40,9 +40,9 @@ _CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
 NEVER = ("looking", "open to", "next role", "seeking", "available for")
 TOKENS = ("royal", "button", "band", "glow", "ink", "text", "muted", "page", "surface", "tint", "mid", "rail", "line")
 # The one exception to one colour plus neutrals: brand logos on skill chips, each in its own colour (his yes, Dec 4).
-LOGO_HEX = {v["hex"].upper() for k, v in json.loads((ROOT / "src" / "data" / "logos.json").read_text()).items()
-            if not k.startswith("_")}
-LOGO = re.compile(r'<svg class="logo((?: tile-[ld])*)"[^>]*><path fill="(#[0-9A-Fa-f]{6})"[^>]*/></svg>')
+LOGO_HEX = {c.upper() for k, v in json.loads((ROOT / "src" / "data" / "logos.json").read_text()).items()
+            if not k.startswith("_") for c, _ in (v.get("paths") or [[v["hex"], ""]])}
+LOGO = re.compile(r'<svg class="logo((?: tile-[ld])*)"[^>]*>((?:<path fill="#[0-9A-Fa-f]{6}"[^>]*/>)+)</svg>')
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)")
 COUNTER = "https://gc.zgo.at/count.js"   # GoatCounter's script, the one outside file a page loads (his yes, Dec 4)
 OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"], _CONTACT["github"], _CONTACT["medium"], COUNTER} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
@@ -184,13 +184,14 @@ def colour_problems(css_path, site):
                                      for f in sorted(site.rglob("*")) if f.suffix in (".html", ".svg")]
     for name, text in files:
         bad = set()
-        for tiles, c in LOGO.findall(text):
-            if c.upper() not in LOGO_HEX:
-                bad.add(c)
+        for tiles, body in LOGO.findall(text):
+            cs = re.findall(r'fill="(#[0-9A-Fa-f]{6})"', body)
+            bad |= {c for c in cs if c.upper() not in LOGO_HEX}
             for mode, scope in (("l", light), ("d", dark)):
                 ground = scope["ink"] if " tile-" + mode in tiles else scope["page"]
-                if ratio(c, ground) < 3:
-                    problems.append("%s: contrast: logo %s in %s mode is %.1f:1, under 3:1" % (name, c, mode, ratio(c, ground)))
+                best = max(cs, key=lambda c: ratio(c, ground))   # one colour that stands out is enough
+                if ratio(best, ground) < 3:
+                    problems.append("%s: contrast: logo %s in %s mode is %.1f:1, under 3:1" % (name, best, mode, ratio(best, ground)))
         text = LOGO.sub("", text)
         for c in COLOUR.findall(text):
             if c.startswith("#"):
