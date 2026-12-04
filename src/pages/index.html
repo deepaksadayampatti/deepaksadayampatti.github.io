@@ -4,11 +4,13 @@
 <main id="main">
 
 <div class="hero">
-<div class="beam" aria-hidden="true"></div>
 <header id="top" class="wrap hero-in">
 <div class="hero-row">
 <div class="hero-words">
+<div class="who">
+<img class="photo" src="{{root}}assets/photo.webp" width="480" height="480" alt="Deepak Sadayampatti" loading="eager">
 <h1 class="name">Deepak Sadayampatti</h1>
+</div>
 <p class="value"><b>Senior Data Analyst.</b> I take data products from business requirements to <b>launch and adoption.</b></p>
 <p class="brief">Eight-plus years across government, pharma and life sciences, retail and ad tech. I have <b>led project teams of 3 to 10</b>, and I still <b>build the pipelines and dashboards myself</b>. Independently, I design and run <b>a system of AI agents</b>.</p>
 {{> pills}}
@@ -20,30 +22,10 @@
 <div><dt>Based in</dt><dd>Richmond, Virginia</dd></div>
 </dl>
 </div>
-<nav class="jump" aria-label="Sections">
-<a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a>
-</nav>
 </header>
 </div>
 
-<section id="work" class="band" aria-labelledby="work-h">
-<div class="wrap sec">
-<p class="eyebrow">Work</p>
-<h2 class="h2" id="work-h">{{count}} projects. Each opens to the full story.</h2>
-<ul class="key" aria-label="Colour key">
-<li><i class="k-data"></i>Data products</li>
-<li><i class="k-platform"></i>Platforms and strategy</li>
-<li><i class="k-ai"></i>AI</li>
-<li><i class="k-opt"></i>Optimization</li>
-</ul>
-<h3 class="group-h">At work</h3>
-{{> work-cards}}
-<h3 class="group-h">Independent</h3>
-{{> side-cards}}
-</div>
-</section>
-
-<section id="experience" aria-labelledby="experience-h">
+<section id="experience" class="band" aria-labelledby="experience-h">
 <div class="wrap sec sec-top">
 <p class="eyebrow">Experience</p>
 <h2 class="h2" id="experience-h">Where I have worked.</h2>
@@ -61,18 +43,30 @@
 </div>
 </section>
 
-<section id="writing" class="band" aria-labelledby="writing-h">
-<div class="wrap sec sec-top pair">
-<div>
+<section id="work" aria-labelledby="work-h">
+<div class="wrap sec sec-top">
+<p class="eyebrow">Work</p>
+<h2 class="h2" id="work-h">{{count}} projects. Each opens to the full story.</h2>
+<h3 class="group-h">At work</h3>
+{{> work-cards}}
+<h3 class="group-h">Independent</h3>
+{{> side-cards}}
+</div>
+</section>
+
+<section id="skills" class="band" aria-labelledby="skills-h">
+<div class="wrap sec sec-top">
+<p class="eyebrow">Skills</p>
+<h2 class="h2" id="skills-h">What I work with.</h2>
+{{> skills}}
+</div>
+</section>
+
+<section id="writing" aria-labelledby="writing-h">
+<div class="wrap sec sec-top">
 <p class="eyebrow">Writing</p>
 <h2 class="h2" id="writing-h">Sport, statistics and decisions.</h2>
 {{> writing}}
-</div>
-<div>
-<p class="eyebrow">Skills</p>
-<h2 class="h2">What I work with.</h2>
-{{> skills}}
-</div>
 </div>
 </section>
 

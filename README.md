@@ -2,7 +2,7 @@
 
 The profile site, live at https://deepaksadayampatti.github.io/ (launched Nov 30 on Deepak's yes). A merge to `main` publishes `site/` through `.github/workflows/pages.yml`.
 
-Plain HTML and CSS, one stylesheet, no JS, and a standard-library Python build. No npm, no framework, no hosted fonts. The plan and its steps live in Linear (LIF-337, Plan · Career › Profile site redesign); this file only says how the repo works.
+Plain HTML and CSS, one stylesheet, no JS, and a standard-library Python build. No npm, no framework, no hosted fonts. The plan and its steps live in Linear (LIF-375 and its sub-issues); the rules for an AI working here are in `AGENTS.md`; this file only says how the repo works.
 
 ## Build and preview
 
@@ -19,7 +19,7 @@ That builds `src/` into `site/` (ignored by git), prints each page's weight, and
 | `src/data/profile.json` | Everything the site says about Deepak, in one place: his name and contact, roles, education, recognition, writing, skills and the projects. Its `site` block holds the address and the launch switch. |
 | `src/pages/` | Hand-written pages: the home page (its words and layout) and `404.html`. The first line holds the page settings: `<!-- {"title": ..., "description": ...} -->`. |
 | `src/partials/` | The shared head, bar and contact footer, pulled in with `{{> name}}`. |
-| `src/assets/site.css` | The one stylesheet: Settled + Light (lifeos `basecamp/docs/16-appleness.md`), light and dark, print, reduced motion. |
+| `src/assets/site.css` | The one stylesheet: ultramarine, one colour plus neutrals. Its top holds the colour map (twelve tokens, light and dark); also print and reduced motion. |
 | `build.py` | Draws the cards, roles and lists from the data, builds one page per project from one template, and writes `sitemap.xml` and `robots.txt`. |
 | `checks/` | The site checks, the word allow-list and the tests that prove the checks can fail. |
 | `scripts/` | The privacy scan and git hooks, from lifeos (`scripts/check-private.sh`, `scripts/hooks/`). This copy adds one thing: `@name` lines in `scripts/private-allowlist.txt`. |
@@ -28,7 +28,7 @@ That builds `src/` into `site/` (ignored by git), prints each page's weight, and
 
 ## Add a project
 
-1. Add one entry to `projects` in `src/data/profile.json`: copy an existing one and change it. `slug` names its address (`work/<slug>/`); `group` is `work` or `side`; `kind` is its colour (`data`, `platform`, `ai`, `opt`); `icon` is one of the icons in `build.py`; `next` names two other slugs for "Next project".
+1. Add one entry to `projects` in `src/data/profile.json`: copy an existing one and change it. `slug` names its address (`work/<slug>/`); `group` is `work` or `side`; `kind` is its kind of work (`data`, `platform`, `ai`, `opt`), kept as data, not a colour; `icon` is one of the icons in `build.py`; `next` names two other slugs for "Next project".
 2. Its page is made of `sections`, each a list of blocks: `p` (a paragraph), `ul` (a list), `flow` (steps with an `aria-label`), `split` (two panels), `stats` (big numbers) and `note`.
 3. To link it from a role, add `[slug, label]` to that role's `projects`.
 4. Run `python3 build.py`, then `python3 checks/check_site.py --show-words` (on the Mac only). Read the page, and add any new words to `checks/allowed-words.txt`.
@@ -50,7 +50,7 @@ Every page has its own title, description, canonical address, Open Graph tags an
 One required check, `gate` (`.github/workflows/gate.yml`), on every pull request:
 
 1. **Build.**
-2. **Site checks** (`checks/check_site.py`): HTML (doctype, lang, title, description, one h1, heading order, unique ids, closed tags, sized images, a canonical address that is in `sitemap.xml`, `robots.txt`), links (every inside link and `#fragment` resolves; the only outside links are his own email and LinkedIn from `src/data/profile.json`; a bare `#` only on Resume, marked `data-todo`), the **word allow-list** (every word a visitor can read must be in `checks/allowed-words.txt`) and the **budget** (every page's HTML plus the stylesheet under 50 KB).
+2. **Site checks** (`checks/check_site.py`): HTML (doctype, lang, title, description, one h1, heading order, unique ids, closed tags, sized images, a canonical address that is in `sitemap.xml`, `robots.txt`), links (every inside link and `#fragment` resolves; the only outside links are his own email and LinkedIn from `src/data/profile.json`; a bare `#` only on Resume, marked `data-todo`), the **word allow-list** (every word a visitor can read must be in `checks/allowed-words.txt`) the **budget** (every page's HTML plus the stylesheet under 50 KB), **never** (no page uses a job-hunting phrase), **colours** (only the map's tokens, white, black and see-through versions; a new token goes red) and **contrast** (the map's pairs meet their floors in light, dark and the Band hero).
 3. **Privacy scan** (`scripts/check-private.sh --all` and `--history`): shapes such as keys, ID numbers and real email addresses. The private word list never leaves the Mac, so CI runs shapes only; the Mac's hooks run the words too.
 4. **The checks can fail** (`checks/test_checks.py`): plants a made-up word, bad links, an unsized image, a page missing from the sitemap, an ID-shaped number and a private-list word in throwaway copies and expects each to go red. It also proves an `@name` passes only its exact name.
 
