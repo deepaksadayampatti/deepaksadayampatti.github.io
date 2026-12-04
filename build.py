@@ -111,10 +111,11 @@ def card(p, root, h):
             '<span class="card-pic">%s</span>'
             '<span class="card-tag">%s</span>'
             '<h%d class="card-title">%s</h%d>'
-            '<span class="card-line">%s</span>'
             '<span class="card-result">%s</span>'
+            '<span class="basis">%s</span>'
+            '<span class="card-line">%s</span>'
             '<span class="go">Read the project %s</span></a>'
-            % (root, p["slug"], pic(p, hidden=True), p["tag"], h, p["title"], h, p["line"], p["result"], CHEV))
+            % (root, p["slug"], pic(p, hidden=True), p["tag"], h, p["title"], h, p["result"], p["basis"], p["line"], CHEV))
 
 
 def cards_part(group, root):
@@ -203,10 +204,12 @@ def project_page(p):
     """A project page: the same template for all of them. Its first line is the page settings, like src/pages/."""
     meta = {"title": "%s · %s" % (plain(p["title"]), CONTACT["name"]), "description": plain(p["lede"]), "type": "article"}
     rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in p["summary"])
-    # Impact first: the numbers lead the page, under the title; the story follows.
+    # Impact first: the numbers lead the page, then what I did (the lede), then the story.
     impact = "".join('<p><b class="num">%s</b> <span>%s</span></p>' % (big, small)
                      for s in p["sections"] for b in s["blocks"] if "stats" in b for big, small in b["stats"])
     impact = '<div class="stats impact">%s</div>' % impact if impact else ""
+    # How the figure was counted, in one short grey line under it.
+    impact += '<p class="basis">%s</p>' % p["basis"]
     sections = [dict(s, blocks=[b for b in s["blocks"] if "stats" not in b]) for s in p["sections"]]
     sections = [s for s in sections if s["blocks"]]
     toc = "".join('<li><a class="lk" href="#%s">%s</a></li>' % (s["id"], s["nav"]) for s in sections)

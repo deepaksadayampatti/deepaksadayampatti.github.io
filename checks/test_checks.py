@@ -166,6 +166,13 @@ with tempfile.TemporaryDirectory() as t:
     page.write_text(page.read_text().replace('<figure class="dia">', '<figure>', 1))
     code, err = site_check(site)
     expect("a project page with no diagram goes red", code == 1 and "diagram:" in err)
+    # Every project page says, in one grey line, how its figure was counted.
+    shutil.rmtree(site)
+    shutil.copytree(ROOT / "site", site)
+    page = site / "work" / "dictation" / "index.html"
+    page.write_text(page.read_text().replace('<p class="basis">', '<p>', 1))
+    code, err = site_check(site)
+    expect("a project page with no basis line goes red", code == 1 and "basis:" in err)
 
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
