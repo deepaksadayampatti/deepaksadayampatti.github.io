@@ -168,7 +168,11 @@ section[id],footer[id]{scroll-margin-top:56px}
 .p-pic{max-width:380px;margin:36px 0 0}
 .card-tag{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
 .card-title{margin:10px 0 0;font-family:var(--display);font-size:27px;font-weight:600;line-height:1.16;letter-spacing:-0.022em}
-@media (min-width:735px){.grid .card-title{min-height:2.32em}}
+/* Cards in a row share their rows, so each part starts at one height whatever the fonts wrap to. */
+@media (min-width:735px){@supports (grid-template-rows:subgrid){
+  .grid > .card{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;justify-items:start;align-content:start}
+  .grid > .card > .go{align-self:end}
+}}
 .card-result{margin-top:16px;font-size:18px;color:var(--ink);line-height:1.45;font-weight:600}
 .card-line{margin-top:12px;font-size:18px;color:var(--muted);flex-grow:1}
 .basis{display:block;margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
