@@ -301,7 +301,6 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 .hero-in{z-index:1}
 .agents{position:absolute;left:0;bottom:0;width:100%;height:120px;pointer-events:none}
 .ag-l{fill:none;stroke:rgba(255,255,255,0.38);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.ag-trace{stroke:rgba(255,255,255,0.14);stroke-width:1;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
 .ag-die{fill:rgba(255,255,255,0.14)}
 .ag-lit{fill:rgba(255,255,255,0.85);opacity:0}
 .ag-lit0{opacity:1}
@@ -428,7 +427,7 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   @keyframes ag-lit0{0%,4.5%{opacity:1}5.5%,95%{opacity:0}97%,100%{opacity:1}}
   @keyframes ag-lit1{0%,24.5%{opacity:0}25.5%,34.5%{opacity:1}35.5%,100%{opacity:0}}
   @keyframes ag-lit2{0%,54.5%{opacity:0}55.5%,60%{opacity:1}61%,100%{opacity:0}}
-  @keyframes ag-run{0%,60%{opacity:0;transform:translateX(0)}60.5%{opacity:1;transform:translateX(0)}66%{opacity:1;transform:translateX(52px)}66.5%,100%{opacity:0;transform:translateX(52px)}}
+  @keyframes ag-run{0%,60%{opacity:0;transform:translateX(0)}60.5%{opacity:1;transform:translateX(0)}66%{opacity:1;transform:translateX(48px)}66.5%,100%{opacity:0;transform:translateX(48px)}}
   @keyframes ag-type0{0%,66%{transform:scaleX(0);opacity:1}71%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
   @keyframes ag-type1{0%,70%{transform:scaleX(0);opacity:1}75%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
   @keyframes ag-type2{0%,74%{transform:scaleX(0);opacity:1}80%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
