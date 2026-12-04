@@ -48,7 +48,6 @@ ICONS = {
     "layers": _p("m12 2.5 9.5 4.75L12 12 2.5 7.25z") + _p("m2.5 12 9.5 4.75L21.5 12") + _p("m2.5 16.75 9.5 4.75 9.5-4.75"),
     "mic": '<rect x="9" y="2" width="6" height="12" rx="3"></rect>' + _p("M18.5 11a6.5 6.5 0 0 1-13 0") + _p("M12 17.5V22") + _p("M8.5 22h7"),
     "cal": '<rect x="3" y="4.5" width="18" height="17" rx="2.5"></rect>' + _p("M16 2.5v4") + _p("M8 2.5v4") + _p("M3 10h18"),
-    "award": '<circle cx="12" cy="9" r="6"></circle>' + _p("m8.5 13.8-1.5 7.7 5-2.5 5 2.5-1.5-7.7"),
     "cap": _p("M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z") + _p("M22 10v6") + _p("M6 12.5V16a6 3 0 0 0 12 0v-3.5"),
     "doc": _p("M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z") + _p("M14 2.5V8h5.5"),
 }
@@ -256,28 +255,11 @@ def rows_part(key, tile=None):
     return '<ul class="cell rows%s">%s</ul>' % (" rows-icon" if tile else "", "".join(rows))
 
 
-def webp_size(name):
-    """Width and height of an award crop, read from its WebP header (VP8 or VP8L)."""
-    d = (SRC / "assets" / "awards" / (name + ".webp")).read_bytes()
-    if d[12:16] == b"VP8 ":
-        return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
-    if d[12:16] == b"VP8L":
-        v = int.from_bytes(d[21:25], "little")
-        return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
-    sys.exit("build: awards/%s.webp is not a plain WebP" % name)
-
-
 def awards_part():
-    """Recognition as tiles: an award icon, the award, and who gave it and when. Short, so the section reads at a glance.
-    A tile with proof opens a crop of the award on hover, tap or focus: the message only, never a signer, a signature or an old name."""
-    tiles = []
-    for a, m, *proof in PROFILE["recognition"]:
-        pics = "".join('<img src="{{root}}assets/awards/%s.webp" width="%d" height="%d" alt="%s, %s" loading="lazy">' % ((f,) + webp_size(f) + (a, m))
-                       for f in (proof[0] if proof else []))
-        tip = '<span class="tip tip-proof"><span class="tip-in">%s</span></span>' % pics if pics else ""
-        tiles.append('<li class="award%s"%s>%s<b>%s</b><span>%s</span>%s</li>'
-                     % (" has-note" if pics else "", ' tabindex="0"' if pics else "", icon("award", 22), a, m, tip))
-    return '<ul class="awards">%s</ul>' % "".join(tiles)
+    """Recognition as one quiet list, like Education: the award, who gave it, the year. Nothing opens."""
+    rows = "".join('<li class="row"><b>%s</b><span>%s</span><span class="num">%s</span></li>' % (a, g, y)
+                   for a, g, y in PROFILE["recognition"])
+    return '<ul class="cell rows awards">%s</ul>' % rows
 
 
 def contrast(a, b):
