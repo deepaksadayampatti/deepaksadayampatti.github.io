@@ -287,6 +287,12 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
     if not (site / "robots.txt").exists():
         problems.append("robots.txt: missing")
     problems += colour_problems(css_path, site)
+    # overflow:hidden makes a box its own scroller, which freezes every scroll animation inside it.
+    # Use overflow:clip; the one-pixel screen-reader text is the only allowed hidden.
+    css = css_path.read_text()
+    for m in re.finditer(r"([^{}]+)\{[^}]*overflow:hidden", css):
+        if "clip:rect" not in css[m.end():m.end() + 120]:
+            problems.append("site.css: motion: overflow:hidden on %s freezes scroll motion; use overflow:clip" % m.group(1).strip())
     return problems
 
 
@@ -300,4 +306,4 @@ if __name__ == "__main__":
         for f in found:
             print("  " + f, file=sys.stderr)
         sys.exit(1)
-    print("site checks clean: html, links, words, budgets, never, colours, contrast (%d pages)" % len(list(site.rglob("*.html"))))
+    print("site checks clean: html, links, words, budgets, never, colours, contrast, motion (%d pages)" % len(list(site.rglob("*.html"))))

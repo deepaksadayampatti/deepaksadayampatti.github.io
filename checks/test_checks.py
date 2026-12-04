@@ -86,6 +86,8 @@ with tempfile.TemporaryDirectory() as t:
     expect("Muted under its floor in dark goes red", code == 1 and "in dark" in err)
     code, err = plant_in_css(tmp, "--muted:#C0BDF4;", "--muted:#" + "7F78E4;")
     expect("Muted under its floor on the Band hero goes red", code == 1 and "on Band in the hero" in err)
+    code, err = plant_in_css(tmp, "list-style:none;overflow:clip}", "list-style:none;overflow:" + "hidden}")
+    expect("overflow:hidden on a box goes red (it freezes scroll motion)", code == 1 and "motion:" in err)
     # A profile, not a job search.
     code, err = plant_in_site(tmp, "<p>Sample is %s new work</p>" % ("open" + " to"))
     expect("a phrase a profile never uses goes red", code == 1 and "never:" in err)
