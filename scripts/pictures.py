@@ -1,3 +1,4 @@
+import re
 """Draws one small picture per project, as SVG with no words in it.
 
 Every colour is a class (pa, pm, pr, ps, pt, pl), so a picture follows the colour map in
@@ -25,11 +26,11 @@ def c(x, y, rad, cl):
 
 def ln(x1, y1, x2, y2, cl="pr", w=2, dash=""):
     d = ' stroke-dasharray="%s"' % dash if dash else ""
-    return '<line class="%s" x1="%g" y1="%g" x2="%g" y2="%g" stroke-width="%g" stroke-linecap="round"%s/>' % (cl, x1, y1, x2, y2, w, d)
+    return '<line class="%s" x1="%g" y1="%g" x2="%g" y2="%g" stroke-width="%g"%s/>' % (cl, x1, y1, x2, y2, w, d)
 
 
 def path(d, cl="pr", w=2.5):
-    return '<path class="%s" d="%s" fill="none" stroke-width="%g" stroke-linecap="round" stroke-linejoin="round"/>' % (cl, d, w)
+    return '<path class="%s" d="%s" fill="none" stroke-width="%g"/>' % (cl, d, w)
 
 
 def referral():
@@ -37,7 +38,8 @@ def referral():
     pts = [(70, 70), (140, 160), (200, 80), (260, 180), (320, 100), (110, 200), (340, 190)]
     links = [(0, 2), (1, 2), (2, 4), (1, 3), (3, 4), (5, 1), (3, 6)]
     out = [path("M30 120 Q120 90 200 130 T370 110", "pl", 18)]
-    out += [ln(*pts[a], *pts[b], "pr", 2, "4 6") for a, b in links]
+    lines = "".join("M%g %gL%g %g" % (pts[a] + pts[b]) for a, b in links)
+    out.append('<path class="pr" d="%s" fill="none" stroke-width="2" stroke-dasharray="4 6"/>' % lines)
     out += [c(x, y, 9, "pm") for x, y in pts]
     out += [c(200, 80, 14, "pa"), c(200, 80, 5, "ps")]
     out += ['<path class="pa" d="M260 146 a13 13 0 0 1 13 13 c0 10 -13 22 -13 22 s-13 -12 -13 -22 a13 13 0 0 1 13 -13 z"/>', c(260, 159, 5, "ps")]
@@ -55,14 +57,14 @@ def oncology():
 
 
 def governance():
-    # A catalogue: database stacks, each with a tag.
+    # A catalogue: database stacks, each with a tag. Each stack is one path, drawn clockwise so its parts add up.
     out = []
+    disc = "M%g %ga44 12 0 1 1 88 0a44 12 0 1 1 -88 0"
     for i, x in enumerate((70, 170, 270)):
-        for j in range(3):
-            y = 70 + j * 34
-            out.append('<ellipse class="%s" cx="%g" cy="%g" rx="44" ry="12"/>' % ("pa" if i == 1 else "pm", x + 30, y))
-            out.append(r(x - 14, y, 88, 22, "pa" if i == 1 else "pm", 0))
-            out.append('<ellipse class="ps" cx="%g" cy="%g" rx="44" ry="12" opacity="0.5"/>' % (x + 30, y))
+        ys = [70 + j * 34 for j in range(3)]
+        body = "".join((disc % (x - 14, y)) + "M%g %gh88v22h-88z" % (x - 14, y) for y in ys)
+        out.append('<path class="%s" d="%s"/>' % ("pa" if i == 1 else "pm", body))
+        out.append('<path class="ps" opacity="0.5" d="%s"/>' % "".join(disc % (x - 14, y) for y in ys))
         out.append(r(x + 4, 180, 52, 20, "ps", 10))
         out.append(c(x + 16, 190, 4, "pa"))
     return svg("".join(out), "Three databases, each catalogued with a tag")
@@ -93,13 +95,12 @@ def lifeos():
 
 def dictation():
     # A sound wave turning into lines of text.
-    out = []
-    for i in range(14):
-        h = 14 + 60 * abs(math.sin(i * 0.9)) * (1 - i / 22)
-        out.append(r(40 + i * 10, 120 - h / 2, 6, h, "pa", 3))
-    out.append('<path class="pr" d="M196 120 l18 0 m-8 -8 l8 8 l-8 8" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
-    for j, w in enumerate((130, 110, 124, 80)):
-        out.append(r(232, 72 + j * 28, w, 12, "pm", 6))
+    # Bars and text lines are round-capped strokes, one path each, to keep the home page light.
+    bars = "".join("M%g %gv%g" % (43 + i * 10, round(123 - h / 2, 1), round(h - 6, 1))
+                   for i, h in ((i, 14 + 60 * abs(math.sin(i * 0.9)) * (1 - i / 22)) for i in range(14)))
+    out = [path(bars, "pa", 6)]
+    out.append('<path class="pr" d="M196 120 l18 0 m-8 -8 l8 8 l-8 8" fill="none" stroke-width="3"/>')
+    out.append(path("".join("M238 %gh%g" % (78 + j * 28, w - 12) for j, w in enumerate((130, 110, 124, 80))), "pm", 12))
     return svg("".join(out), "A sound wave turning into lines of text")
 
 
@@ -131,6 +132,7 @@ DRAW = {"referral-alerts": referral, "oncology-reporting": oncology, "data-gover
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for slug, f in DRAW.items():
-        s = f()
+        s = f().replace(' rx="0"', "")
+        s = re.sub(r"\d+\.\d{2,}", lambda m: "%g" % round(float(m.group()), 1), s)  # a tenth is fine at this size
         (OUT / ("%s.svg" % slug)).write_text(s)
         print("%-20s %5d bytes" % (slug, len(s)))

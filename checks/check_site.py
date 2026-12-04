@@ -89,7 +89,7 @@ class Page(HTMLParser):
             self.stack.append(tag)
 
     def handle_startendtag(self, tag, attrs):
-        if tag not in VOID and tag not in ("path", "circle", "rect", "line"):
+        if tag not in VOID and tag not in ("path", "circle", "rect", "line", "ellipse"):
             self.problems.append("html: <%s/> is not a void element" % tag)
         was = self.stack[:]
         self.handle_starttag(tag, attrs)
@@ -196,6 +196,29 @@ def colour_problems(css_path, site):
     return problems
 
 
+PIC_CLASSES = {"pic", "pt", "pa", "pm", "pr", "ps", "pl"}
+PIC_LIMIT = 12 * 1024
+
+
+def picture_problems(site):
+    """Project pictures: drawn from the colour map by class only, light, and described where they are not hidden."""
+    problems = []
+    for f in sorted(site.rglob("*.html")):
+        for svg in re.findall(r'<svg class="pic".*?</svg>', f.read_text(), re.S):
+            name = "%s: pictures" % f.relative_to(site)
+            if len(svg.encode()) >= PIC_LIMIT:
+                problems.append("%s: a picture is %.1f KB, over 12 KB" % (name, len(svg.encode()) / 1024))
+            bad = {c for cls in re.findall(r'class="([^"]*)"', svg) for c in cls.split()} - PIC_CLASSES
+            bad |= {v for v in re.findall(r'(?:fill|stroke)="([^"]*)"', svg) if v != "none"}
+            if re.search(r"style=|<style", svg):
+                bad.add("style")
+            if bad:
+                problems.append("%s: %s is not a map colour class" % (name, ", ".join(sorted(bad))))
+            if 'aria-hidden="true"' not in svg and not re.search(r'role="img"[^>]*aria-label="[^"]{12,}"', svg):
+                problems.append("%s: a picture has no description" % name)
+    return problems
+
+
 def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css"):
     problems = []
     pages = sorted(site.rglob("*.html"))
@@ -287,6 +310,7 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
     if not (site / "robots.txt").exists():
         problems.append("robots.txt: missing")
     problems += colour_problems(css_path, site)
+    problems += picture_problems(site)
     # overflow:hidden makes a box its own scroller, which freezes every scroll animation inside it.
     # Use overflow:clip; the one-pixel screen-reader text is the only allowed hidden.
     css = css_path.read_text()

@@ -76,6 +76,13 @@ with tempfile.TemporaryDirectory() as t:
         expect("an off-map colour %s in a page goes red" % c, code == 1 and "not on the colour map" in err)
     code, err = plant_in_site(tmp, '<p style="color:rgba(255,0,0,0.5)">Sample</p>')
     expect("a see-through off-map colour goes red", code == 1 and "not on the colour map" in err)
+    pic = '<svg class="pic" viewBox="0 0 4 4" role="img" aria-label="A planted test picture"><rect class="pt" width="4" height="4"/>'
+    code, err = plant_in_site(tmp, pic + '<rect fill="cur' + 'rentColor" width="1" height="1"/></svg>')
+    expect("a picture colour outside the map classes goes red", code == 1 and "not a map colour class" in err)
+    code, err = plant_in_site(tmp, pic.replace(' role="img" aria-label="A planted test picture"', "") + "</svg>")
+    expect("a picture with no description goes red", code == 1 and "no description" in err)
+    code, err = plant_in_site(tmp, pic + '<rect class="pa" width="1" height="1"/>' * 400 + "</svg>")
+    expect("a picture over 12 KB goes red", code == 1 and "over 12 KB" in err)
     code, err = plant_in_css(tmp, ".skip{", ".x{color:#" + "d4a017}\n.skip{")
     expect("an off-map colour in the stylesheet goes red", code == 1 and "not on the colour map" in err)
     code, err = plant_in_css(tmp, "--royal:#3831C4;", "--royal:#3831C4; --gold:#" + "d4a017;")

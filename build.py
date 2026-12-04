@@ -92,17 +92,30 @@ def pills_part(root, email=True):
     return '<div class="btns">%s</div>' % "".join(out)
 
 
+PICS = SRC / "assets" / "pics"
+
+
+def pic(p, hidden=False):
+    """A project's picture, inline so its colour classes follow the colour map and dark mode. In a card the title
+    already names the project, so there the picture is hidden from screen readers."""
+    svg = (PICS / ("%s.svg" % p["slug"])).read_text().strip().replace(' xmlns="http://www.w3.org/2000/svg"', "")
+    if hidden:
+        svg = svg.replace('role="img"', 'aria-hidden="true"', 1)
+        svg = svg[:svg.index(' aria-label="')] + svg[svg.index('"', svg.index(' aria-label="') + 13) + 1:]
+    return svg
+
+
 def card(p, root, h):
     """A project card. The whole card is one link; its title is a heading at level h, so the page outline
     lists every project."""
     return ('<a class="card" href="%swork/%s/">'
-            '<span class="tile k-%s">%s</span>'
+            '<span class="card-pic">%s</span>'
             '<span class="card-tag">%s</span>'
             '<h%d class="card-title">%s</h%d>'
             '<span class="card-line">%s</span>'
             '<span class="card-result">%s</span>'
             '<span class="go">Read the project %s</span></a>'
-            % (root, p["slug"], p["kind"], icon(p["icon"], 24), p["tag"], h, p["title"], h, p["line"], p["result"], CHEV))
+            % (root, p["slug"], pic(p, hidden=True), p["tag"], h, p["title"], h, p["line"], p["result"], CHEV))
 
 
 def cards_part(group, root):
@@ -186,14 +199,14 @@ def project_page(p):
         '<div class="hero hero-project">'
         '<header class="col hero-in">'
         '<a class="back" href="{{root}}#work">%s All work</a>'
-        '<span class="tile tile-lg k-%s">%s</span>'
+        '<div class="p-pic">%s</div>'
         '<p class="kicker">%s</p><h1 class="p-title">%s</h1>%s<p class="lede">%s</p>'
         '<dl class="lit summary" aria-label="Summary">%s</dl></header></div>\n'
         '<nav class="col toc" aria-label="On this page"><ul>%s</ul></nav>\n%s\n</article>\n'
         '<section class="wrap more" aria-labelledby="more-h"><p class="eyebrow">More work</p>'
         '<h2 class="h2" id="more-h">Next project.</h2><div class="grid">%s</div>'
         '<a class="lk lk-all" href="{{root}}#work">All %s projects %s</a></section>\n</main>\n{{> footer}}\n'
-        % (CHEV, p["kind"], icon(p["icon"], 28), p["kicker"], p["title"], impact, p["lede"], rows, toc, secs, more,
+        % (CHEV, pic(p), p["kicker"], p["title"], impact, p["lede"], rows, toc, secs, more,
            NUMBER.get(len(PROJECTS), str(len(PROJECTS))), CHEV))
     return "<!-- %s -->\n%s" % (json.dumps(meta), body)
 
@@ -300,7 +313,7 @@ def sources():
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
-    shutil.copytree(SRC / "assets", OUT / "assets")
+    shutil.copytree(SRC / "assets", OUT / "assets", ignore=shutil.ignore_patterns("pics"))  # pictures go inline
     for css in (OUT / "assets").glob("*.css"):
         css.write_text(minify_css(css.read_text()))
     css_bytes = sum(f.stat().st_size for f in (OUT / "assets").glob("*.css"))
