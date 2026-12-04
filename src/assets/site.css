@@ -127,10 +127,6 @@ section[id],footer[id]{scroll-margin-top:56px}
 .hero-in{position:relative;padding-top:128px;padding-bottom:136px}
 /* Home, on a wide screen: the Experience heading always shows at the foot of the first screen, so the page plainly goes on.
    780px = the bar, the hero's content, its foot, the heading and a margin; the top padding gives way first. */
-@media (min-width:735px){
-  .home .hero-in{padding-top:clamp(48px,calc(100svh - 780px),128px);padding-bottom:88px}
-  .home #experience > .sec{padding-top:56px}
-}
 .hero-row{display:flex;flex-wrap:wrap;gap:56px 80px;align-items:center}
 .hero-words{flex:3 1 520px;min-width:0}
 .name{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(44px,3.4vw + 24px,68px);line-height:1.02;letter-spacing:-0.035em}
@@ -504,6 +500,9 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   /* The first screen: one soft arrival, settled in half a second; nothing else moves until he scrolls (his ask, Dec 4). */
   .hero-in > *{animation:arrive 0.5s var(--ease) both}
   @keyframes arrive{from{opacity:0;translate:0 8px}}
+  /* Once, after it settles: the page lifts and lands, a small bounce that says there is more below (his ask, Dec 4). Plays one time, never loops. */
+  .home #main{animation:nudge 0.9s cubic-bezier(.3,.7,.4,1) 1.1s 1 backwards}
+  @keyframes nudge{0%,60%,100%{translate:0 0}30%{translate:0 -28px}80%{translate:0 -8px}}
 
   /* Leo Voice card: three strands of one voice, like the app's icon. Still at rest; they breathe, a third of a beat apart, only while the card is pointed at or focused. */
   .pic>g>path{transform-box:view-box;transform-origin:102px 120px;animation:speak 1.4s ease-in-out infinite alternate paused}
