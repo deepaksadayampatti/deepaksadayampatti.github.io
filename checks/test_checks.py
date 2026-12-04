@@ -144,6 +144,8 @@ with tempfile.TemporaryDirectory() as t:
 
     code, err = plant_in_site(tmp, '<p><a href="mailto:someone@example.%s">Sample</a></p>' % "com")
     expect("a mailto to any other address goes red", code == 1 and "leaves the site" in err)
+    code, err = plant_in_site(tmp, '<script async src="https://tracker.example.%s/count.js"></script>' % "com")
+    expect("an outside script other than GoatCounter goes red", code == 1 and "leaves the site" in err)
 
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

@@ -18,3 +18,4 @@ design/v3/gen/*.png document   # Pictures of the approved v3 design, for compari
 scripts/private-allowlist.txt email   # The @name line below that lets his contact email through
 @name deepaksadayampatti.github.io   # His site address after the account rename (launch, Nov 30, his yes)
 @name medium.com/@deepak.sadayampatti   # His Medium address, linked from Writing with his yes (Dec 4)
+@name deepaksadayampatti.goatcounter.com   # His GoatCounter dashboard, where the site sends visit counts, with his yes (Dec 4)
