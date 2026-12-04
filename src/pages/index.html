@@ -94,5 +94,28 @@ document.querySelectorAll(".has-note").forEach(chip => {
   chip.addEventListener("focusin", fit);
   chip.addEventListener("keydown", e => { if (e.key === "Escape") chip.classList.add("shut"); });
 });
+/* Once a visit, a second after the page loads: the small bounce that says there is more below.
+   Skipped if the visitor has already scrolled, touched, clicked or typed, came in on a link to a section,
+   or asked for less motion. Nothing stays on the page after it ends. */
+(function () {
+  const b = document.body, ev = ["wheel", "touchstart", "pointerdown", "keydown", "scroll"];
+  let t;
+  if (location.hash || scrollY > 0 || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  try { if (sessionStorage.nudged) return; } catch (e) {}
+  const stop = () => {
+    clearTimeout(t); b.classList.remove("nudge");
+    ev.forEach(e => removeEventListener(e, stop, true));
+  };
+  const go = () => {
+    t = setTimeout(() => {
+      if (scrollY > 0 || document.hidden || document.documentElement.scrollHeight <= innerHeight) return stop();
+      try { sessionStorage.nudged = 1; } catch (e) {}
+      b.classList.add("nudge");
+    }, 1000);
+  };
+  ev.forEach(e => addEventListener(e, stop, {capture: true, passive: true}));
+  document.getElementById("main").addEventListener("animationend", e => { if (e.animationName === "nudge") stop(); });
+  document.readyState === "complete" ? go() : addEventListener("load", go);
+})();
 </script>
 {{> footer}}
