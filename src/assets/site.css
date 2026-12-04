@@ -270,6 +270,8 @@ section[id],footer[id]{scroll-margin-top:56px}
 /* Brand logos, each in its own colour: the one exception to one colour, skills only (his yes, Dec 4).
    A logo under 3:1 on the chip sits on a small Ink tile in that mode; build.py decides which. */
 .logo{width:15px;height:15px;flex:none}
+/* A skill with no brand logo gets a line drawing in royal, the one colour. */
+.ico.sk{color:var(--royal);stroke-width:2}
 .logo.tile-l{padding:2px;margin:-2px 0;border-radius:4px;background:var(--ink)}
 @media (prefers-color-scheme: dark){
   .logo.tile-l{padding:0;margin:0;background:none}

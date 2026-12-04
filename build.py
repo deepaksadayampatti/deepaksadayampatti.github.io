@@ -52,6 +52,104 @@ ICONS = {
     "cap": _p("M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z") + _p("M22 10v6") + _p("M6 12.5V16a6 3 0 0 0 12 0v-3.5"),
     "doc": _p("M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z") + _p("M14 2.5V8h5.5"),
 }
+# ---- skill icons: a royal line drawing for each skill with no brand logo, on the same 24 grid -------------------
+def _c(cx, cy, r):
+    return '<circle cx="%s" cy="%s" r="%s"></circle>' % (cx, cy, r)
+
+
+def _r(x, y, w, h, rx=2):
+    return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s"></rect>' % (x, y, w, h, rx)
+
+
+DOC = _p("M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z") + _p("M14 2.5V8h5.5")
+SKILL_DRAW = {
+    "db": ICONS["db"], "chart": ICONS["chart"], "layers": ICONS["layers"], "compass": ICONS["compass"], "cal": ICONS["cal"],
+    "doc": DOC + _p("M8.5 13h7") + _p("M8.5 17h7"),
+    "code": _p("m8 7-5 5 5 5") + _p("m16 7 5 5-5 5"),
+    "table": _r(3, 3.5, 18, 17) + _p("M3 9.5h18") + _p("M3 15h18") + _p("M9.5 3.5v17"),
+    "func": _p("M15.5 3.5c-2.2 0-3.2 1-3.7 3.5l-2.2 10c-.5 2.5-1.5 3.5-3.7 3.5") + _p("M8 10h8"),
+    "flow": _r(3, 3, 7, 7) + _r(14, 14, 7, 7) + _p("M6.5 10v4a3.5 3.5 0 0 0 3.5 3.5h4"),
+    "model": _r(3, 3, 7, 6) + _r(14, 3, 7, 6) + _r(8.5, 15, 7, 6) + _p("M10 6h4") + _p("M6.5 9v3h11V9") + _p("M12 12v3"),
+    "cube": _p("m12 2.5 8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z") + _p("m3.5 7.25 8.5 4.75 8.5-4.75") + _p("M12 12v9.5"),
+    "braces": _p("M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1")
+              + _p("M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"),
+    "swap": _p("M3.5 7.5h15") + _p("m14.5 3.5 4 4-4 4") + _p("M20.5 16.5h-15") + _p("m9.5 12.5-4 4 4 4"),
+    "shield": _p("M12 21.5s8-3.5 8-10V5.5l-8-3-8 3v6c0 6.5 8 10 8 10z"),
+    "book": _p("M4 19.5v-14a3 3 0 0 1 3-3h13v15H6.5a2.5 2.5 0 0 0 0 5H20"),
+    "check": _c(12, 12, 9.5) + _p("m8 12.5 3 3 5-6"),
+    "branch": _c(6, 5, 2.5) + _c(6, 19, 2.5) + _c(18, 7, 2.5) + _p("M6 7.5v9") + _p("M18 9.5c0 4.5-4 6.5-9.5 7.5"),
+    "folder": _p("M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"),
+    "pulse": _p("M2.5 12h4l3-7 5 14 3-7h4"),
+    "list": _p("m3.5 6 1.5 1.5 3-3") + _p("M11 6h9.5") + _p("m3.5 13 1.5 1.5 3-3") + _p("M11 13h9.5") + _p("M11 19.5h9.5"),
+    "loop": _p("M20 11a8 8 0 0 0-14.5-4.5L3.5 9") + _p("M3.5 4v5h5") + _p("M4 13a8 8 0 0 0 14.5 4.5l2-2.5") + _p("M20.5 20v-5h-5"),
+    "bolt": _p("M13 2.5 4 14h7l-1 7.5 9-11.5h-7z"),
+    "cloud": _p("M17.5 19H7a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 11a4 4 0 0 1-2 8z"),
+    "pie": _p("M21 13A9 9 0 1 1 11 3v10z") + _p("M14.5 2.7A9 9 0 0 1 21.3 9.5h-6.8z"),
+    "gauge": _p("M3.5 17a8.5 8.5 0 1 1 17 0") + _p("m12 17 4-5"),
+    "ab": _r(3, 5, 7.5, 14) + _r(13.5, 5, 7.5, 14),
+    "flask": _p("M9 2.5h6") + _p("M10 2.5v7L4.6 18.9A1.7 1.7 0 0 0 6 21.5h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5v-7") + _p("M7 15h10"),
+    "trend": _p("m3 17 6-6 4 4 8-8") + _p("M15 7h6v6"),
+    "line": _p("M3.5 3.5v17h17") + _p("m7.5 14.5 3.5-4.5 3.5 3 5-6.5"),
+    "target": _c(12, 12, 9.5) + _c(12, 12, 5.5) + _c(12, 12, 1.5),
+    "updown": _p("M7.5 20.5v-17") + _p("m3.5 7.5 4-4 4 4") + _p("M16.5 3.5v17") + _p("m12.5 16.5 4 4 4-4"),
+    "users": _c(9, 8, 3.5) + _p("M2.5 20.5a6.5 6.5 0 0 1 13 0") + _p("M16 4.6a3.5 3.5 0 0 1 0 6.8") + _p("M18.5 14.2a6.5 6.5 0 0 1 3 6.3"),
+    "scale": _p("M12 3.5v17") + _p("M7.5 20.5h9") + _p("M4.5 7h15") + _p("m4.5 7-2.5 6.5a2.6 2.6 0 0 0 5 0z") + _p("m19.5 7-2.5 6.5a2.6 2.6 0 0 0 5 0z"),
+    "home": _p("M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z") + _p("M9.5 21.5v-6h5v6"),
+    "forest": _p("m7 3-4 9h8z") + _p("M7 12v8.5") + _p("m17 3-4 9h8z") + _p("M17 12v8.5"),
+    "tree": _c(12, 4.5, 2) + _c(6, 19.5, 2) + _c(18, 19.5, 2) + _p("M12 6.5v4.5") + _p("M6 17.5V14a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3.5"),
+    "scatter": _p("M3.5 3.5v17h17") + _p("M8 15.5h.01") + _p("M11 11.5h.01") + _p("M14.5 13h.01") + _p("M17 7.5h.01"),
+    "fit": _p("M3.5 3.5v17h17") + _p("M7 17 19 6") + _p("M9 13h.01") + _p("M14.5 12.5h.01") + _p("M12 9.5h.01"),
+    "groups": _c(7.5, 8, 4.5) + _c(16.5, 16, 4.5) + _p("M6.5 7.5h.01") + _p("M8.5 9h.01") + _p("M15.5 16.5h.01") + _p("M17.5 15h.01"),
+    "region": _p("M3.5 3.5v17h17") + _p("m6.5 16.5 2-8.5 8.5 2.5-2 6z"),
+    "truck": _r(2.5, 5.5, 11, 11, 1) + _p("M13.5 9.5h4l3.5 3.5v3.5h-7.5") + _c(6.5, 18.5, 2) + _c(17, 18.5, 2),
+    "dice": _r(3, 3, 18, 18, 3) + _p("M8 8h.01") + _p("M12 12h.01") + _p("M16 16h.01"),
+    "bot": _r(4, 8, 16, 12, 3) + _p("M12 8V4.5") + _c(12, 3, 1.5) + _p("M9 13v2") + _p("M15 13v2"),
+    "plug": _p("M9 2.5v5") + _p("M15 2.5v5") + _p("M6 7.5h12v3a6 6 0 0 1-12 0z") + _p("M12 16.5v5"),
+    "clip": _r(5, 4, 14, 17.5) + _p("M9 2.5h6v3H9z") + _p("m9 13 2 2 4-4"),
+    "spark": _p("M11 3.5 12.8 8.7 18 10.5l-5.2 1.8L11 17.5l-1.8-5.2L4 10.5l5.2-1.8z") + _p("M19 15v5") + _p("M16.5 17.5h5"),
+    "chat": _p("M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.5A8.5 8.5 0 1 1 21 12z"),
+    "search": _c(11, 11, 7) + _p("m20.5 20.5-4.5-4.5"),
+    "chip": _r(6, 6, 12, 12) + _r(9.5, 9.5, 5, 5, 1) + _p("M9 2.5v3.5") + _p("M15 2.5v3.5") + _p("M9 18v3.5") + _p("M15 18v3.5")
+            + _p("M2.5 9H6") + _p("M2.5 15H6") + _p("M18 9h3.5") + _p("M18 15h3.5"),
+    "map": _p("M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z") + _p("M9 4v14") + _p("M15 6.5v14"),
+    "cards": _r(3, 7, 13, 13) + _p("M8 4h11a2 2 0 0 1 2 2v11"),
+    "usercheck": _c(9, 8, 3.5) + _p("M2.5 20.5a6.5 6.5 0 0 1 11-4.7") + _p("m15.5 18 2 2 4-4"),
+    "sort": _p("M3.5 6h17") + _p("M6.5 12h11") + _p("M9.5 18h5"),
+    "flag": _p("M4.5 21.5v-18") + _p("M4.5 4h12.5l-2.5 4.5 2.5 4.5H4.5"),
+    "sprout": _p("M12 21.5V11") + _p("M12 11c0-4 3-7 8-7 0 4.5-3 7-8 7z") + _p("M12 14c0-3-2.5-5.5-7-5.5 0 3.5 2.5 5.5 7 5.5z"),
+    "link": _p("M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1") + _p("M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"),
+    "screen": _r(3, 4, 18, 12, 1.5) + _p("M12 16v4.5") + _p("M8 21h8"),
+    "case": _r(3, 7, 18, 13.5) + _p("M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2") + _p("M3 13h18"),
+    "bulb": _p("M9 18.5h6") + _p("M10 21.5h4") + _p("M12 2.5a6.5 6.5 0 0 0-4 11.6c.6.5 1 1.3 1 2.1V17h6v-.8c0-.8.4-1.6 1-2.1A6.5 6.5 0 0 0 12 2.5z"),
+}
+# Which drawing each skill gets. A skill with a brand logo keeps the logo; one with neither shows text only.
+SKILL_ICON = {
+    "SQL (Oracle, MySQL, MS SQL, SSMS)": "db", "Excel": "table", "PL/SQL": "code", "Stored Procedures": "code",
+    "dbt": "layers", "Informatica PowerCenter": "flow", "Data Modeling": "model", "Data Warehousing": "db", "ETL": "swap",
+    "OLAP (Online Analytical Processing) Cubes": "cube", "NoSQL": "braces", "Unstructured Data": "doc",
+    "Microsoft Purview": "book", "Data Governance": "shield", "Data Quality": "check", "Data Lineage": "branch",
+    "Data Management": "folder", "Data Strategy": "compass",
+    "CloudWatch": "pulse", "Data Testing": "list", "Test Automation": "loop", "Automation": "bolt",
+    "AWS: S3, EC2, Lambda, Redshift, DynamoDB, Athena, Glue, EMR, IAM": "cloud", "SageMaker": "cloud", "Bedrock": "cloud",
+    "QuickSight": "chart", "Power BI": "chart", "Tableau": "pie", "Microsoft Fabric": "layers", "DAX": "func",
+    "Dashboards and KPIs": "gauge",
+    "A/B Testing": "ab", "Hypothesis Testing": "flask", "Forecasting": "trend", "Time Series (ARIMAX)": "line",
+    "Predictive Modeling": "target", "Rate and Mix Shift": "updown",
+    "Population Health": "users", "Health Equity": "scale", "Social Determinants of Health (SDOH)": "home",
+    "XGBoost": "forest", "Matplotlib": "scatter", "Linear and Logistic Regression": "fit", "Random Forest": "forest",
+    "Decision Trees": "tree", "K-Means": "groups",
+    "Linear and Integer Programming": "region", "Supply Chain Optimization": "truck", "Monte Carlo": "dice",
+    "Agents": "bot", "MCP servers": "plug", "Evaluation harnesses": "clip", "Generative AI": "spark",
+    "Large Language Models": "chat", "RAG": "search", "Agentic Workflows": "flow", "Core ML": "chip",
+    "Product Roadmap": "map", "Business Requirements": "doc", "User Stories and Epics": "cards", "Agile Scrum": "loop",
+    "UAT": "usercheck",
+    "Product Management": "cube", "Program Management": "layers", "Project Management": "cal", "Prioritization": "sort",
+    "Product Lifecycle": "loop", "Stakeholder Management": "users", "Team Leadership": "flag", "Mentoring": "sprout",
+    "Communication": "chat", "Collaboration": "link", "Data Storytelling": "book", "Presentation": "screen",
+    "Consulting": "case", "Problem Solving": "bulb",
+}
+
+
 CHEV = ('<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">'
         '<path d="M4 1.75 8.25 6 4 10.25"></path></svg>')
 
@@ -188,7 +286,8 @@ def logo(item):
     """A skill's brand logo in its own colour (the one exception to one colour, skills only, his yes Dec 4).
     A logo too faint on the chip (under 3:1) sits on a small Ink tile in that mode instead of changing its colour."""
     if item not in LOGOS:
-        return ""
+        return ('<svg class="ico sk" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">%s</svg>'
+                % SKILL_DRAW[SKILL_ICON[item]]) if item in SKILL_ICON else ""
     c, (light, dark) = LOGOS[item]["hex"], tokens()
     tile = [m for m, s in (("l", light), ("d", dark)) if contrast(c, s["page"]) < 3]
     return '<svg class="logo%s" viewBox="0 0 24 24" aria-hidden="true"><path fill="%s" d="%s"/></svg>' % (
