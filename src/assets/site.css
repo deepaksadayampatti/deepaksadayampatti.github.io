@@ -142,6 +142,13 @@ section[id],footer[id]{scroll-margin-top:56px}
 .glance{flex:2 1 340px;min-width:0;padding:14px 30px}
 .glance dt{flex:0 0 110px}
 .glance dd{flex:1 1 160px;font-size:18px}
+/* Before: two roles on a small timeline, a dot each, joined by a thin line. */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding-left:22px}
+.steps li + li{margin-top:10px}
+.steps li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:3px;top:19px;bottom:-18px;width:1px;background:var(--mid)}
+.yr{margin-left:4px;font-size:15px;color:var(--muted);white-space:nowrap}
 
 /* ---- project tiles: matte at rest, lifted under the pointer like the Dock, settling with no overshoot ---- */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
