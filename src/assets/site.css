@@ -117,7 +117,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 /* ---- the hero sits on Band and keeps its colours in light and dark ---- */
 .hero{--ink:#FFFFFF;--text:#ECEBFC;--muted:#C0BDF4;--royal:#FFFFFF;--line:rgba(255,255,255,0.18);--mid:rgba(255,255,255,0.4);
   --button:#FFFFFF;--btn:#FFFFFF;--on-btn:#26218C;--ghost-hover:rgba(255,255,255,0.1);
-  position:relative;overflow:hidden;background:var(--band);color:var(--text)}
+  position:relative;overflow:clip;background:var(--band);color:var(--text)}
 .hero .btn-tint{color:var(--band)}
 .hero a:focus-visible{outline-color:#FFFFFF}
 .hero-in{position:relative;padding-top:128px;padding-bottom:136px}
@@ -166,7 +166,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 /* ---- Settings-style grouped lists: a cell, rows with hairlines inset from the text and flush right,
    grey detail text, icon tiles where a row has one, chevrons only where a tap goes somewhere ---- */
-.cell{--inset:24px;background:var(--surface);border-radius:var(--r-cell);margin:28px 0 0;padding:0;list-style:none;overflow:hidden}
+.cell{--inset:24px;background:var(--surface);border-radius:var(--r-cell);margin:28px 0 0;padding:0;list-style:none;overflow:clip}
 .group-h + .cell{margin-top:0}
 .row{position:relative;display:flex;align-items:center;gap:14px;min-height:44px;padding:13px var(--inset) 13px var(--inset);box-sizing:border-box}
 .row + .row::before{content:"";position:absolute;top:0;right:0;left:var(--inset);height:1px;background:var(--line)}
@@ -209,14 +209,20 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 /* ---- the timeline: a circle per role on one dotted line; the current role is filled ---- */
 .timeline{--dot:20px;--dot-top:40px}
+@property --fill{syntax:"<number>";inherits:true;initial-value:1}
+@property --draw{syntax:"<number>";inherits:true;initial-value:1}
+/* Without scroll timelines every circle shows filled; with them, each fills as it passes the middle of the screen. */
 .timeline .role{padding-left:calc(var(--inset) + var(--dot) + 28px)}
 .timeline .role::before,.timeline .role + .role::before{content:"";position:absolute;top:0;bottom:0;right:auto;
-  left:calc(var(--inset) + var(--dot) / 2 - 1px);width:0;height:auto;background:none;border-left:2px dotted var(--rail)}
+  left:calc(var(--inset) + var(--dot) / 2 - 1px);width:0;height:auto;background:none;border-left:2px dotted var(--rail);
+  transform-origin:top;scale:1 var(--draw)}
 .timeline .role:first-child::before{top:calc(var(--dot-top) + var(--dot) / 2)}
 .timeline .role:last-child::before{bottom:auto;height:calc(var(--dot-top) + var(--dot) / 2)}
 .timeline .role::after{content:"";position:absolute;left:var(--inset);top:var(--dot-top);width:var(--dot);height:var(--dot);
-  box-sizing:border-box;border-radius:50%;border:2px solid var(--rail);background:var(--surface)}
-.timeline .role.now::after{border-color:var(--royal);background:var(--royal);box-shadow:0 0 0 6px var(--tint)}
+  box-sizing:border-box;border-radius:50%;border:2px solid var(--rail);
+  background:color-mix(in srgb,var(--rail) calc(var(--fill) * 100%),var(--surface))}
+.timeline .role.now::after{border-color:var(--royal);background:color-mix(in srgb,var(--royal) calc(var(--fill) * 100%),var(--surface));
+  box-shadow:0 0 0 calc(var(--fill) * 6px) var(--tint)}
 
 /* ---- skills: a card per group, its items as chips ---- */
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:40px}
@@ -348,6 +354,45 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .mail{font-size:14pt}
   .mail::after{content:none}
   .fine{margin-top:12pt}
+}
+
+/* ---- motion: led by scroll, no script. Off for reduced motion; without support everything simply shows ---- */
+@media (prefers-reduced-motion: no-preference){
+  .hero-in > *{animation:arrive 0.7s var(--ease) both}
+  .hero-in > :nth-child(2){animation-delay:0.08s}
+  .hero-in > :nth-child(3){animation-delay:0.16s}
+  @keyframes arrive{from{opacity:0;translate:0 16px}}
+
+  @supports (animation-timeline: view()){
+    /* Each heading, card, role and skill group rises into place as it enters. translate, not transform,
+       so the cards' hover lift still works. */
+    .sec > .eyebrow,.sec > .h2,.sec > .lede,.card,.role,.skill-card,.row,.contact > *{animation:rise linear both;animation-timeline:view();
+      animation-range:entry 0% entry 70%}
+    @keyframes rise{from{opacity:0;translate:0 28px}}
+
+    /* The timeline: the role carries the scroll and hands two numbers to its circle and line
+       (scroll animations on ::before and ::after do not move in Chrome). The circle fills as it
+       crosses the middle of the screen; the line below it draws down until the role's end reaches the middle. */
+    .timeline .role{animation:rise linear both,fill linear both,draw linear both;animation-timeline:view(),view(),view();
+      animation-range:entry 0% entry 70%,cover calc(50vh + 20px) cover calc(50vh + 80px),cover calc(50vh + 50px) cover calc(100% - 50vh)}
+    .timeline .role:last-child{animation-range:entry 0% entry 70%,cover calc(50vh + 20px) cover calc(50vh + 80px),cover calc(50vh - 50px) cover calc(50vh + 50px)}
+    @keyframes fill{from{--fill:0}to{--fill:1}}
+    @keyframes draw{from{--draw:0}to{--draw:1}}
+
+    /* The bar: on the home page, the place on screen is underlined. */
+    .home{timeline-scope:--experience,--work,--skills,--writing}
+    #experience{view-timeline-name:--experience}
+    #work{view-timeline-name:--work}
+    #skills{view-timeline-name:--skills}
+    #writing{view-timeline-name:--writing}
+    /* On while the section crosses a line 40% down the screen. */
+    .home .nl{animation:here linear none;animation-range:cover 60vh cover calc(100% - 40vh)}
+    .home .nl[href$="#experience"]{animation-timeline:--experience}
+    .home .nl[href$="#work"]{animation-timeline:--work}
+    .home .nl[href$="#skills"]{animation-timeline:--skills}
+    .home .nl[href$="#writing"]{animation-timeline:--writing}
+    @keyframes here{from,to{opacity:1;color:var(--royal);box-shadow:inset 0 -2px 0 var(--royal)}}
+  }
 }
 
 @media (prefers-reduced-motion: reduce){
