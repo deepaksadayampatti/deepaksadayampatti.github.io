@@ -159,3 +159,4 @@ workshop
 designer
 monitor
 workflow
+spot  # Spot Award, Mu Sigma 2017 (his yes, Dec 4)
