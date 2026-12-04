@@ -48,7 +48,7 @@
       "employer": "TheMathCompany",
       "dates": "July 2021 &ndash; May 2024",
       "place": "Chicago, IL",
-      "line": "Product owner and analytics lead on pharma, life sciences, retail and advertising client work.",
+      "line": "Product owner and analytics lead on life sciences, retail and advertising client work.",
       "bullets": [
         "Product Owner of a 10-member team that launched US oncology performance reporting: $2M in annual staff-time savings.",
         "Led 4 data engineers to bring Referral Maps and Alerts in house: $0.5M a year in vendor costs.",
@@ -343,13 +343,13 @@
       "group": "work",
       "kind": "data",
       "icon": "pin",
-      "tag": "TheMathCompany · Pharma",
+      "tag": "TheMathCompany · Life sciences",
       "title": "Referral maps and alerts, brought in house",
       "line": "Led four data engineers on a Databricks pipeline and referral models built on claims data.",
       "result": "$0.5M a year in vendor costs ended. Predictions 20% better than the vendor&rsquo;s.",
       "basis": "Counts both the maps and the alerts.",
-      "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
-      "lede": "<b>In six months, both came in house.</b> A pharma client was paying an outside vendor for referral maps and alerts, and could not shape them.",
+      "kicker": "TheMathCompany · Senior Data Scientist · Life sciences client",
+      "lede": "<b>In six months, both came in house.</b> A life sciences client was paying an outside vendor for referral maps and alerts, and could not shape them.",
       "summary": [
         [
           "My role",
@@ -473,12 +473,12 @@
       "group": "work",
       "kind": "data",
       "icon": "chart",
-      "tag": "TheMathCompany · Pharma",
+      "tag": "TheMathCompany · Life sciences",
       "title": "Oncology performance reporting",
       "line": "Product Owner of a 10-member team and primary liaison across 6 cross-functional teams, on AWS Redshift.",
       "result": "$2M in annual staff-time savings.",
       "basis": "Staff time, valued at average salary.",
-      "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
+      "kicker": "TheMathCompany · Senior Data Scientist · Life sciences client",
       "lede": "<b>Performance reporting for the client&rsquo;s US oncology business, launched as one product.</b>",
       "summary": [
         [
