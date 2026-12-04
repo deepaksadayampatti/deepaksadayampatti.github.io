@@ -156,3 +156,6 @@ scoped score scroll seaborn search seasonal served services several sharing simi
 spreadsheets sprints store such table tasks tested themselves tier traced tracing tracker training
 transformations tree unknown upkeep validation vba versions view voting wage wanted ways wherever wiki wine
 workshop
+designer
+monitor
+workflow

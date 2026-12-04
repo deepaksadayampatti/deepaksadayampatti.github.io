@@ -125,7 +125,7 @@ SKILL_DRAW = {
 # Which drawing each skill gets. A skill with a brand logo keeps the logo; one with neither shows text only.
 SKILL_ICON = {
     "SQL (Oracle, MySQL, MS SQL, SSMS)": "db", "Excel": "table", "PL/SQL": "code", "Stored Procedures": "code",
-    "dbt": "layers", "Informatica PowerCenter": "flow", "Data Modeling": "model", "Data Warehousing": "db", "ETL": "swap",
+    "dbt": "layers", "Informatica PowerCenter": "flow", "Designer": "flow", "Workflow Manager": "flow", "Workflow Monitor": "flow", "Repository Manager": "flow", "Data Modeling": "model", "Data Warehousing": "db", "ETL": "swap",
     "OLAP (Online Analytical Processing) Cubes": "cube", "NoSQL": "braces", "Unstructured Data": "doc",
     "Microsoft Purview": "book", "Data Governance": "shield", "Data Quality": "check", "Data Lineage": "branch",
     "Data Management": "folder", "Data Strategy": "compass",
