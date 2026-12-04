@@ -8,6 +8,8 @@
     "name": "Deepak Sadayampatti",
     "email": "deepaksadayampatti@gmail.com",
     "linkedin": "https://www.linkedin.com/in/deepak-sadayampatti",
+    "github": "https://github.com/deepaksadayampatti",
+    "medium": "https://medium.com/@deepak.sadayampatti",
     "job_title": "Senior Data Analyst",
     "locality": "Richmond",
     "region": "VA",
@@ -70,7 +72,7 @@
       "place": "Fairfax, VA",
       "line": "Research and teaching alongside my master&rsquo;s degree.",
       "bullets": [
-        "Built a Python Flask web application for the metadata updates of Virginia counties, now used by the university&rsquo;s Geographic Department.",
+        "Built a Python Flask web application for the metadata updates of Virginia counties, now used by the university library&rsquo;s GIS team.",
         "Designed and taught 20 hours of workshops on Python, web scraping and data analysis for over 80 students."
       ],
       "projects": []
@@ -102,31 +104,27 @@
   "recognition": [
     [
       "Certificate of Recognition",
-      "Virginia Department of Taxation, March 2026"
+      "Virginia Tax · 2026"
     ],
     [
-      "Quarterly Coworker Kudos",
-      "Virginia Department of Taxation, February 2026"
+      "Coworker Kudos",
+      "Virginia Tax · 2026"
     ],
     [
-      "Data Governance Maturity Contest, 3rd place among large agencies, team award",
-      "Virginia Office of Data Governance and Analytics, June 2025"
+      "3rd place, Data Governance Maturity Contest",
+      "Virginia, large agencies · 2025"
     ],
     [
       "Value Award",
-      "TheMathCompany, October 2022"
+      "TheMathCompany · 2021 and 2022"
     ],
     [
       "Appreciation Award",
-      "TheMathCompany, August 2022"
+      "TheMathCompany · 2022"
     ],
     [
-      "Value Award",
-      "TheMathCompany, December 2021"
-    ],
-    [
-      "Epitome of Excellence, team award",
-      "TheMathCompany, October 2021"
+      "Epitome of Excellence",
+      "TheMathCompany · 2021"
     ]
   ],
   "writing": [
@@ -148,7 +146,7 @@
     [
       "The 2010 Abu Dhabi Grand Prix, read as a decision problem",
       "LinkedIn post",
-      ""
+      "https://www.linkedin.com/feed/update/urn:li:activity:7358497118963068929/"
     ]
   ],
   "skills": [
@@ -162,19 +160,19 @@
         "Git",
         "PL/SQL",
         "Stored Procedures",
-        "Swift",
-        "TypeScript"
+        "TypeScript",
+        "Swift"
       ]
     ],
     [
       "Data engineering",
       [
-        "Informatica PowerCenter",
         "Snowflake",
         "dbt",
-        "ETL",
+        "Informatica PowerCenter",
         "Data Modeling",
         "Data Warehousing",
+        "ETL",
         "OLAP (Online Analytical Processing) Cubes",
         "NoSQL",
         "Unstructured Data"
@@ -185,9 +183,9 @@
       [
         "Microsoft Purview",
         "Data Governance",
+        "Data Quality",
         "Data Lineage",
         "Data Management",
-        "Data Quality",
         "Data Strategy"
       ]
     ],
@@ -210,8 +208,8 @@
       "Cloud",
       [
         "AWS: S3, EC2, Lambda, Redshift, DynamoDB, Athena, Glue, EMR, IAM",
-        "Bedrock",
         "SageMaker",
+        "Bedrock",
         "QuickSight",
         "Google Cloud"
       ]
@@ -220,9 +218,9 @@
       "Visualization and BI",
       [
         "Power BI",
-        "DAX",
-        "Microsoft Fabric",
         "Tableau",
+        "Microsoft Fabric",
+        "DAX",
         "ArcGIS",
         "SAP BusinessObjects",
         "Dashboards and KPIs"
@@ -233,8 +231,8 @@
       [
         "A/B Testing",
         "Hypothesis Testing",
-        "Time Series (ARIMAX)",
         "Forecasting",
+        "Time Series (ARIMAX)",
         "Predictive Modeling",
         "Rate and Mix Shift"
       ]
@@ -250,26 +248,26 @@
     [
       "Machine learning",
       [
-        "Linear and Logistic Regression",
-        "K-Means",
-        "Decision Trees",
-        "Random Forest",
-        "XGBoost",
         "Scikit-Learn",
         "Pandas",
         "NumPy",
+        "Jupyter",
+        "XGBoost",
         "Matplotlib",
         "Flask",
-        "Jupyter"
+        "Linear and Logistic Regression",
+        "Random Forest",
+        "Decision Trees",
+        "K-Means"
       ]
     ],
     [
       "Optimization",
       [
+        "Gurobi",
         "Linear and Integer Programming",
         "Supply Chain Optimization",
-        "Monte Carlo",
-        "Gurobi"
+        "Monte Carlo"
       ]
     ],
     [
@@ -332,7 +330,7 @@
       "result": "$0.5M a year in vendor costs ended. Predictions 20% better than the vendor&rsquo;s.",
       "basis": "Counts both the maps and the alerts.",
       "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
-      "lede": "<b>I led the team that brought referral maps and alerts in house, in six months.</b> A pharma client was paying an outside vendor for both, and could not shape them.",
+      "lede": "<b>In six months, both came in house.</b> A pharma client was paying an outside vendor for referral maps and alerts, and could not shape them.",
       "summary": [
         [
           "My role",
@@ -421,37 +419,6 @@
           ]
         },
         {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part, and the team&rsquo;s",
-          "blocks": [
-            {
-              "p": "I led this. I did not build the models myself, and the engineers built the pipeline. It matters to me that this page says so."
-            },
-            {
-              "split": [
-                [
-                  "What I did",
-                  [
-                    "Led the initiative end to end, from design to full deployment.",
-                    "Defined the provider-to-provider referral flows and the provider scoring for field teams.",
-                    "Directed four data engineers and led the model work.",
-                    "Ran sprint planning and the backlog, and worked with the client-facing team."
-                  ]
-                ],
-                [
-                  "What the team did",
-                  [
-                    "Built the claims-data pipeline on Databricks, Airflow and Delta Lake.",
-                    "Built and trained the referral models.",
-                    "Set up the data quality checks, releases and monitoring."
-                  ]
-                ]
-              ]
-            }
-          ]
-        },
-        {
           "id": "result",
           "nav": "The result",
           "title": "The result",
@@ -493,7 +460,7 @@
       "result": "$2M in annual staff-time savings.",
       "basis": "Staff time, valued at average salary.",
       "kicker": "TheMathCompany · Senior Data Scientist · Pharma client",
-      "lede": "<b>As Product Owner, I led the team that launched performance reporting for the client&rsquo;s US oncology business.</b> Six teams built it together, as one product.",
+      "lede": "<b>Performance reporting for the client&rsquo;s US oncology business, launched as one product.</b>",
       "summary": [
         [
           "My role",
@@ -561,20 +528,6 @@
           ]
         },
         {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "ul": [
-                "Product Owner of the 10-member team that launched the product.",
-                "Primary liaison between six cross-functional teams: engineering, visualization, business, finance and my own.",
-                "Set the product roadmap."
-              ]
-            }
-          ]
-        },
-        {
           "id": "result",
           "nav": "The result",
           "title": "The result",
@@ -616,7 +569,7 @@
       "result": "$2.5M in annual staff-time savings.",
       "basis": "Staff time, valued at average salary.",
       "kicker": "Virginia Department of Taxation · Senior Data Analyst",
-      "lede": "<b>I lead the platform that catalogs the department&rsquo;s data, built with teams across the department.</b> Before it, people spent hours finding the right data.",
+      "lede": "<b>A platform that catalogs the department&rsquo;s data.</b> Before it, people spent hours finding the right data.",
       "summary": [
         [
           "My role",
@@ -698,16 +651,6 @@
           ]
         },
         {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "p": "I lead the platform end to end. I led the collaboration across business and technical teams to gather, curate and standardize their data assets, and I turned what they needed into epics for the work."
-            }
-          ]
-        },
-        {
           "id": "result",
           "nav": "The result",
           "title": "The result",
@@ -745,7 +688,7 @@
       "result": "Projected to deliver $1M+ a year in efficiency gains.",
       "basis": "A projection, not yet measured.",
       "kicker": "Virginia Department of Taxation · Senior Data Analyst",
-      "lede": "<b>I helped define one data strategy for the whole department.</b> Before it, each business team worked with its data on its own.",
+      "lede": "<b>One data strategy for the whole department.</b> Before it, each business team worked with its data on its own.",
       "summary": [
         [
           "My role",
@@ -814,16 +757,6 @@
           ]
         },
         {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "p": "I did not architect this. I worked with the external consultants and the executive leadership team to define the plan, helped identify the process, and created the strategy presentations and presented them to leadership."
-            }
-          ]
-        },
-        {
           "id": "result",
           "nav": "The result",
           "title": "The result",
@@ -857,15 +790,15 @@
       "icon": "layers",
       "tag": "Independent · AI agents",
       "title": "Life OS, a personal system run by AI agents",
-      "line": "Built with Claude coding agents in Python, Swift and TypeScript. I write the rules and give each yes.",
+      "line": "Built in Python, Swift and TypeScript, with written rules and a gate on every merge.",
       "result": "Every change gated by CI, with 1,600+ automated tests and a five-step playbook.",
       "basis": "Counts as of November 2026.",
       "kicker": "Independent · AI agents",
-      "lede": "<b>I built a system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, a person&rsquo;s admin and open loops were held in the head.",
+      "lede": "<b>A system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, a person&rsquo;s admin and open loops were held in the head.",
       "summary": [
         [
           "My role",
-          "All of it: the problem, the rules and the architecture. Claude coding agents write the code, and I give each yes."
+          "All of it: the problem, the rules and the architecture."
         ],
         [
           "Scope",
@@ -934,35 +867,8 @@
               "ul": [
                 "A written rulebook the agents read first.",
                 "An MCP server with 8 tools, and a plugin of 11 skills for agent work.",
-                "6 scheduled jobs, with a drift check that compares the job list with what is running.",
+                "5 scheduled jobs, with a drift check that compares the job list with what is running.",
                 "Intake pipelines: rules read known templates, Claude reads the rest, and every proposal is checked against 100 rules and staged before it is written."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part, and the agents&rsquo;",
-          "blocks": [
-            {
-              "split": [
-                [
-                  "What I do",
-                  [
-                    "Own the problem, the rules and the architecture.",
-                    "Brief the agents and review their plans.",
-                    "Give each yes before anything merges."
-                  ]
-                ],
-                [
-                  "What the agents do",
-                  [
-                    "Write the code, in Python, Swift and TypeScript.",
-                    "Review each other&rsquo;s work, with cheaper models checking.",
-                    "Run the scheduled jobs."
-                  ]
-                ]
               ]
             }
           ]
@@ -1009,11 +915,11 @@
       "result": "1.44% word error rate at 166x real-time speed on LibriSpeech.",
       "basis": "On LibriSpeech, on an M5 Mac.",
       "kicker": "Independent · Mac and iPhone",
-      "lede": "<b>I led the product and its evaluation; coding agents wrote the code.</b> Dictation that runs on the device, so speech never leaves it.",
+      "lede": "<b>Dictation that runs on the device, so speech never leaves it.</b>",
       "summary": [
         [
           "My role",
-          "Product and evaluation, with code by agents."
+          "Product and evaluation."
         ],
         [
           "Platform",
@@ -1113,7 +1019,7 @@
       "result": "Complete schedules for a 256-game NFL season and a 1,230-game NBA season.",
       "basis": "Master&rsquo;s coursework, solved in Gurobi.",
       "kicker": "Independent · Optimization · Master&rsquo;s coursework",
-      "lede": "<b>I built integer programs that produce complete seasons.</b> A season schedule must meet hard rules and should meet many soft ones.",
+      "lede": "<b>Integer programs that produce complete seasons.</b> A season schedule must meet hard rules and should meet many soft ones.",
       "summary": [
         [
           "Context",
@@ -1228,7 +1134,7 @@
       "summary": [
         [
           "My role",
-          "All of it: the design, the rules and the checks. Claude coding agents write the code, and I give each yes."
+          "All of it: the design, the rules and the checks."
         ],
         [
           "Method",

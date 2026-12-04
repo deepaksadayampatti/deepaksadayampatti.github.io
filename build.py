@@ -23,6 +23,8 @@ SRC, OUT = ROOT / "src", ROOT / "site"
 E = html.escape
 
 PROFILE = json.loads((SRC / "data" / "profile.json").read_text())
+NOTES = json.loads((SRC / "data" / "skill-notes.json").read_text())["notes"]
+LOGOS = {k: v for k, v in json.loads((SRC / "data" / "logos.json").read_text()).items() if not k.startswith("_")}
 SITE, CONTACT, PROJECTS = PROFILE["site"], PROFILE["person"], PROFILE["projects"]
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
 assert len(BY_SLUG) == len(PROJECTS), "two projects share a slug"
@@ -37,6 +39,8 @@ ICONS = {
     "resume": _p("M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z") + _p("M14 2.5V8h5.5") + _p("M8.5 13h7") + _p("M8.5 17h7"),
     "email": '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>' + _p("m3 7 9 6.5L21 7"),
     "linkedin": '<rect x="2.5" y="2.5" width="19" height="19" rx="4"></rect>' + _p("M7.5 10.5v6") + _p("M7.5 7.2v.1") + _p("M11.5 16.5v-6") + _p("M11.5 13.2c0-1.6 1.1-2.7 2.6-2.7s2.4 1 2.4 2.7v3.3"),
+    "github": _p("M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4") + _p("M9 18c-4.51 2-5-2-7-2"),
+    "medium": '<circle cx="7" cy="12" r="5"></circle><ellipse cx="16" cy="12" rx="2.5" ry="4.8"></ellipse><ellipse cx="21" cy="12" rx="1" ry="4.3"></ellipse>',
     "pin": _p("M20 10c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 0 1 16 0z") + '<circle cx="12" cy="10" r="2.8"></circle>',
     "chart": _p("M5 20v-6") + _p("M12 20V4") + _p("M19 20V10"),
     "db": '<ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse>' + _p("M20 12c0 1.66-3.6 3-8 3s-8-1.34-8-3") + _p("M4 5.5v13c0 1.66 3.6 3 8 3s8-1.34 8-3v-13"),
@@ -44,6 +48,8 @@ ICONS = {
     "layers": _p("m12 2.5 9.5 4.75L12 12 2.5 7.25z") + _p("m2.5 12 9.5 4.75L21.5 12") + _p("m2.5 16.75 9.5 4.75 9.5-4.75"),
     "mic": '<rect x="9" y="2" width="6" height="12" rx="3"></rect>' + _p("M18.5 11a6.5 6.5 0 0 1-13 0") + _p("M12 17.5V22") + _p("M8.5 22h7"),
     "cal": '<rect x="3" y="4.5" width="18" height="17" rx="2.5"></rect>' + _p("M16 2.5v4") + _p("M8 2.5v4") + _p("M3 10h18"),
+    "award": '<circle cx="12" cy="9" r="6"></circle>' + _p("m8.5 13.8-1.5 7.7 5-2.5 5 2.5-1.5-7.7"),
+    "cap": _p("M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z") + _p("M22 10v6") + _p("M6 12.5V16a6 3 0 0 0 12 0v-3.5"),
     "doc": _p("M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z") + _p("M14 2.5V8h5.5"),
 }
 CHEV = ('<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">'
@@ -88,6 +94,8 @@ def pills_part(root, email=True):
     if email:
         out.append(pill("email", "Email", "mailto:" + CONTACT["email"], "ghost"))
     out.append(pill("linkedin", "LinkedIn", CONTACT["linkedin"], "ghost"))
+    out.append(pill("github", "GitHub", CONTACT["github"], "ghost"))
+    out.append(pill("medium", "Medium", CONTACT["medium"], "ghost"))
     return '<div class="btns">%s</div>' % "".join(out)
 
 
@@ -135,9 +143,10 @@ def roles_part(root):
     return '<div class="cell roles timeline">%s</div>' % "".join(out)
 
 
-def rows_part(key, tile=False):
-    """A Settings-style list. A row with a url (the third item) is a link with a chevron; the others are text."""
-    t = '<span class="row-tile">%s</span>' % icon("doc", 17) if tile else ""
+def rows_part(key, tile=None):
+    """A Settings-style list. A row with a url (the third item) is a link with a chevron; the others are text.
+    tile names an icon shown in a small tile at the start of every row (a post, a degree)."""
+    t = '<span class="row-tile">%s</span>' % icon(tile, 17) if tile else ""
     rows = []
     for a, b, *url in PROFILE[key]:
         inner = '%s<span class="row-main"><b>%s</b><span>%s</span></span>' % (t, a, b)
@@ -147,10 +156,61 @@ def rows_part(key, tile=False):
     return '<ul class="cell rows%s">%s</ul>' % (" rows-icon" if tile else "", "".join(rows))
 
 
+def awards_part():
+    """Recognition as tiles: an award icon, the award, and who gave it and when. Short, so the section reads at a glance."""
+    tiles = "".join('<li class="award">%s<b>%s</b><span>%s</span></li>' % (icon("award", 22), a, m) for a, m in PROFILE["recognition"])
+    return '<ul class="awards">%s</ul>' % tiles
+
+
+def contrast(a, b):
+    """WCAG contrast between two #RRGGBB colours."""
+    def lum(c):
+        v = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        v = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def tokens():
+    """Page and Ink, light then dark, from the colour map: the ground a logo sits on, and its backing tile."""
+    css = (SRC / "assets" / "site.css").read_text()
+    def first(part):
+        found = {}
+        for k, v in re.findall(r"--(page|ink):(#[0-9A-Fa-f]{6})", part):
+            found.setdefault(k, v)
+        return found
+    head, tail = css.split("prefers-color-scheme: dark", 1)
+    return first(head), first(tail)
+
+
+def logo(item):
+    """A skill's brand logo in its own colour (the one exception to one colour, skills only, his yes Dec 4).
+    A logo too faint on the chip (under 3:1) sits on a small Ink tile in that mode instead of changing its colour."""
+    if item not in LOGOS:
+        return ""
+    c, (light, dark) = LOGOS[item]["hex"], tokens()
+    tile = [m for m, s in (("l", light), ("d", dark)) if contrast(c, s["page"]) < 3]
+    return '<svg class="logo%s" viewBox="0 0 24 24" aria-hidden="true"><path fill="%s" d="%s"/></svg>' % (
+        "".join(" tile-" + m for m in tile), c, LOGOS[item]["d"])
+
+
+def chip(item):
+    """One skill chip. With a note on record it can be hovered, tapped or tabbed to, and shows
+    what the skill is, where he used it and how, with a link to the code when that is a public college or personal repo."""
+    if item not in NOTES:
+        return "<li>%s%s</li>" % (logo(item), item)
+    n, nid = NOTES[item], "tip-" + re.sub(r"[^a-z0-9]+", "-", item.lower()).strip("-")
+    code = ('<a href="%s/%s">See the code</a>' % (PROFILE["person"]["github"].rstrip("/"), n["repo"])) if n.get("repo") else ""
+    return ('<li class="has-note" tabindex="0" aria-describedby="%s">%s%s<span class="tip" id="%s"><span class="tip-in">'
+            '<b>%s</b><span class="tip-where">%s</span><span>%s</span>%s</span></span></li>') % (
+        nid, logo(item), item, nid, n["what"], n["where"], n["how"], code)
+
+
 def skills_part():
     """Each group of skills is a small card: its name, then its items as chips.
     The first six show; the rest fold under "More skills", so the section reads as a summary, not a wall."""
-    cards = ['<div class="skill-card"><h3>%s</h3><ul class="chips">%s</ul></div>' % (k, "".join("<li>%s</li>" % i for i in v))
+    cards = ['<div class="skill-card"><h3>%s</h3><ul class="chips">%s</ul></div>' % (k, "".join(chip(i) for i in v))
              for k, v in PROFILE["skills"]]
     return ('<div class="skill-grid">%s</div>' % "".join(cards[:6])
             + ('<details class="more-skills"><summary>More skills</summary><div class="skill-grid">%s</div></details>'
@@ -262,7 +322,7 @@ def head_meta(rel, meta):
                   "worksFor": {"@type": "Organization", "name": CONTACT["works_for"]},
                   "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in CONTACT["alumni_of"]],
                   "address": {"@type": "PostalAddress", "addressLocality": CONTACT["locality"], "addressRegion": CONTACT["region"]},
-                  "sameAs": [CONTACT["linkedin"]]}
+                  "sameAs": [CONTACT["linkedin"], CONTACT["github"], CONTACT["medium"]]}
         out.append('<script type="application/ld+json">%s</script>' % json.dumps(person, separators=(",", ":")).replace("</", "<\\/"))
     return "\n".join(out)
 
@@ -307,8 +367,8 @@ def render(text, settings, depth=0):
     assert depth < 5, "partials nest too deep"
     root = settings["root"]
     drawn = {"work-cards": lambda: cards_part("work", root), "side-cards": lambda: cards_part("side", root),
-             "roles": lambda: roles_part(root), "education": lambda: rows_part("education"),
-             "recognition": lambda: rows_part("recognition"), "writing": lambda: rows_part("writing", tile=True),
+             "roles": lambda: roles_part(root), "education": lambda: rows_part("education", tile="cap"),
+             "recognition": awards_part, "writing": lambda: rows_part("writing", tile="doc"),
              "skills": skills_part, "pills": lambda: pills_part(root), "pills-contact": lambda: pills_part(root, email=False)}
 
     def include(m):

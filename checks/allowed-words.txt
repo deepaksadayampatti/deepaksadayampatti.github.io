@@ -139,3 +139,20 @@ maturity
 office
 quarterly
 rd
+library's
+# Skill notes, Dec 4 (his yes after reading them)
+acceptance access ad's age ahead aligned answered anthropic's anywhere arrays audit automates basis
+beat best boosted capstone care carries cause causes ceremonies charted charting choosing christmas claim
+classifier classifiers click clients clusters coaching colleague colleagues columns comparing containers
+coordinated corrected count county covered crime criteria cycle dataframes dataset delivering demand
+documentation done driven drivers drop dropped explained explaining exposing extract factors fair fit fixing
+fold follow forecast formula framework future general google's grouped groups he hospital incidents income
+introduced items itself javascript joining junior knn layers leaders length let like linked load log lowest
+maintained makers managed mapping mentored microsoft's modeled monitored multi multiple networks notebooks
+older onto oracle's organisation's outcomes output packaged packages pdfs phases pivot planned player players
+possible predict predicting presenting queries query questions rating ratings rdds releasing reliable
+replacements responses results retrospectives revenue rise rolling room root rows sales scans scheduler
+scoped score scroll seaborn search seasonal served services several sharing similar software spark splits
+spreadsheets sprints store such table tasks tested themselves tier traced tracing tracker training
+transformations tree unknown upkeep validation vba versions view voting wage wanted ways wherever wiki wine
+workshop
