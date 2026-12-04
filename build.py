@@ -11,6 +11,7 @@ robots.txt, and prints each page's weight (its HTML plus the stylesheet).
     python3 build.py           build site/
     python3 build.py --serve   build, then serve site/ on http://localhost:8000
 """
+import hashlib
 import html
 import json
 import re
@@ -20,6 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC, OUT = ROOT / "src", ROOT / "site"
+# The share card's address carries its fingerprint: LinkedIn keeps showing a card it has seen at the same address.
+SHARE_V = hashlib.sha256((SRC / "assets" / "share.png").read_bytes()).hexdigest()[:8]
 E = html.escape
 
 PROFILE = json.loads((SRC / "data" / "profile.json").read_text())
@@ -449,7 +452,7 @@ def head_meta(rel, meta):
            '<meta property="og:title" content="%s">' % E(meta["title"]),
            '<meta property="og:description" content="%s">' % E(meta["description"]),
            '<meta property="og:url" content="%s">' % url,
-           '<meta property="og:image" content="%sassets/share.png">' % SITE["url"],
+           '<meta property="og:image" content="%sassets/share.png?v=%s">' % (SITE["url"], SHARE_V),
            '<meta property="og:image:width" content="1200">',
            '<meta property="og:image:height" content="630">',
            '<meta property="og:image:alt" content="%s, %s">' % (E(CONTACT["name"]), E(CONTACT["job_title"])),

@@ -5,6 +5,7 @@ Every planted value is made up and built from pieces at run time, so this file h
     python3 checks/test_checks.py     (after python3 build.py)
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -171,6 +172,12 @@ with tempfile.TemporaryDirectory() as t:
     (site / "assets" / "share.png").write_bytes(b"not a png")
     code, err = site_check(site)
     expect("a share card that is not a PNG goes red", code == 1 and "not a PNG" in err)
+    shutil.rmtree(site)
+    shutil.copytree(ROOT / "site", site)
+    page = site / "index.html"
+    page.write_text(re.sub(r"share\.png\?v=\w+", "share.png?v=00000000", page.read_text(), count=1))
+    code, err = site_check(site)
+    expect("a share card whose address does not match the picture goes red", code == 1 and "share: og:image" in err)
 
     # Every project page descends from its result.
     shutil.rmtree(site)
