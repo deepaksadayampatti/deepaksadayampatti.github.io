@@ -44,7 +44,6 @@ ICONS = {
     "layers": _p("m12 2.5 9.5 4.75L12 12 2.5 7.25z") + _p("m2.5 12 9.5 4.75L21.5 12") + _p("m2.5 16.75 9.5 4.75 9.5-4.75"),
     "mic": '<rect x="9" y="2" width="6" height="12" rx="3"></rect>' + _p("M18.5 11a6.5 6.5 0 0 1-13 0") + _p("M12 17.5V22") + _p("M8.5 22h7"),
     "cal": '<rect x="3" y="4.5" width="18" height="17" rx="2.5"></rect>' + _p("M16 2.5v4") + _p("M8 2.5v4") + _p("M3 10h18"),
-    "truck": _p("M1.5 4.5h14v12h-14z") + _p("M15.5 9h4l3 3v4.5h-7z") + '<circle cx="6" cy="18.5" r="2.2"></circle><circle cx="18.5" cy="18.5" r="2.2"></circle>',
     "doc": _p("M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z") + _p("M14 2.5V8h5.5"),
 }
 CHEV = ('<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">'

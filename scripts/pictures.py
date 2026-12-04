@@ -115,19 +115,21 @@ def sports():
     return svg("".join(out), "A month of fixtures with game days marked")
 
 
-def supply():
-    # Warehouses joined by routes, one shipment on the way.
-    pts = [(70, 80), (70, 180), (200, 120), (330, 70), (330, 170)]
-    out = [ln(*pts[a], *pts[b], "pm", 6) for a, b in ((0, 2), (1, 2), (2, 3), (2, 4))]
-    for x, y in pts:
-        out.append('<path class="pa" d="M%g %g l22 -14 l22 14 v24 h-44 z"/>' % (x - 22, y - 4))
-    out += [r(255, 90, 26, 16, "pr", 4), c(262, 108, 4, "pa"), c(276, 108, 4, "pa")]
-    return svg("".join(out), "Warehouses joined by routes, with a shipment on the way")
+def intake():
+    # Three sheets come in; rules (solid) and Claude (dashed) both meet at a gate; one row comes out.
+    out = [r(40 + k * 10, 60 + k * 34, 52, 64, "ps", 6) for k in range(3)]
+    out.append(path("M44 74h28M44 88h20M54 108h28M54 122h20M64 142h28M64 156h20", "pl", 5))
+    out.append(path("M120 120 C160 120 170 70 236 70", "pm", 6))
+    out.append('<path class="pm" d="M120 120 C160 120 170 170 236 170" fill="none" stroke-width="6" stroke-dasharray="2 12"/>')
+    out.append(path("M236 70 C256 70 256 120 270 120M236 170 C256 170 256 120 270 120", "pm", 6))
+    out.append(r(270, 76, 16, 88, "pa", 8))
+    out += [r(300, 108, 72, 24, "pa", 12), c(316, 120, 5, "ps")]
+    return svg("".join(out), "Paper sheets read by rules or by Claude, checked at one gate, then filed as one row")
 
 
 DRAW = {"referral-alerts": referral, "oncology-reporting": oncology, "data-governance": governance,
         "data-strategy": strategy, "life-os": lifeos, "dictation": dictation, "sports-schedules": sports,
-        "supply-chain": supply}
+        "document-intake": intake}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
