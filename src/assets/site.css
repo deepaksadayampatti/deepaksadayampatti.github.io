@@ -409,7 +409,8 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
      middle, robot two the same steps 1.1 s later, the token runs into the laptop at 2.35-2.6 s, it types until
      3.3 s, and the line clears at 4.8 s. */
   .still{display:flex}
-  .agents *{animation-duration:5s;animation-iteration-count:infinite;animation-fill-mode:both}
+  /* Three rounds on landing, then the relay rests; only the Leo Voice waveform keeps moving. */
+  .agents *{animation-duration:5s;animation-iteration-count:3;animation-fill-mode:both}
   .ag-tok{animation-name:ag-pass;animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
   .ag-core{animation-name:ag-think}
   .ag-tok1,.ag-core1{animation-delay:-3.9s}
@@ -420,11 +421,12 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .ag-t0{animation-name:ag-type0}
   .ag-t1{animation-name:ag-type1}
   .ag-t2{animation-name:ag-type2}
-  .agents .ag-eye{animation:ag-blink 5.2s infinite}
+  .agents .ag-eye{animation:ag-blink 5.2s 3}
   .ag-r1 .ag-eye{animation-duration:6.1s;animation-delay:-2s}
   .hero:has(#still:checked) .agents *{animation-play-state:paused}
   /* The photo's ring: a slow 4 s glow in and out, in the light royal from the colour map; the pause stills it too. */
-  .photo{animation:halo 4s ease-in-out infinite alternate}
+  /* The ring glows up and back once, after the tagline ripple. */
+  .photo{animation:halo 1.4s ease-in-out 1.5s 2 alternate both}
   .hero:has(#still:checked) .photo{animation-play-state:paused}
   /* The line under his name: once on landing, a wave runs left to right through the words, each lifting and
      swelling a little from its base and settling back, like icons on a dock under a passing pointer. */
