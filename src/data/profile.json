@@ -141,24 +141,149 @@
   ],
   "skills": [
     [
-      "Analytics",
-      "SQL, Python, R, A/B testing, hypothesis testing, time series"
-    ],
-    [
-      "BI",
-      "Power BI, DAX, Microsoft Fabric, Tableau, ArcGIS"
+      "Languages and tools",
+      [
+        "SQL (Oracle, MySQL, MS SQL, SSMS)",
+        "Python",
+        "R",
+        "Excel",
+        "Git",
+        "PL/SQL",
+        "Stored Procedures",
+        "Swift",
+        "TypeScript"
+      ]
     ],
     [
       "Data engineering",
-      "Informatica, Databricks, Airflow, Snowflake, dbt, Microsoft Purview"
+      [
+        "Informatica PowerCenter",
+        "Snowflake",
+        "dbt",
+        "ETL",
+        "Data Modeling",
+        "Data Warehousing",
+        "OLAP Cubes",
+        "NoSQL",
+        "Unstructured Data"
+      ]
     ],
     [
-      "Product",
-      "Roadmaps, business requirements, user stories and epics, Agile Scrum, UAT, Jira"
+      "Governance and quality",
+      [
+        "Microsoft Purview",
+        "Data Governance",
+        "Data Lineage",
+        "Data Management",
+        "Data Quality",
+        "Data Strategy"
+      ]
+    ],
+    [
+      "Pipelines and CI/CD",
+      [
+        "Databricks",
+        "PySpark",
+        "Airflow",
+        "Delta Lake",
+        "Docker",
+        "Jenkins",
+        "CloudWatch",
+        "Data Testing",
+        "Test Automation"
+      ]
+    ],
+    [
+      "Cloud",
+      [
+        "AWS: S3, EC2, Lambda, Redshift, DynamoDB, Athena, Glue, EMR, IAM",
+        "Bedrock",
+        "SageMaker",
+        "QuickSight",
+        "Google Cloud"
+      ]
+    ],
+    [
+      "Visualization and BI",
+      [
+        "Power BI",
+        "DAX",
+        "Microsoft Fabric",
+        "Tableau",
+        "ArcGIS",
+        "SAP BusinessObjects",
+        "Dashboards and KPIs"
+      ]
+    ],
+    [
+      "Statistics and experimentation",
+      [
+        "A/B Testing",
+        "Hypothesis Testing",
+        "Time Series (ARIMAX)",
+        "Forecasting",
+        "Predictive Modeling",
+        "Rate and Mix Shift"
+      ]
+    ],
+    [
+      "Machine learning",
+      [
+        "Linear and Logistic Regression",
+        "K-Means",
+        "Decision Trees",
+        "Random Forest",
+        "XGBoost",
+        "Scikit-Learn",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Flask",
+        "Jupyter"
+      ]
+    ],
+    [
+      "Optimization",
+      [
+        "Linear and Integer Programming",
+        "Supply Chain Optimization",
+        "Monte Carlo",
+        "Gurobi"
+      ]
     ],
     [
       "AI engineering",
-      "Claude Code, agents, MCP servers, evaluation harnesses"
+      [
+        "Claude Code",
+        "Agents",
+        "MCP servers",
+        "Evaluation harnesses"
+      ]
+    ],
+    [
+      "Product and delivery",
+      [
+        "Product Roadmap",
+        "Business Requirements",
+        "User Stories and Epics",
+        "Agile Scrum",
+        "UAT",
+        "Jira",
+        "Confluence",
+        "UI/UX Design (Figma)"
+      ]
+    ],
+    [
+      "Leading the work",
+      [
+        "Product Management",
+        "Program Management",
+        "Project Management",
+        "Prioritization",
+        "Product Lifecycle",
+        "Stakeholder Management",
+        "Team Leadership"
+      ]
     ]
   ],
   "projects": [
@@ -1069,5 +1194,6 @@
     }
   ],
   "_resume": "person.resume: the resume PDF's path under src/assets/ (for example resume.pdf). Empty: no Resume button is shown anywhere.",
-  "_writing": "writing: [title, where, url]. A url makes the row a link; empty leaves it as text."
+  "_writing": "writing: [title, where, url]. A url makes the row a link; empty leaves it as text.",
+  "_skills": "skills: [group, [items]], from the resume repo's skills.yaml (its full lists), regrouped for the site. Each item shows as a chip."
 }

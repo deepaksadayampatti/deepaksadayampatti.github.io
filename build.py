@@ -105,11 +105,11 @@ def roles_part(root):
         links = "".join('<a class="lk" href="%swork/%s/">%s %s</a>' % (root, BY_SLUG[s]["slug"], label, CHEV)
                         for s, label in r["projects"])
         out.append(
-            '<div class="role"><div class="when"><b class="num">%s</b><span>%s</span></div><div class="what">'
+            '<div class="role%s"><div class="when"><b class="num">%s</b><span>%s</span></div><div class="what">'
             '<h3>%s</h3><p class="emp">%s</p><p class="role-line">%s</p><ul class="bul sub">%s</ul>%s</div></div>'
-            % (r["dates"], r["place"], r["title"], r["employer"], r["line"], "".join("<li>%s</li>" % b for b in r["bullets"]),
+            % (" now" if not out else "", r["dates"], r["place"], r["title"], r["employer"], r["line"], "".join("<li>%s</li>" % b for b in r["bullets"]),
                '<div class="role-links">%s</div>' % links if links else ""))
-    return '<div class="cell roles">%s</div>' % "".join(out)
+    return '<div class="cell roles timeline">%s</div>' % "".join(out)
 
 
 def rows_part(key, tile=False):
@@ -125,8 +125,10 @@ def rows_part(key, tile=False):
 
 
 def skills_part():
-    return '<dl class="cell rows kv">%s</dl>' % "".join(
-        '<div class="row"><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in PROFILE["skills"])
+    """Each group of skills is a small card: its name, then its items as chips."""
+    return '<div class="skill-grid">%s</div>' % "".join(
+        '<div class="skill-card"><h3>%s</h3><ul class="chips">%s</ul></div>' % (k, "".join("<li>%s</li>" % i for i in v))
+        for k, v in PROFILE["skills"])
 
 
 def block(b):
