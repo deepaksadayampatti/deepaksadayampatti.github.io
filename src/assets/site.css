@@ -405,13 +405,14 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .hero-in > :nth-child(3){animation-delay:0.16s}
   @keyframes arrive{from{opacity:0;translate:0 16px}}
 
-  /* The agents: one 10 s round, one thing moving at a time. Robot one takes 0-3 s, robot two 3-6 s (the same
-     steps, 3 s later), the token runs to the laptop at 6-6.6 s, it types until 8 s, and the line clears at 9.2 s. */
+  /* The agents: one 7 s round, one thing moving at a time. Robot one takes 0.35-1.35 s with a quick glow in the
+     middle, robot two the same steps 1.54 s later, the token runs into the laptop at 3.3-3.65 s, it types until
+     4.6 s, and the line clears at 6.7 s. */
   .still{display:flex}
-  .agents *{animation-duration:10s;animation-iteration-count:infinite;animation-fill-mode:both}
+  .agents *{animation-duration:7s;animation-iteration-count:infinite;animation-fill-mode:both}
   .ag-tok{animation-name:ag-pass;animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
   .ag-core{animation-name:ag-think}
-  .ag-tok1,.ag-core1{animation-delay:-7s}
+  .ag-tok1,.ag-core1{animation-delay:-5.46s}
   .ag-lit0{animation-name:ag-lit0}
   .ag-lit1{animation-name:ag-lit1}
   .ag-lit2{animation-name:ag-lit2}
@@ -422,15 +423,15 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .agents .ag-eye{animation:ag-blink 5.2s infinite}
   .ag-r1 .ag-eye{animation-duration:6.1s;animation-delay:-2s}
   .hero:has(#still:checked) .agents *{animation-play-state:paused}
-  @keyframes ag-pass{0%,4.5%{opacity:0;transform:translateX(0)}5%{opacity:1;transform:translateX(0)}11%{opacity:1;transform:translateX(27px)}11.5%,19.5%{opacity:0;transform:translateX(27px)}20%{opacity:0;transform:translateX(51px)}20.5%{opacity:1;transform:translateX(51px)}25%{opacity:1;transform:translateX(78px)}25.5%,100%{opacity:0;transform:translateX(78px)}}
-  @keyframes ag-think{0%,11%{fill:rgba(255,255,255,0.28)}12.5%,18.5%{fill:rgba(255,255,255,0.9)}20%,100%{fill:rgba(255,255,255,0.28)}}
+  @keyframes ag-pass{0%,4.5%{opacity:0;transform:translateX(0)}5%{opacity:1;transform:translateX(0)}10.5%{opacity:1;transform:translateX(27px)}11%,13%{opacity:0;transform:translateX(27px)}13.5%{opacity:0;transform:translateX(51px)}14%{opacity:1;transform:translateX(51px)}19%{opacity:1;transform:translateX(78px)}19.5%,100%{opacity:0;transform:translateX(78px)}}
+  @keyframes ag-think{0%,10.5%{fill:rgba(255,255,255,0.28)}11.5%,13%{fill:rgba(255,255,255,0.9)}15%,100%{fill:rgba(255,255,255,0.28)}}
   @keyframes ag-lit0{0%,4.5%{opacity:1}5.5%,95%{opacity:0}97%,100%{opacity:1}}
-  @keyframes ag-lit1{0%,24.5%{opacity:0}25.5%,34.5%{opacity:1}35.5%,100%{opacity:0}}
-  @keyframes ag-lit2{0%,54.5%{opacity:0}55.5%,60%{opacity:1}61%,100%{opacity:0}}
-  @keyframes ag-run{0%,60%{opacity:0;transform:translateX(0)}60.5%{opacity:1;transform:translateX(0)}66%{opacity:1;transform:translateX(48px)}66.5%,100%{opacity:0;transform:translateX(48px)}}
-  @keyframes ag-type0{0%,66%{transform:scaleX(0);opacity:1}71%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
-  @keyframes ag-type1{0%,70%{transform:scaleX(0);opacity:1}75%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
-  @keyframes ag-type2{0%,74%{transform:scaleX(0);opacity:1}80%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+  @keyframes ag-lit1{0%,18.5%{opacity:0}19.5%,26.5%{opacity:1}27.5%,100%{opacity:0}}
+  @keyframes ag-lit2{0%,40.5%{opacity:0}41.5%,46.5%{opacity:1}47.5%,100%{opacity:0}}
+  @keyframes ag-run{0%,46.5%{opacity:0;transform:translateX(0)}47%{opacity:1;transform:translateX(0)}52%{opacity:1;transform:translateX(48px)}52.5%,100%{opacity:0;transform:translateX(48px)}}
+  @keyframes ag-type0{0%,52%{transform:scaleX(0);opacity:1}57%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+  @keyframes ag-type1{0%,56%{transform:scaleX(0);opacity:1}61%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+  @keyframes ag-type2{0%,60%{transform:scaleX(0);opacity:1}66%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
   @keyframes ag-blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(0.1)}}
 
   @supports (animation-timeline: view()){
