@@ -164,9 +164,11 @@ section[id],footer[id]{scroll-margin-top:56px}
 .pt{fill:var(--tint)}.pa{fill:var(--pic-a);stroke:var(--pic-a)}.pm{fill:var(--pic-m);stroke:var(--pic-m)}
 .pr{fill:var(--rail);stroke:var(--rail)}.ps{fill:var(--surface);stroke:var(--surface)}.pl{fill:var(--pic-l);stroke:var(--pic-l)}
 .pic [fill=none]{fill:none}
+/* in Selected work the picture panel takes the page grey, so the indigo marks are the only colour in it */
+#work .pt{fill:var(--page)}
 .card-pic{display:block;width:100%;margin:0 0 24px}
 .p-pic{max-width:380px;margin:36px 0 0}
-.card-tag{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+.card-tag{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text)}
 .card-title{margin:10px 0 0;font-family:var(--display);font-size:27px;font-weight:600;line-height:1.16;letter-spacing:-0.022em}
 /* Cards in a row share their rows, so each part starts at one height whatever the fonts wrap to. */
 @media (min-width:735px){@supports (grid-template-rows:subgrid){
@@ -174,7 +176,7 @@ section[id],footer[id]{scroll-margin-top:56px}
   .grid > .card > .go{align-self:end}
 }}
 .card-result{margin-top:16px;font-size:18px;color:var(--ink);line-height:1.45;font-weight:600}
-.card-line{margin-top:12px;font-size:18px;color:var(--muted);flex-grow:1}
+.card-line{margin-top:12px;font-size:18px;color:var(--text);flex-grow:1}
 .basis{display:block;margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
 .stats.impact + .basis{margin:-4px 0 0}
 .card .go{margin-top:22px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
