@@ -26,6 +26,8 @@ jobs:
         run: python3 build.py
       - name: Site checks (html, links, word allow-list)
         run: python3 checks/check_site.py
+      - name: Layout checks (step cards line up, phone edges; headless Chrome)
+        run: python3 checks/check_layout.py
       - name: Privacy scan (shapes; the private word list never leaves the Mac)
         env:
           LIFEOS_SHAPES_ONLY: "1"

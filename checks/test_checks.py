@@ -187,5 +187,17 @@ with tempfile.TemporaryDirectory() as t:
     code, err = site_check(site)
     expect("a project page with no basis line goes red", code == 1 and "basis:" in err)
 
+    # The step cards line up, measured in a browser: a planted misalignment goes red (skipped with no Chrome).
+    sys.path.insert(0, str(ROOT / "checks"))
+    import check_layout
+    if check_layout.chrome():
+        expect("the step cards as built line up", check_layout.check(ROOT / "site") == [])
+        bad = check_layout.check(ROOT / "site", "@media (min-width:900.02px){.dia-step{display:flex!important;flex-direction:column}}"
+                                 "@media (max-width:600px){.alt-chain li{padding-left:18px}}")
+        expect("step cards out of line go red", any(": cards:" in x for x in bad))
+        expect("a descent off its edge on a phone goes red", any(": edges:" in x for x in bad))
+    else:
+        print("  skip the layout checks: no Chrome here")
+
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

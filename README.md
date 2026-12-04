@@ -51,8 +51,9 @@ One required check, `gate` (`.github/workflows/gate.yml`), on every pull request
 
 1. **Build.**
 2. **Site checks** (`checks/check_site.py`): HTML (doctype, lang, title, description, one h1, heading order, unique ids, closed tags, sized images, a canonical address that is in `sitemap.xml`, `robots.txt`), links (every inside link and `#fragment` resolves; the only outside links are his own email and LinkedIn from `src/data/profile.json`; a bare `#` only on Resume, marked `data-todo`), the **word allow-list** (every word a visitor can read must be in `checks/allowed-words.txt`), **never** (no page uses a job-hunting phrase), **colours** (only the map's tokens, white, black and see-through versions; a new token goes red) and **contrast** (the map's pairs meet their floors in light, dark and the Band hero).
-3. **Privacy scan** (`scripts/check-private.sh --all` and `--history`): shapes such as keys, ID numbers and real email addresses. The private word list never leaves the Mac, so CI runs shapes only; the Mac's hooks run the words too.
-4. **The checks can fail** (`checks/test_checks.py`): plants a made-up word, bad links, an unsized image, a page missing from the sitemap, an ID-shaped number and a private-list word in throwaway copies and expects each to go red. It also proves an `@name` passes only its exact name.
+3. **Layout checks** (`checks/check_layout.py`, headless Chrome at 1280, 960 and 390px): side by side, every step card's number, title and text start at one height across the row; on a phone, the descent's levels share one left edge and no page scrolls sideways.
+4. **Privacy scan** (`scripts/check-private.sh --all` and `--history`): shapes such as keys, ID numbers and real email addresses. The private word list never leaves the Mac, so CI runs shapes only; the Mac's hooks run the words too.
+5. **The checks can fail** (`checks/test_checks.py`): plants a made-up word, bad links, an unsized image, a page missing from the sitemap, an ID-shaped number and a private-list word in throwaway copies and expects each to go red, and plants step cards out of line. It also proves an `@name` passes only its exact name.
 
 Once per clone: `bash scripts/install-hooks.sh` (privacy scan on every commit and message; no push to main from the Mac).
 
