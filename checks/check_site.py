@@ -323,6 +323,8 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
             elif pg.meta["_canonical"] not in sitemap:
                 here.append(name + ": html: not listed in sitemap.xml")
             here += [name + ": share: " + x for x in share_problems(pg.meta, site)]
+            if name.startswith("work/") and '<p class="basis">' not in p.read_text():
+                here.append(name + ": basis: a project page with no grey line saying how its figure was counted")
         said = " ".join(re.findall(r"[a-z]+", " ".join(pg.words).lower().replace("’", "'")))
         for phrase in NEVER:
             if re.search(r"\b%s\b" % phrase, said):

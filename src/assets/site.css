@@ -159,8 +159,10 @@ section[id],footer[id]{scroll-margin-top:56px}
 .p-pic{max-width:380px;margin:36px 0 0}
 .card-tag{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
 .card-title{margin:10px 0 0;font-family:var(--display);font-size:27px;font-weight:600;line-height:1.16;letter-spacing:-0.022em}
-.card-line{margin-top:12px;font-size:18px;color:var(--muted)}
-.card-result{margin-top:16px;font-size:18px;color:var(--ink);line-height:1.45;font-weight:600;flex-grow:1}
+.card-result{margin-top:16px;font-size:18px;color:var(--ink);line-height:1.45;font-weight:600}
+.card-line{margin-top:12px;font-size:18px;color:var(--muted);flex-grow:1}
+.basis{display:block;margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
+.stats.impact + .basis{margin:-4px 0 0}
 .card .go{margin-top:22px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 @media (hover:hover){
   .card:hover,.card:focus-visible{transform:translateY(-6px) scale(1.025);box-shadow:var(--lift);z-index:2}
