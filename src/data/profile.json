@@ -113,8 +113,8 @@
       "2026"
     ],
     [
-      "3rd place, Data Governance Maturity Contest",
-      "Virginia, large agencies",
+      "3rd Place, Data Governance Maturity Contest",
+      "Virginia, Large Agencies",
       "2025"
     ],
     [
@@ -167,7 +167,7 @@
   ],
   "skills": [
     [
-      "Languages and tools",
+      "Languages and Tools",
       [
         "SQL (Oracle, MySQL, MS SQL, SSMS)",
         "Python",
@@ -181,7 +181,7 @@
       ]
     ],
     [
-      "Data engineering",
+      "Data Engineering",
       [
         "Snowflake",
         "dbt",
@@ -195,7 +195,7 @@
       ]
     ],
     [
-      "Governance and quality",
+      "Governance and Quality",
       [
         "Microsoft Purview",
         "Data Governance",
@@ -221,7 +221,7 @@
       ]
     ],
     [
-      "AWS and cloud services",
+      "AWS and Cloud Services",
       [
         "S3",
         "Redshift",
@@ -251,7 +251,7 @@
       ]
     ],
     [
-      "Statistics and experimentation",
+      "Statistics and Experimentation",
       [
         "A/B Testing",
         "Hypothesis Testing",
@@ -262,7 +262,7 @@
       ]
     ],
     [
-      "Healthcare analytics",
+      "Healthcare Analytics",
       [
         "Population Health",
         "Health Equity",
@@ -270,7 +270,7 @@
       ]
     ],
     [
-      "Machine learning",
+      "Machine Learning",
       [
         "Scikit-Learn",
         "Pandas",
@@ -295,12 +295,12 @@
       ]
     ],
     [
-      "AI engineering",
+      "AI Engineering",
       [
         "Claude Code",
         "Agents",
-        "MCP servers",
-        "Evaluation harnesses",
+        "MCP Servers",
+        "Evaluation Harnesses",
         "Claude (Opus, Sonnet, Haiku)",
         "Generative AI",
         "Large Language Models",
@@ -310,7 +310,7 @@
       ]
     ],
     [
-      "Product and delivery",
+      "Product and Delivery",
       [
         "Product Roadmap",
         "Business Requirements",
@@ -323,7 +323,7 @@
       ]
     ],
     [
-      "Leading the work",
+      "Leading the Work",
       [
         "Product Management",
         "Program Management",
@@ -348,12 +348,12 @@
       "group": "work",
       "kind": "data",
       "icon": "pin",
-      "tag": "TheMathCompany · Life sciences",
+      "tag": "TheMathCompany · Life Sciences",
       "title": "Referral maps and alerts, brought in house",
       "line": "Led four data engineers on a Databricks pipeline and referral models built on claims data.",
       "result": "$0.5M a year in vendor costs ended. Predictions 20% better than the vendor&rsquo;s.",
       "basis": "Counts both the maps and the alerts.",
-      "kicker": "TheMathCompany · Senior Data Scientist · Life sciences client",
+      "kicker": "TheMathCompany · Senior Data Scientist · Life Sciences Client",
       "lede": "<b>In six months, both came in house.</b> A life sciences client was paying an outside vendor for referral maps and alerts, and could not shape them.",
       "summary": [
         [
@@ -478,12 +478,12 @@
       "group": "work",
       "kind": "data",
       "icon": "chart",
-      "tag": "TheMathCompany · Life sciences",
+      "tag": "TheMathCompany · Life Sciences",
       "title": "Oncology performance reporting",
       "line": "Product Owner of a 10-member team and primary liaison across 6 cross-functional teams, on AWS Redshift.",
       "result": "$2M in annual staff-time savings.",
       "basis": "Staff time, valued at average salary.",
-      "kicker": "TheMathCompany · Senior Data Scientist · Life sciences client",
+      "kicker": "TheMathCompany · Senior Data Scientist · Life Sciences Client",
       "lede": "<b>Performance reporting for the client&rsquo;s US oncology business, launched as one product.</b>",
       "summary": [
         [
@@ -812,12 +812,12 @@
       "group": "side",
       "kind": "ai",
       "icon": "layers",
-      "tag": "Independent · AI agents",
+      "tag": "Independent · AI Agents",
       "title": "Life OS, a personal system run by AI agents",
       "line": "Built in Python, Swift and TypeScript, with written rules and a gate on every merge.",
       "result": "Every change gated by CI, with 1,600+ automated tests and a five-step playbook.",
       "basis": "Counts as of November 2026.",
-      "kicker": "Independent · AI agents",
+      "kicker": "Independent · AI Agents",
       "lede": "<b>A system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, a person&rsquo;s admin and open loops were held in the head.",
       "summary": [
         [
@@ -1042,7 +1042,7 @@
       "line": "Integer programs in Python and Gurobi, with hard rules, priced soft rules and warm starts.",
       "result": "Complete schedules for a 256-game NFL season and a 1,230-game NBA season.",
       "basis": "Master&rsquo;s coursework, solved in Gurobi.",
-      "kicker": "Independent · Optimization · Master&rsquo;s coursework",
+      "kicker": "Independent · Optimization · Master&rsquo;s Coursework",
       "lede": "<b>Integer programs that produce complete seasons.</b> A season schedule must meet hard rules and should meet many soft ones.",
       "summary": [
         [
@@ -1148,12 +1148,12 @@
       "group": "side",
       "kind": "ai",
       "icon": "doc",
-      "tag": "Independent · AI agents",
+      "tag": "Independent · AI Agents",
       "title": "Document intake: rules first, Claude second, a person for the doubt",
       "line": "Rules read what they know. Claude reads the rest. A person settles the doubt.",
       "result": "Known documents become records with no AI call.",
       "basis": "Rules recounted on 30 November 2026.",
-      "kicker": "Independent · AI agents",
+      "kicker": "Independent · AI Agents",
       "lede": "<b>An AI reads the paperwork, but rules decide what gets written.</b> It arrives by post, email and download.",
       "summary": [
         [
