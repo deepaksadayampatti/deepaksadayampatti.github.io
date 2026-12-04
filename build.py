@@ -147,10 +147,13 @@ def rows_part(key, tile=False):
 
 
 def skills_part():
-    """Each group of skills is a small card: its name, then its items as chips."""
-    return '<div class="skill-grid">%s</div>' % "".join(
-        '<div class="skill-card"><h3>%s</h3><ul class="chips">%s</ul></div>' % (k, "".join("<li>%s</li>" % i for i in v))
-        for k, v in PROFILE["skills"])
+    """Each group of skills is a small card: its name, then its items as chips.
+    The first six show; the rest fold under "More skills", so the section reads as a summary, not a wall."""
+    cards = ['<div class="skill-card"><h3>%s</h3><ul class="chips">%s</ul></div>' % (k, "".join("<li>%s</li>" % i for i in v))
+             for k, v in PROFILE["skills"]]
+    return ('<div class="skill-grid">%s</div>' % "".join(cards[:6])
+            + ('<details class="more-skills"><summary>More skills</summary><div class="skill-grid">%s</div></details>'
+               % "".join(cards[6:]) if cards[6:] else ""))
 
 
 def block(b):
@@ -202,7 +205,7 @@ def project_page(p):
         '<p class="kicker">%s</p><h1 class="p-title">%s</h1>%s<p class="lede">%s</p>'
         '<dl class="lit summary" aria-label="Summary">%s</dl></header></div>\n'
         '<nav class="col toc" aria-label="On this page"><ul>%s</ul></nav>\n%s\n</article>\n'
-        '<section class="wrap more" aria-labelledby="more-h"><p class="eyebrow">More work</p>'
+        '<section class="wrap more" aria-labelledby="more-h">'
         '<h2 class="h2" id="more-h">Next project.</h2><div class="grid">%s</div>'
         '<a class="lk lk-all" href="{{root}}#work">All %s projects %s</a></section>\n</main>\n{{> footer}}\n'
         % (CHEV, pic(p), p["kicker"], p["title"], impact, p["lede"], rows, toc, secs, more,

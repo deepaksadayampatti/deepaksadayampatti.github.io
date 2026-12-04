@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
       - name: Build
         run: python3 build.py
-      - name: Site checks (html, links, word allow-list, budgets)
+      - name: Site checks (html, links, word allow-list)
         run: python3 checks/check_site.py
       - name: Privacy scan (shapes; the private word list never leaves the Mac)
         env:

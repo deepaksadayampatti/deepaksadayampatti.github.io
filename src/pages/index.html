@@ -27,7 +27,6 @@
 
 <section id="experience" class="band" aria-labelledby="experience-h">
 <div class="wrap sec">
-<p class="eyebrow">Experience</p>
 <h2 class="h2" id="experience-h">Where I have worked.</h2>
 {{> roles}}
 <div class="pair">
@@ -45,7 +44,6 @@
 
 <section id="work" aria-labelledby="work-h">
 <div class="wrap sec sec-top">
-<p class="eyebrow">Work</p>
 <h2 class="h2" id="work-h">{{count}} projects. Each opens to the full story.</h2>
 <h3 class="group-h">At work</h3>
 {{> work-cards}}
@@ -56,7 +54,6 @@
 
 <section id="skills" class="band" aria-labelledby="skills-h">
 <div class="wrap sec sec-top">
-<p class="eyebrow">Skills</p>
 <h2 class="h2" id="skills-h">What I work with.</h2>
 {{> skills}}
 </div>
@@ -64,11 +61,21 @@
 
 <section id="writing" aria-labelledby="writing-h">
 <div class="wrap sec sec-top">
-<p class="eyebrow">Writing</p>
 <h2 class="h2" id="writing-h">Sport, statistics and decisions.</h2>
 {{> writing}}
 </div>
 </section>
 
 </main>
+<script>
+/* Where the scroll-driven underline is not supported, mark the place on screen in the bar. */
+if (!CSS.supports("animation-timeline", "view()") && "IntersectionObserver" in window) {
+  const links = document.querySelectorAll(".bar .nl");
+  const io = new IntersectionObserver(seen => seen.forEach(s => {
+    if (s.isIntersecting) links.forEach(a => a.hash === "#" + s.target.id
+      ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  }), {rootMargin: "-40% 0px -59% 0px"});
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+}
+</script>
 {{> footer}}

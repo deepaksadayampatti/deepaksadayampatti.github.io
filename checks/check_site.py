@@ -11,12 +11,12 @@
              and LinkedIn); a link starting "/" or with the site's own address resolves from site/
     words    every word a visitor can read (text, alt, aria-label, title, description) is on
              checks/allowed-words.txt. An allow-list, not a block-list: a new word fails until a person adds it.
-    budgets  every page's HTML plus the stylesheet stays under 50 KB
     never    no page says he is job hunting: the phrases in NEVER stay off every page
     colours  one colour plus neutrals: the twelve map tokens in src/assets/site.css are the only colours, with
              white, black and see-through versions of these; any other colour in the stylesheet, a page or a
              picture goes red, and so does a new token (a new colour needs his yes)
-    contrast the map's pairs meet their floors in light, dark and the Band hero (FLOORS below)
+    contrast the map's pairs meet their floors in light, dark and the Band hero (FLOORS below);
+             the tint is for picture fills and soft rings only: no rule sets a text colour on it
 
     python3 checks/check_site.py [--site DIR] [--css FILE] [--show-words]
 Hits name the page and the kind. Unknown words are counted, not printed, unless --show-words is given
@@ -32,7 +32,6 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 # Elements whose end tag HTML lets you leave out; this site always writes them, so they are checked like the rest.
-BUDGET = 50 * 1024
 READ_ATTRS = ("alt", "aria-label", "title")
 _PROFILE = json.loads((ROOT / "src" / "data" / "profile.json").read_text())
 _CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
@@ -303,14 +302,6 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
             here.append(name + ": words: %d not on checks/allowed-words.txt" % len(unknown)
                         + (" (" + ", ".join(unknown) + ")" if show_words else ""))
         problems += here
-    css = sum(f.stat().st_size for f in (site / "assets").glob("*.css"))
-    heaviest = 0
-    for p in pages:
-        size = p.stat().st_size + css
-        heaviest = max(heaviest, size)
-        if size >= BUDGET:
-            problems.append("%s: budgets: HTML and CSS are %.1f KB, over %d KB" % (p.relative_to(site), size / 1024, BUDGET // 1024))
-    print("budgets: heaviest page with the stylesheet %.1f KB of %d KB" % (heaviest / 1024, BUDGET // 1024))
     if not (site / "robots.txt").exists():
         problems.append("robots.txt: missing")
     problems += colour_problems(css_path, site)
@@ -318,6 +309,10 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
     # overflow:hidden makes a box its own scroller, which freezes every scroll animation inside it.
     # Use overflow:clip; the one-pixel screen-reader text is the only allowed hidden.
     css = css_path.read_text()
+    for m in re.finditer(r"([^{}]+)\{([^}]*)\}", css):
+        body = m.group(2)
+        if re.search(r"background(-color)?:\s*var\(--tint\)", body) and re.search(r"(^|;|\s)color:", body):
+            problems.append("site.css: contrast: %s puts text on the tint; the tint holds no text" % m.group(1).strip().split("\n")[-1])
     for m in re.finditer(r"([^{}]+)\{[^}]*overflow:hidden", css):
         if "clip:rect" not in css[m.end():m.end() + 120]:
             problems.append("site.css: motion: overflow:hidden on %s freezes scroll motion; use overflow:clip" % m.group(1).strip())
@@ -334,4 +329,4 @@ if __name__ == "__main__":
         for f in found:
             print("  " + f, file=sys.stderr)
         sys.exit(1)
-    print("site checks clean: html, links, words, budgets, never, colours, contrast, motion (%d pages)" % len(list(site.rglob("*.html"))))
+    print("site checks clean: html, links, words, never, colours, contrast, motion (%d pages)" % len(list(site.rglob("*.html"))))

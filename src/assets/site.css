@@ -180,7 +180,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .row-main{display:flex;flex-direction:column;min-width:0;gap:2px}
 .row-main b{font-size:18px;line-height:1.35}
 .row-main span{font-size:16px;line-height:1.4;color:var(--muted)}
-.row-tile{flex:none;width:30px;height:30px;border-radius:7px;background:var(--tint);color:var(--royal);
+.row-tile{flex:none;width:30px;height:30px;border-radius:7px;background:var(--button);color:#FFFFFF;
   display:inline-flex;align-items:center;justify-content:center}
 .row-go{padding:0}
 .row-link{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;padding:13px var(--inset);box-sizing:border-box;
@@ -235,6 +235,14 @@ section[id],footer[id]{scroll-margin-top:56px}
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:40px}
 .skill-card{background:var(--surface);border-radius:var(--r-cell);padding:24px 24px 26px}
 .skill-card h3{margin:0 0 14px;font-size:19px;font-weight:600;line-height:1.3}
+.more-skills > summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;cursor:pointer;
+  font-size:17px;font-weight:600;color:var(--royal)}
+.more-skills > summary{list-style:none}
+.more-skills > summary::-webkit-details-marker{display:none}
+.more-skills > summary::after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;
+  transform:translateY(-2px) rotate(45deg);transition:transform 0.2s ease}
+.more-skills[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
+.more-skills > .skill-grid{margin-top:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips li{padding:6px 13px;border-radius:999px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line);
   font-size:15px;line-height:1.35;color:var(--text)}
@@ -319,7 +327,6 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .bul.sub li:nth-child(n+2){display:none}   /* the phone shows each role's first line, as v3 does */
   .glance > div:nth-child(-n+2){display:none}   /* Now and Before are the timeline's first lines */
   .glance > div:nth-child(3){border-top:0}
-  .skill-card:nth-child(n+7){display:none}   /* the phone shows the first six skill groups */
   .cell{--inset:20px}
   #experience .pair{gap:36px;padding-top:36px}
   .pair{gap:56px}
@@ -372,7 +379,7 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   @supports (animation-timeline: view()){
     /* Each heading, card, role and skill group rises into place as it enters. translate, not transform,
        so the cards' hover lift still works. */
-    .sec > .eyebrow,.sec > .h2,.sec > .lede,.card,.role,.skill-card,.row,.contact > *{animation:rise linear both;animation-timeline:view();
+    .sec > .h2,.sec > .lede,.card,.role,.skill-card,.row,.contact > *{animation:rise linear both;animation-timeline:view();
       animation-range:entry 0% entry 70%}
     @keyframes rise{from{opacity:0;translate:0 28px}}
 
@@ -414,8 +421,6 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 /* ---- indigo leads: the band, the labels, titles and links; headings stay ink ---- */
 .what h3,.card-title,.stats b,.mail{color:var(--royal)}
 .mark{background:var(--button)}
-.row-tile{background:var(--button);color:#FFFFFF}
-@media (prefers-color-scheme: dark){ .row-tile{background:var(--tint);color:var(--ink)} }
 
 /* the flow turns to a column before its five boxes get cramped */
 @media (max-width:900px){
