@@ -405,14 +405,14 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .hero-in > :nth-child(3){animation-delay:0.16s}
   @keyframes arrive{from{opacity:0;translate:0 16px}}
 
-  /* The agents: one 7 s round, one thing moving at a time. Robot one takes 0.35-1.35 s with a quick glow in the
-     middle, robot two the same steps 1.54 s later, the token runs into the laptop at 3.3-3.65 s, it types until
-     4.6 s, and the line clears at 6.7 s. */
+  /* The agents: one 5 s round, one thing moving at a time. Robot one takes 0.25-0.95 s with a quick glow in the
+     middle, robot two the same steps 1.1 s later, the token runs into the laptop at 2.35-2.6 s, it types until
+     3.3 s, and the line clears at 4.8 s. */
   .still{display:flex}
-  .agents *{animation-duration:7s;animation-iteration-count:infinite;animation-fill-mode:both}
+  .agents *{animation-duration:5s;animation-iteration-count:infinite;animation-fill-mode:both}
   .ag-tok{animation-name:ag-pass;animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
   .ag-core{animation-name:ag-think}
-  .ag-tok1,.ag-core1{animation-delay:-5.46s}
+  .ag-tok1,.ag-core1{animation-delay:-3.9s}
   .ag-lit0{animation-name:ag-lit0}
   .ag-lit1{animation-name:ag-lit1}
   .ag-lit2{animation-name:ag-lit2}
