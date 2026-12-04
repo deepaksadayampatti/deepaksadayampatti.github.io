@@ -22,6 +22,7 @@
 Hits name the page and the kind. Unknown words are counted, not printed, unless --show-words is given
 (on the Mac only: CI logs never show them).
 """
+import hashlib
 import json
 import re
 import sys
@@ -251,15 +252,16 @@ SHARE = "assets/share.png"   # the link-preview card, drawn by scripts/share-car
 def share_problems(meta, site):
     """Every page with an address shows the same 1200x630 card when its link is shared."""
     out = []
-    if meta.get("og:image") != SITE_URL + SHARE:
-        out.append("og:image is not %s" % (SITE_URL + SHARE))
+    f = site / SHARE
+    want = SITE_URL + SHARE + "?v=" + (hashlib.sha256(f.read_bytes()).hexdigest()[:8] if f.exists() else "")
+    if meta.get("og:image") != want:   # a new card needs a new address, or LinkedIn shows the old one
+        out.append("og:image is not %s" % want)
     if (meta.get("og:image:width"), meta.get("og:image:height")) != ("1200", "630"):
         out.append("og:image size is not 1200x630")
     if not meta.get("og:image:alt"):
         out.append("og:image has no alt")
     if meta.get("twitter:card") != "summary_large_image":
         out.append("twitter:card is not summary_large_image")
-    f = site / SHARE
     head = f.read_bytes()[:24] if f.exists() else b""
     if head[:8] != b"\x89PNG\r\n\x1a\n":
         out.append("%s is missing or not a PNG" % SHARE)
