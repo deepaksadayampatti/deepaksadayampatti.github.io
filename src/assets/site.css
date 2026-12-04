@@ -294,8 +294,9 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 .contact .btns{margin-top:28px}
 .fine{margin:72px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 
-/* ---- the agents: chip, robot, chip, robot, chip, laptop along the foot of the home hero. Each robot lifts the token
-   off the chip on its left and sets it on the next; the last chip sends it to the laptop, which types a line.
+/* ---- the agents: chip, robot, chip, robot, chip, laptop along the foot of the home hero, joined by wires. The token
+   slides from a chip into a robot, whose core lights while it works, then out to the next chip; the last chip sends
+   it to the laptop, which types a line.
    Drawn in white on the hero; still unless motion is welcome, with a control to make them still ---- */
 .hero-in{z-index:1}
 .agents{position:absolute;left:0;bottom:0;width:100%;height:120px;pointer-events:none}
@@ -306,10 +307,9 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 .ag-lit0{opacity:1}
 .ag-eye{fill:rgba(255,255,255,0.75);transform-box:fill-box;transform-origin:center}
 .ag-core{fill:rgba(255,255,255,0.28)}
-.ag-pin{fill:rgba(255,255,255,0.6)}
+.ag-wire{stroke:rgba(255,255,255,0.2);stroke-width:1;vector-effect:non-scaling-stroke}
 .ag-t{stroke:rgba(255,255,255,0.6);stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:left center}
 .ag-tok,.ag-run{fill:#FFFFFF;opacity:0}
-.ag-arm{transform-origin:0 0}
 /* a phone shows one chip, one robot, the last chip and the laptop */
 @media (max-width:700px){
   .ag-relay{transform:translate(325px,116px) scale(1.1)}
@@ -410,9 +410,9 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
      steps, 3 s later), the token runs to the laptop at 6-6.6 s, it types until 8 s, and the line clears at 9.2 s. */
   .still{display:flex}
   .agents *{animation-duration:10s;animation-iteration-count:infinite;animation-fill-mode:both}
-  .ag-arm{animation-name:ag-arm;animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
-  .ag-tok{animation-name:ag-carry}
-  .ag-arm1,.ag-tok1{animation-delay:-7s}
+  .ag-tok{animation-name:ag-pass;animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+  .ag-core{animation-name:ag-think}
+  .ag-tok1,.ag-core1{animation-delay:-7s}
   .ag-lit0{animation-name:ag-lit0}
   .ag-lit1{animation-name:ag-lit1}
   .ag-lit2{animation-name:ag-lit2}
@@ -423,8 +423,8 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .agents .ag-eye{animation:ag-blink 5.2s infinite}
   .ag-r1 .ag-eye{animation-duration:6.1s;animation-delay:-2s}
   .hero:has(#still:checked) .agents *{animation-play-state:paused}
-  @keyframes ag-arm{0%{transform:rotate(0deg)}4%,6%{transform:rotate(-97.6deg)}24%,26%{transform:rotate(97.6deg)}30%,100%{transform:rotate(0deg)}}
-  @keyframes ag-carry{0%,4.5%{opacity:0}5%,24.5%{opacity:1}25%,100%{opacity:0}}
+  @keyframes ag-pass{0%,4.5%{opacity:0;transform:translateX(0)}5%{opacity:1;transform:translateX(0)}11%{opacity:1;transform:translateX(27px)}11.5%,19.5%{opacity:0;transform:translateX(27px)}20%{opacity:0;transform:translateX(51px)}20.5%{opacity:1;transform:translateX(51px)}25%{opacity:1;transform:translateX(78px)}25.5%,100%{opacity:0;transform:translateX(78px)}}
+  @keyframes ag-think{0%,11%{fill:rgba(255,255,255,0.28)}12.5%,18.5%{fill:rgba(255,255,255,0.9)}20%,100%{fill:rgba(255,255,255,0.28)}}
   @keyframes ag-lit0{0%,4.5%{opacity:1}5.5%,95%{opacity:0}97%,100%{opacity:1}}
   @keyframes ag-lit1{0%,24.5%{opacity:0}25.5%,34.5%{opacity:1}35.5%,100%{opacity:0}}
   @keyframes ag-lit2{0%,54.5%{opacity:0}55.5%,60%{opacity:1}61%,100%{opacity:0}}
