@@ -346,6 +346,11 @@ section[id],footer[id]{scroll-margin-top:56px}
 .alt-chain li{position:relative;font-size:17px;font-weight:600;color:var(--ink)}
 .alt-chain li + li::before{content:"";position:absolute;left:-17px;top:50%;width:6px;height:6px;
   border-top:1.6px solid var(--rail);border-right:1.6px solid var(--rail);transform:translateY(-50%) rotate(45deg)}
+/* On a phone the line of steps would wrap with its arrows hanging out; it stands as one column at the label's edge. */
+@media (max-width:600px){
+  .alt-chain{flex-direction:column;gap:6px}
+  .alt-chain li + li::before{content:none}
+}
 .alt-stack{margin:0;font-size:15px;line-height:1.5;color:var(--text)}
 .alt .dia-base{margin-top:10px}
 @media (prefers-reduced-motion:no-preference){
