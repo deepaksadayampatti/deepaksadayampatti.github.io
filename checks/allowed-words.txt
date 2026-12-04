@@ -96,3 +96,5 @@ yearly years
 TheMathCompany TheMathCompany's
 # The 404 page (Nov 30).
 has home moved
+# The skills from his master list (Dec 4, his yes in chat).
+arimax athena automation bedrock businessobjects carlo cd confluence docker dynamodb ec emr etl excel experimentation figma glue google iam jupyter kpis lambda languages lifecycle logistic matplotlib means mix modeling monte mysql nosql numpy olap pandas pl powercenter predictive prioritization procedures pyspark quicksight regression sagemaker sap scikit shift ssms stakeholder stored trees unstructured warehousing xgboost
