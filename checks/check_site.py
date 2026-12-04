@@ -77,6 +77,10 @@ class Page(HTMLParser):
             self.meta[a["name"]] = a.get("content", "")
             if a["name"] == "description":
                 self.words.append(a.get("content", ""))
+        if tag == "meta" and a.get("property"):
+            self.meta[a["property"]] = a.get("content", "")
+            if a["property"] == "og:image:alt":
+                self.words.append(a.get("content", ""))
         for k in ("href", "src"):
             if k in a and tag != "meta":
                 self.links.append((tag, a[k], "data-todo" in a))
@@ -225,6 +229,29 @@ def picture_problems(site):
     return problems
 
 
+SHARE = "assets/share.png"   # the link-preview card, drawn by scripts/share-card.sh
+
+
+def share_problems(meta, site):
+    """Every page with an address shows the same 1200x630 card when its link is shared."""
+    out = []
+    if meta.get("og:image") != SITE_URL + SHARE:
+        out.append("og:image is not %s" % (SITE_URL + SHARE))
+    if (meta.get("og:image:width"), meta.get("og:image:height")) != ("1200", "630"):
+        out.append("og:image size is not 1200x630")
+    if not meta.get("og:image:alt"):
+        out.append("og:image has no alt")
+    if meta.get("twitter:card") != "summary_large_image":
+        out.append("twitter:card is not summary_large_image")
+    f = site / SHARE
+    head = f.read_bytes()[:24] if f.exists() else b""
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        out.append("%s is missing or not a PNG" % SHARE)
+    elif (int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")) != (1200, 630):
+        out.append("%s is not 1200x630" % SHARE)
+    return out
+
+
 def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css"):
     problems = []
     pages = sorted(site.rglob("*.html"))
@@ -295,6 +322,7 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
                 here.append(name + ": html: no canonical address on " + SITE_URL)
             elif pg.meta["_canonical"] not in sitemap:
                 here.append(name + ": html: not listed in sitemap.xml")
+            here += [name + ": share: " + x for x in share_problems(pg.meta, site)]
         said = " ".join(re.findall(r"[a-z]+", " ".join(pg.words).lower().replace("’", "'")))
         for phrase in NEVER:
             if re.search(r"\b%s\b" % phrase, said):

@@ -231,7 +231,11 @@ def head_meta(rel, meta):
            '<meta property="og:title" content="%s">' % E(meta["title"]),
            '<meta property="og:description" content="%s">' % E(meta["description"]),
            '<meta property="og:url" content="%s">' % url,
-           '<meta name="twitter:card" content="summary">']
+           '<meta property="og:image" content="%sassets/share.png">' % SITE["url"],
+           '<meta property="og:image:width" content="1200">',
+           '<meta property="og:image:height" content="630">',
+           '<meta property="og:image:alt" content="%s, %s">' % (E(CONTACT["name"]), E(CONTACT["job_title"])),
+           '<meta name="twitter:card" content="summary_large_image">']
     if not path:
         person = {"@context": "https://schema.org", "@type": "Person", "name": CONTACT["name"], "url": SITE["url"],
                   "jobTitle": CONTACT["job_title"], "email": "mailto:" + CONTACT["email"],

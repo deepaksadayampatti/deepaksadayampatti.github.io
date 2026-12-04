@@ -10,6 +10,7 @@ src/data/contact.json email   # Where the email lived before profile.json; still
 design/v3/project/*.html email   # The approved v3 design, which shows his contact email
 design/v3/gen/gen.py email   # The approved v3 design's generator, which holds his contact email
 design/v3/gen/*.png document   # Pictures of the approved v3 design, for comparison
+src/assets/share.png document   # The link-preview card: his photo, name and hero line, all already on the site, with his yes (Dec 4)
 @name TheMathCompany   # His employer, named on the site with his yes (Nov 30)
 @name George Mason University   # His employer and school, named on the site with his yes (Nov 30)
 @name Deepak Sadayampatti   # His full name, shown on the site as on his resume and LinkedIn, with his yes (Nov 30)

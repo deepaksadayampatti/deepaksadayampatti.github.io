@@ -147,5 +147,17 @@ with tempfile.TemporaryDirectory() as t:
     code, err = plant_in_site(tmp, '<script async src="https://tracker.example.%s/count.js"></script>' % "com")
     expect("an outside script other than GoatCounter goes red", code == 1 and "leaves the site" in err)
 
+    # The link-preview card: every page names it, and the file is a 1200x630 PNG.
+    site = tmp / "site"
+    page = site / "index.html"
+    page.write_text(page.read_text().replace('<meta property="og:image" ', '<meta property="og:imagex" ', 1))
+    code, err = site_check(site)
+    expect("a page with no share card goes red", code == 1 and "share: og:image" in err)
+    shutil.rmtree(site)
+    shutil.copytree(ROOT / "site", site)
+    (site / "assets" / "share.png").write_bytes(b"not a png")
+    code, err = site_check(site)
+    expect("a share card that is not a PNG goes red", code == 1 and "not a PNG" in err)
+
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
