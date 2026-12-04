@@ -70,7 +70,7 @@
       "place": "Fairfax, VA",
       "line": "Research and teaching alongside my master&rsquo;s degree.",
       "bullets": [
-        "Built a Python Flask web application that made metadata updates for Virginia counties 80% more efficient, now used by the university&rsquo;s Geographic Department.",
+        "Built a Python Flask web application for the metadata updates of Virginia counties, now used by the university&rsquo;s Geographic Department.",
         "Designed and taught 20 hours of workshops on Python, web scraping and data analysis for over 80 students."
       ],
       "projects": []
@@ -84,7 +84,7 @@
       "bullets": [
         "Built a Random Forest churn model in Python on 600+ features, leading a team of 4.",
         "Ran an A/B test on a new ad feature and recommended the Go/No Go decision.",
-        "Designed a SQL-fed Power BI dashboard for 3 publishers that cut Program Managers&rsquo; review time by 20%."
+        "Designed a SQL-fed Power BI dashboard for 3 publishers that cut Program Managers&rsquo; review time."
       ],
       "projects": []
     }

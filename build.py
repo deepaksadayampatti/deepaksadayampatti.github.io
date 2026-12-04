@@ -142,14 +142,14 @@ def skills_part():
 
 
 def block(b):
-    """One block of a project section. The flow breaks out of the reading column."""
+    """One block of a project section. Every block keeps to the reading column's margin."""
     if "p" in b:
         return '<div class="col"><p class="para">%s</p></div>' % b["p"]
     if "ul" in b:
         return '<div class="col"><ul class="bul">%s</ul></div>' % "".join("<li>%s</li>" % x for x in b["ul"])
     if "flow" in b:
         steps = "".join('<li class="flow-box"><b>%s</b><span>%s</span></li>' % (t, s) for t, s in b["flow"])
-        return '<div class="wrap"><ol class="flow" aria-label="%s">%s</ol></div>' % (b["label"], steps)
+        return '<div class="col"><ol class="flow" aria-label="%s">%s</ol></div>' % (b["label"], steps)
     if "split" in b:
         return '<div class="col"><div class="split">%s</div></div>' % "".join(
             '<div class="panel"><h3>%s</h3><ul class="bul">%s</ul></div>' % (h, "".join("<li>%s</li>" % x for x in items))
@@ -171,9 +171,15 @@ def project_page(p):
     """A project page: the same template for all of them. Its first line is the page settings, like src/pages/."""
     meta = {"title": "%s · %s" % (plain(p["title"]), CONTACT["name"]), "description": plain(p["lede"]), "type": "article"}
     rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in p["summary"])
-    toc = "".join('<li><a class="lk" href="#%s">%s</a></li>' % (s["id"], s["nav"]) for s in p["sections"])
+    # Impact first: the numbers lead the page, under the title; the story follows.
+    impact = "".join('<p><b class="num">%s</b> <span>%s</span></p>' % (big, small)
+                     for s in p["sections"] for b in s["blocks"] if "stats" in b for big, small in b["stats"])
+    impact = '<div class="stats impact">%s</div>' % impact if impact else ""
+    sections = [dict(s, blocks=[b for b in s["blocks"] if "stats" not in b]) for s in p["sections"]]
+    sections = [s for s in sections if s["blocks"]]
+    toc = "".join('<li><a class="lk" href="#%s">%s</a></li>' % (s["id"], s["nav"]) for s in sections)
     secs = "".join('<section aria-labelledby="%s"><div class="col"><h2 class="sec-h" id="%s">%s</h2></div>%s</section>'
-                   % (s["id"], s["id"], s["title"], "".join(block(b) for b in s["blocks"])) for s in p["sections"])
+                   % (s["id"], s["id"], s["title"], "".join(block(b) for b in s["blocks"])) for s in sections)
     more = "".join(card(BY_SLUG[s], "{{root}}", 3) for s in p["next"])
     body = (
         '{{> head}}\n{{> nav}}\n<main id="main">\n<article>\n'
@@ -181,13 +187,13 @@ def project_page(p):
         '<header class="col hero-in">'
         '<a class="back" href="{{root}}#work">%s All work</a>'
         '<span class="tile tile-lg k-%s">%s</span>'
-        '<p class="kicker">%s</p><h1 class="p-title">%s</h1><p class="lede">%s</p>'
+        '<p class="kicker">%s</p><h1 class="p-title">%s</h1>%s<p class="lede">%s</p>'
         '<dl class="lit summary" aria-label="Summary">%s</dl></header></div>\n'
         '<nav class="col toc" aria-label="On this page"><ul>%s</ul></nav>\n%s\n</article>\n'
         '<section class="wrap more" aria-labelledby="more-h"><p class="eyebrow">More work</p>'
         '<h2 class="h2" id="more-h">Next project.</h2><div class="grid">%s</div>'
         '<a class="lk lk-all" href="{{root}}#work">All %s projects %s</a></section>\n</main>\n{{> footer}}\n'
-        % (CHEV, p["kind"], icon(p["icon"], 28), p["kicker"], p["title"], p["lede"], rows, toc, secs, more,
+        % (CHEV, p["kind"], icon(p["icon"], 28), p["kicker"], p["title"], impact, p["lede"], rows, toc, secs, more,
            NUMBER.get(len(PROJECTS), str(len(PROJECTS))), CHEV))
     return "<!-- %s -->\n%s" % (json.dumps(meta), body)
 
