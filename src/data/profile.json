@@ -387,8 +387,7 @@
                   },
                   {
                     "name": "Maps and alerts",
-                    "line": "Referral flows and provider scoring, for field teams.",
-                    "mark": "My part"
+                    "line": "Referral flows and provider scoring, for field teams."
                   }
                 ],
                 "end": [
@@ -528,8 +527,7 @@
                   },
                   {
                     "name": "One roadmap",
-                    "line": "Set by me, as Product Owner of a 10-member team.",
-                    "mark": "My part"
+                    "line": "Set by me, as Product Owner of a 10-member team."
                   },
                   {
                     "name": "Reporting product",
@@ -671,8 +669,7 @@
                   "a year in staff-time savings."
                 ],
                 "base": {
-                  "text": "Across every step: the Purview catalog, with a data dictionary, lineage and a business glossary.",
-                  "mark": "My part"
+                  "text": "Across every step: the Purview catalog, with a data dictionary, lineage and a business glossary."
                 }
               }
             },
@@ -785,7 +782,6 @@
                   {
                     "name": "Roadmap",
                     "line": "People, process and technology, in three stages.",
-                    "mark": "My part",
                     "items": [
                       "Establish the foundation",
                       "Enable scale",
@@ -904,8 +900,7 @@
                   },
                   {
                     "name": "Before merge",
-                    "line": "Tests, a privacy scan and the rules. Then my yes.",
-                    "mark": "My part"
+                    "line": "Tests, a privacy scan and the rules. Then my yes."
                   },
                   {
                     "name": "Close",
@@ -1148,8 +1143,7 @@
                   },
                   {
                     "name": "Integer program",
-                    "line": "Python and Gurobi.",
-                    "mark": "My part"
+                    "line": "Python and Gurobi."
                   },
                   {
                     "name": "Warm starts",
@@ -1263,8 +1257,7 @@
                   },
                   {
                     "name": "Gate",
-                    "line": "100+ rules check every proposal.",
-                    "mark": "My part"
+                    "line": "100+ rules check every proposal."
                   },
                   {
                     "name": "Record",
