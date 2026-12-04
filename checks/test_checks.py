@@ -113,6 +113,8 @@ with tempfile.TemporaryDirectory() as t:
     expect("text on the tint goes red", code == 1 and "text on the tint" in err)
     code, err = plant_in_css(tmp, "list-style:none;overflow:clip}", "list-style:none;overflow:" + "hidden}")
     expect("overflow:hidden on a box goes red (it freezes scroll motion)", code == 1 and "motion:" in err)
+    code, err = plant_in_css(tmp, ".skip{", ".x{animation:speak 1s ease-in-out infinite alternate}\n.skip{")
+    expect("a loop that runs on its own goes red (the first screen stays calm)", code == 1 and "loops on its own" in err)
     # A profile, not a job search.
     code, err = plant_in_site(tmp, "<p>Sample is %s new work</p>" % ("open" + " to"))
     expect("a phrase a profile never uses goes red", code == 1 and "never:" in err)
