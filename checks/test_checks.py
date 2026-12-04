@@ -192,8 +192,8 @@ with tempfile.TemporaryDirectory() as t:
     import check_layout
     if check_layout.chrome():
         expect("the step cards as built line up", check_layout.check(ROOT / "site") == [])
-        bad = check_layout.check(ROOT / "site", "@media (min-width:900.02px){.dia-step{display:flex!important;flex-direction:column}}"
-                                 "@media (max-width:600px){.alt-chain li{padding-left:18px}}")
+        bad = check_layout.check(ROOT / "site", ".dia-step:first-child > b{margin-top:12px!important}"
+                                 "@media (max-width:600px){.alt-k{margin-left:18px}}")
         expect("step cards out of line go red", any(": cards:" in x for x in bad))
         expect("a descent off its edge on a phone goes red", any(": edges:" in x for x in bad))
     else:

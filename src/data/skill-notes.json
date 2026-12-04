@@ -12,7 +12,7 @@
     "Swift": {"what": "Apple's app language", "where": "Dictation app, personal project", "how": "Built a Mac and iPhone dictation app, shipped through TestFlight."},
 
     "Snowflake": {"what": "Cloud data warehouse", "where": "TheMathCompany", "how": "Led 3 data engineers building a Customer 360 warehouse in Snowflake."},
-    "Informatica PowerCenter": {"what": "Tool for building data pipelines", "where": "Virginia Tax", "how": "Built pipelines from Oracle sources through the warehouse to Power BI."},
+    "Informatica": {"what": "Tool for building data pipelines", "where": "Virginia Tax", "how": "Built pipelines from Oracle sources through the warehouse to Power BI."},
     "Data Warehousing": {"what": "One store for reporting data", "where": "TheMathCompany", "how": "Led one warehouse for ad data from several publishers."},
     "ETL": {"what": "Extract, transform, load", "where": "Virginia Tax", "how": "Wrote transformations and scheduled jobs in pipelines feeding the warehouse."},
     "Unstructured Data": {"what": "Data without rows and columns", "where": "Document intake, personal project", "how": "Turned PDFs and scans into checked records with on-device text reading."},

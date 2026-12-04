@@ -169,11 +169,7 @@
       [
         "Snowflake",
         "dbt",
-        "Informatica PowerCenter",
-        "Designer",
-        "Workflow Manager",
-        "Workflow Monitor",
-        "Repository Manager",
+        "Informatica",
         "Data Modeling",
         "Data Warehousing",
         "ETL",
@@ -418,7 +414,7 @@
                   "a year in vendor costs ended."
                 ],
                 "base": {
-                  "text": "Underneath: data quality checks at every layer, releases through Jenkins and Git, monitoring in CloudWatch."
+                  "text": "Data quality checks at every layer, releases through Jenkins and Git, monitoring in CloudWatch."
                 }
               }
             },

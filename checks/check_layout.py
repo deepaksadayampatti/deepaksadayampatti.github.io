@@ -2,7 +2,8 @@
 """Layout checks on the built site/, measured in a real browser (headless Chrome). Run after build.py.
 
     cards    on every project page, where the step cards stand side by side, each card's number, title and
-             first line of text start at one height across the row (within 1px), however many lines a title takes
+             first line of text start at one height across the row (within 1px), however many lines a title takes;
+             on every page, project cards in one row start their result line at one height
     edges    on a phone, the levels of the descent (labels, the result, the line of steps, the cards) start at
              one left edge, and no page is wider than the screen
     phone    no page scrolls sideways at 390px
@@ -22,12 +23,12 @@ from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WIDTHS = (1280, 960, 390)
+WIDTHS = (1280, 1040, 390)
 CHROMES = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "google-chrome", "google-chrome-stable",
            "chromium", "chromium-browser")
 
 HARNESS = """<!doctype html><meta charset="utf-8"><title>layout</title><body><script>
-(async () => {
+(async () => { try {
   const W = %(w)d, pages = %(pages)s, plant = %(plant)s, out = [];
   for (const p of pages) {
     const f = document.createElement('iframe');
@@ -54,15 +55,22 @@ HARNESS = """<!doctype html><meta charset="utf-8"><title>layout</title><body><sc
         if (s > 1) out.push(p + ': cards: each card\\'s ' + k + ' starts ' + s + 'px apart at ' + W + 'px');
       }
     });
-    if (W > 900 && !rows) out.push(p + ': cards: no step cards side by side at ' + W + 'px');
+    const cards = [...d.querySelectorAll('.grid > .card')], byRow = {};
+    cards.forEach(c => (byRow[top(c)] = byRow[top(c)] || []).push(c));
+    Object.values(byRow).filter(r => r.length > 1).forEach(r => {
+      const s = spread(r.map(c => c.querySelector('.card-result')).filter(Boolean).map(top));
+      if (s > 1) out.push(p + ': cards: project cards\\' result lines start ' + s + 'px apart at ' + W + 'px');
+    });
+    if (W > 1000 && p !== '/' && !rows) out.push(p + ': cards: no step cards side by side at ' + W + 'px');
     if (W <= 600) d.querySelectorAll('.alt').forEach(fig => {
-      const edges = [...fig.querySelectorAll('.alt-k, .alt-end, .alt-chain > li, .dia-row')].map(left);
+      const edges = [...fig.querySelectorAll('.alt-k, .alt-end, .alt-chain > li, .dia-row')].filter(e => e.getClientRects().length).map(left);
       const s = spread(edges);
       if (s > 1) out.push(p + ': edges: the descent\\'s levels start ' + s + 'px apart at ' + W + 'px');
     });
     f.remove();
   }
   document.body.textContent = 'LAYOUT' + JSON.stringify(out) + 'END';
+  } catch (e) { document.body.textContent = 'LAYOUT' + JSON.stringify(['all: layout: the measuring broke: ' + e]) + 'END'; }
 })();
 </script>"""
 
@@ -76,8 +84,8 @@ def chrome():
 
 def check(site, plant=""):
     """Every layout problem on the built site, as 'page: kind: what', at each width."""
-    pages = sorted("/" + p.parent.relative_to(site).as_posix() + "/" for p in site.glob("work/*/index.html"))
-    if not pages:
+    pages = ["/"] + sorted("/" + p.parent.relative_to(site).as_posix() + "/" for p in site.glob("work/*/index.html"))
+    if len(pages) < 2:
         return ["work: cards: no project pages in " + str(site)]
     harness = {}
 
@@ -106,7 +114,7 @@ def check(site, plant=""):
                                   "--window-size=%d,900" % w, "--virtual-time-budget=60000", "--dump-dom",
                                   "http://127.0.0.1:%d/__layout_%d.html" % (port, w)],
                                  capture_output=True, text=True, timeout=180)
-            m = re.search(r"LAYOUT(.*?)END", run.stdout, re.S)
+            m = re.search(r"LAYOUT(\[.*?\])END", run.stdout, re.S)
             if not m:
                 found.append("all: layout: the browser gave no measurements at %dpx" % w)
                 continue

@@ -125,7 +125,7 @@ SKILL_DRAW = {
 # Which drawing each skill gets. A skill with a brand logo keeps the logo; one with neither shows text only.
 SKILL_ICON = {
     "SQL (Oracle, MySQL, MS SQL, SSMS)": "db", "Excel": "table", "PL/SQL": "code", "Stored Procedures": "code",
-    "dbt": "layers", "Informatica PowerCenter": "flow", "Designer": "flow", "Workflow Manager": "flow", "Workflow Monitor": "flow", "Repository Manager": "flow", "Data Modeling": "model", "Data Warehousing": "db", "ETL": "swap",
+    "dbt": "layers", "Informatica": "flow", "Data Modeling": "model", "Data Warehousing": "db", "ETL": "swap",
     "OLAP (Online Analytical Processing) Cubes": "cube", "NoSQL": "braces", "Unstructured Data": "doc",
     "Microsoft Purview": "book", "Data Governance": "shield", "Data Quality": "check", "Data Lineage": "branch",
     "Data Management": "folder", "Data Strategy": "compass",
@@ -244,9 +244,11 @@ def roles_part(root):
 def rows_part(key, tile=None):
     """A Settings-style list. A row with a url (the third item) is a link with a chevron; the others are text.
     tile names an icon shown in a small tile at the start of every row (a post, a degree)."""
-    t = '<span class="row-tile">%s</span>' % icon(tile, 17) if tile else ""
     rows = []
     for a, b, *url in PROFILE[key]:
+        # A post shows where it was published: Medium (Towards Data Science is a Medium publication) or LinkedIn.
+        where = next((n for n in ("medium", "linkedin") if url and url[0] and n + ".com" in url[0]), tile) if tile == "doc" else tile
+        t = '<span class="row-tile">%s</span>' % icon(where, 17) if tile else ""
         inner = '%s<span class="row-main"><b>%s</b><span>%s</span></span>' % (t, a, b)
         if url and url[0]:
             inner = '<a class="row-link" href="%s">%s%s</a>' % (E(url[0]), inner, CHEV)
@@ -319,14 +321,14 @@ def skills_part():
                % "".join(cards[6:]) if cards[6:] else ""))
 
 
-def block(b, stack=None):
+def block(b, stack=None, title="What we built"):
     """One block of a project section. Every block keeps to the reading column's margin."""
     if "p" in b:
         return '<div class="col"><p class="para">%s</p></div>' % b["p"]
     if "ul" in b:
         return '<div class="col"><ul class="bul">%s</ul></div>' % "".join("<li>%s</li>" % x for x in b["ul"])
     if "diagram" in b:
-        return diagram(b["diagram"], stack)
+        return diagram(b["diagram"], stack, title)
     if "split" in b:
         return '<div class="col"><div class="split">%s</div></div>' % "".join(
             '<div class="panel"><h3>%s</h3><ul class="bul">%s</ul></div>' % (h, "".join("<li>%s</li>" % x for x in items))
@@ -339,7 +341,7 @@ def block(b, stack=None):
     sys.exit("build: unknown block %s" % list(b))
 
 
-def diagram(d, stack=None):
+def diagram(d, stack=None, title="What we built"):
     """A project seen from four heights, top down: the result, what we built in one line, the inside of each
     step, and the stack underneath. A rail on the left drops through them. Real text in a list, so it reads
     aloud in order; the inside row turns to a column on a phone."""
@@ -354,11 +356,12 @@ def diagram(d, stack=None):
         '<p class="dia-base">%s</p>' % d["base"]["text"] if d.get("base") else ""))
     levels = [
         ("The result", '<p class="alt-end"><b class="num">%s</b><span>%s</span></p>' % tuple(d["end"])),
-        ("What we built", '<ol class="alt-chain">%s</ol>' % chain),
+        (title, '<ol class="alt-chain">%s</ol>' % chain),   # named as its section is, so the two never disagree
         ("Inside", '<ol class="dia-row">%s</ol>' % "".join(steps)),
     ] + ([("Underneath", under)] if under else [])
     return '<div class="wrap"><figure class="dia alt"><ol class="alt-levels" aria-label="%s">%s</ol></figure></div>' % (
-        d["label"], "".join('<li class="alt-lv"><p class="alt-k">%s</p>%s</li>' % lv for lv in levels))
+        d["label"], "".join('<li class="alt-lv%s"><p class="alt-k">%s</p>%s</li>' % (((" alt-mid" if i == 1 else ""),) + lv)
+                            for i, lv in enumerate(levels)))
 
 
 def plain(s):
@@ -369,7 +372,8 @@ def plain(s):
 def project_page(p):
     """A project page: the same template for all of them. Its first line is the page settings, like src/pages/."""
     meta = {"title": "%s · %s" % (plain(p["title"]), CONTACT["name"]), "description": plain(p["lede"]), "type": "article"}
-    rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in p["summary"])
+    # The result leads the page as its number; the summary does not say it again.
+    rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in p["summary"] if k != "Result")
     # Impact first: the numbers lead the page, then what I did (the lede), then the story.
     impact = "".join('<p><b class="num">%s</b> <span>%s</span></p>' % (big, small)
                      for s in p["sections"] for b in s["blocks"] if "stats" in b for big, small in b["stats"])
@@ -378,9 +382,19 @@ def project_page(p):
     impact += '<p class="basis">%s</p>' % p["basis"]
     sections = [dict(s, blocks=[b for b in s["blocks"] if "stats" not in b]) for s in p["sections"]]
     sections = [s for s in sections if s["blocks"]]
+    # A section left holding only the note on how the figure was counted hands it to the figure above it.
+    kept = []
+    for s in sections:
+        if kept and all("note" in b for b in s["blocks"]):
+            bs = kept[-1]["blocks"]
+            at = next((i + 1 for i, b in enumerate(bs) if "diagram" in b), len(bs))   # right under the figure
+            kept[-1] = dict(kept[-1], blocks=bs[:at] + s["blocks"] + bs[at:])
+        else:
+            kept.append(s)
+    sections = kept
     toc = "".join('<li><a class="lk" href="#%s">%s</a></li>' % (s["id"], s["nav"]) for s in sections)
     secs = "".join('<section aria-labelledby="%s"><div class="col"><h2 class="sec-h" id="%s">%s</h2></div>%s</section>'
-                   % (s["id"], s["id"], s["title"], "".join(block(b, dict(p["summary"]).get("Stack")) for b in s["blocks"])) for s in sections)
+                   % (s["id"], s["id"], s["title"], "".join(block(b, dict(p["summary"]).get("Stack"), s["title"]) for b in s["blocks"])) for s in sections)
     more = "".join(card(BY_SLUG[s], "{{root}}", 3) for s in p["next"])
     body = (
         '{{> head}}\n{{> nav}}\n<main id="main">\n<article>\n'
@@ -392,7 +406,7 @@ def project_page(p):
         '<dl class="lit summary" aria-label="Summary">%s</dl></header></div>\n'
         '<nav class="col toc" aria-label="On this page"><ul>%s</ul></nav>\n%s\n</article>\n'
         '<section class="wrap more" aria-labelledby="more-h">'
-        '<h2 class="h2" id="more-h">Next project.</h2><div class="grid">%s</div>'
+        '<h2 class="h2" id="more-h">Next project</h2><div class="grid">%s</div>'
         '<a class="lk lk-all" href="{{root}}#work">All %s projects %s</a></section>\n</main>\n{{> footer}}\n'
         % (CHEV, pic(p), p["kicker"], p["title"], impact, p["lede"], rows, toc, secs, more,
            NUMBER.get(len(PROJECTS), str(len(PROJECTS))), CHEV))
