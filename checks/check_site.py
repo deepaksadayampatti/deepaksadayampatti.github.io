@@ -370,6 +370,11 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
     for m in re.finditer(r"([^{}]+)\{[^}]*overflow:hidden", css):
         if "clip:rect" not in css[m.end():m.end() + 120]:
             problems.append("site.css: motion: overflow:hidden on %s freezes scroll motion; use overflow:clip" % m.group(1).strip())
+    # The first screen stays calm (his ask, Dec 4): nothing loops on its own. A loop starts paused and runs only when asked.
+    for m in re.finditer(r"([^{}]+)\{([^}]*)\}", css):
+        for decl in re.findall(r"animation(?:-iteration-count)?:([^;]*)", m.group(2)):
+            if "infinite" in decl and "paused" not in decl:
+                problems.append("site.css: motion: %s loops on its own; start it paused and run it on hover" % m.group(1).strip().split("\n")[-1])
     return problems
 
 
