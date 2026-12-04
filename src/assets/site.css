@@ -64,12 +64,28 @@ section[id],footer[id]{scroll-margin-top:56px}
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 .bar-in{max-width:1080px;margin:0 auto;padding:0 var(--px);min-height:56px;display:flex;align-items:center;gap:26px;box-sizing:border-box}
 .navname{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-0.02em;text-decoration:none;
-  flex-grow:1;display:inline-flex;align-items:center;min-height:44px}
+  flex-grow:1;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;
+  background:var(--button);color:#FFFFFF;font-size:13px;font-weight:700;letter-spacing:0}
+.places{display:flex;align-items:center;gap:22px}
 .nl{font-size:14px;letter-spacing:-0.01em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
-  padding:0 4px;opacity:0.8;transition:opacity 0.2s var(--ease)}
+  padding:0 4px;opacity:0.8;transition:opacity 0.2s var(--ease);box-shadow:inset 0 -2px 0 transparent}
 .nl:hover{opacity:1}
+.nl[aria-current]{opacity:1;color:var(--royal);box-shadow:inset 0 -2px 0 var(--royal)}
+
+/* ---- the phone Menu: a "Go to" sheet that opens on #menu with no script, and closes when a place is chosen ---- */
+.menu-btn,.sheet{display:none}
+.menu-btn{font-size:15px;font-weight:600;text-decoration:none;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;
+  align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--line)}
+.sheet{position:absolute;left:0;right:0;top:100%;scroll-margin-top:56px;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:8px var(--px) 20px;box-shadow:var(--lift)}
+.sheet .eyebrow{margin:8px 0 4px}
+.sheet-link{display:flex;align-items:center;min-height:48px;font-size:19px;font-weight:600;text-decoration:none;color:var(--ink);
+  border-bottom:1px solid var(--line)}
+.sheet-link[aria-current]{color:var(--royal)}
+.sheet-close{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px;margin-top:8px;font-size:15px;font-weight:600}
 @supports (animation-timeline: scroll()){
-  .home .navname{animation:navname linear both;animation-timeline:scroll(root);animation-range:150px 300px}
+  .home .navname-text{animation:navname linear both;animation-timeline:scroll(root);animation-range:150px 300px}
   @keyframes navname{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
 
@@ -112,7 +128,6 @@ section[id],footer[id]{scroll-margin-top:56px}
   max-width:23em;color:var(--muted)}
 .value b,.brief b,.lede b{color:var(--ink);font-weight:inherit}
 .brief{margin:20px 0 0;font-size:21px;line-height:1.55;color:var(--ink);max-width:33em}
-.jump{display:none}
 .who{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
 .photo{flex:none;width:136px;height:136px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px rgba(255,255,255,0.18)}
 
@@ -251,6 +266,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 /* ---- contact ---- */
 .contact{padding-top:0;padding-bottom:88px}
+main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:600;font-size:clamp(21px,4.4vw + 4px,48px);
   line-height:1.15;letter-spacing:-0.028em;text-decoration:none;overflow-wrap:anywhere;transition:color 0.2s var(--ease)}
 .mail:hover{color:var(--royal)}
@@ -259,8 +275,11 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 /* ---- phone ---- */
 @media (max-width: 734px){
-  .nl{display:none}
+  .places,.bar .btn{display:none}
   .bar-in{gap:12px}
+  .navname-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .menu-btn{display:inline-flex}
+  #menu:target{display:block}
   .hero-in{padding-top:64px;padding-bottom:72px}
   .hero-row{gap:48px}
   .hero-words,.glance{flex-basis:300px}
@@ -269,9 +288,6 @@ section[id],footer[id]{scroll-margin-top:56px}
   .brief{font-size:19px}
   .glance{padding:10px 22px}
   .glance dt{flex-basis:86px}
-  .jump{display:flex;margin-top:36px}
-  .jump a{flex:1 1 0;text-align:center;font-size:15px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;
-    align-items:center;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .group-h{margin-top:40px}
   .grid{grid-template-columns:1fr;gap:14px}
   .card{--pad:26px 24px;min-height:0}
@@ -315,7 +331,7 @@ section[id],footer[id]{scroll-margin-top:56px}
   :root,.hero{--page:#FFFFFF;--surface:#FFFFFF;--tint:#FFFFFF;--ink:#000000;--text:#000000;--muted:#2E2C4E;--line:#E0DFEF;--royal:#000000}
   @page{margin:16mm}
   body{font-size:11pt;background:#ffffff;color:#000000}
-  .bar,.skip,.btns,.back,.toc,.more,.jump,.go,.role-links,.contact .btns{display:none !important}
+  .bar,.skip,.btns,.back,.toc,.more,.go,.role-links,.contact .btns{display:none !important}
   .hero{background:#ffffff;color:#000000}
   .hero-in,.hero-project .hero-in{padding:0 0 12pt}
   .lit{background:#ffffff;box-shadow:none;border:1px solid var(--line)}
@@ -336,7 +352,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .home .navname{animation:none}
+  .home .navname-text{animation:none}
   .card,.card:hover,.card:focus-visible,.card:hover + .card,.card:has(+ .card:hover),
   .card:focus-visible + .card,.card:has(+ .card:focus-visible),.card:active,.btn,.btn:active{transform:none;
     transition:box-shadow 0.2s ease,background-color 0.2s ease}

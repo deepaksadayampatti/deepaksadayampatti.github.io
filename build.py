@@ -74,6 +74,16 @@ def resume_nav(root):
     return '<a class="nl" %s>Resume</a>' % resume_attrs(root) if RESUME else ""
 
 
+PLACES = (("experience", "Experience"), ("work", "Work"), ("skills", "Skills"), ("writing", "Writing"))
+
+
+def places_part(root, page, cls):
+    """The bar's places, in his order. On a project page, Work is the current place."""
+    here = "work" if page.startswith("work/") else ""
+    return "".join('<a class="%s" href="%s#%s"%s>%s</a>' % (cls, root, k, ' aria-current="page"' if k == here else "", v)
+                   for k, v in PLACES)
+
+
 def pills_part(root, email=True):
     out = ['<a class="btn btn-solid" %s>%sResume</a>' % (resume_attrs(root), icon("resume", 17))] if RESUME else []
     if email:
@@ -299,7 +309,8 @@ def build():
             "title": E(meta["title"]), "description": E(meta["description"]),
             "head_meta": head_meta(rel, meta), "body_class": meta.get("body", ""),
             "name": CONTACT["name"], "email": CONTACT["email"], "chev": CHEV,
-            "icon_email": icon("email", 17), "resume_nav": resume_nav(root), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
+            "icon_email": icon("email", 17), "resume_nav": resume_nav(root),
+            "places": places_part(root, str(rel), "nl"), "menu_places": places_part(root, str(rel), "sheet-link"), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
         }
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)

@@ -190,7 +190,8 @@
         "Jenkins",
         "CloudWatch",
         "Data Testing",
-        "Test Automation"
+        "Test Automation",
+        "Automation"
       ]
     ],
     [
@@ -227,6 +228,14 @@
       ]
     ],
     [
+      "Healthcare analytics",
+      [
+        "Population Health",
+        "Health Equity",
+        "SDOH"
+      ]
+    ],
+    [
       "Machine learning",
       [
         "Linear and Logistic Regression",
@@ -257,7 +266,13 @@
         "Claude Code",
         "Agents",
         "MCP servers",
-        "Evaluation harnesses"
+        "Evaluation harnesses",
+        "Claude (Opus, Sonnet, Haiku)",
+        "Generative AI",
+        "LLMs",
+        "RAG",
+        "Agentic Workflows",
+        "Core ML"
       ]
     ],
     [
@@ -282,7 +297,14 @@
         "Prioritization",
         "Product Lifecycle",
         "Stakeholder Management",
-        "Team Leadership"
+        "Team Leadership",
+        "Mentoring",
+        "Communication",
+        "Collaboration",
+        "Data Storytelling",
+        "Presentation",
+        "Consulting",
+        "Problem Solving"
       ]
     ]
   ],
