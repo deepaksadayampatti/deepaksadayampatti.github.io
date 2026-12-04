@@ -84,6 +84,8 @@ with tempfile.TemporaryDirectory() as t:
     expect("a picture with no description goes red", code == 1 and "no description" in err)
     code, err = plant_in_site(tmp, pic + '<rect class="pa" width="1" height="1"/>' * 400 + "</svg>")
     expect("a picture over 12 KB goes red", code == 1 and "over 12 KB" in err)
+    code, err = plant_in_site(tmp, '<svg aria-hidden="true" viewBox="0 0 4 4"><path d="M0 0C1 1 2 2 3"/></svg>')
+    expect("a shape cut short goes red", code == 1 and "shape is broken" in err)
     # Brand logos: their own colours pass only inside a logo, only if listed, and only if they stand out 3:1.
     code, err = plant_in_site(tmp, '<p style="color:#' + '3776AB">Sample</p>')
     expect("a logo colour outside a logo goes red", code == 1 and "not on the colour map" in err)

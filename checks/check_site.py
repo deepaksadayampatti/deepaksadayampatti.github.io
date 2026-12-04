@@ -246,6 +246,25 @@ def picture_problems(site):
     return problems
 
 
+PATH_ARGS = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "Z": 0}
+
+
+def path_problems(site):
+    """Every drawn shape is whole: each path command has the right count of numbers.
+    A logo cut short once drew wrong and put an error in the console (Dec 4)."""
+    out = []
+    for f in sorted(site.rglob("*.html")):
+        for d in re.findall(r'<path[^>]*\sd="([^"]*)"', f.read_text()):
+            for cmd, args in re.findall(r"([MLHVCSQTAZmlhvcsqtaz])([^MLHVCSQTAZmlhvcsqtaz]*)", d):
+                if cmd in "Aa":   # arc flags may run together ("00"), so arcs are not counted
+                    continue
+                need, got = PATH_ARGS[cmd.upper()], len(re.findall(r"-?(?:\d+\.?\d*|\.\d+)(?:[eE]-?\d+)?", args))
+                if (need == 0 and got) or (need and (got == 0 or got % need)):
+                    out.append("%s: pictures: a shape is broken near '%s%s'" % (f.relative_to(site), cmd, args.strip()[:24]))
+                    break
+    return sorted(set(out))
+
+
 SHARE = "assets/share.png"   # the link-preview card, drawn by scripts/share-card.sh
 
 
@@ -360,6 +379,7 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
         problems.append("robots.txt: missing")
     problems += colour_problems(css_path, site)
     problems += picture_problems(site)
+    problems += path_problems(site)
     # overflow:hidden makes a box its own scroller, which freezes every scroll animation inside it.
     # Use overflow:clip; the one-pixel screen-reader text is the only allowed hidden.
     css = css_path.read_text()
