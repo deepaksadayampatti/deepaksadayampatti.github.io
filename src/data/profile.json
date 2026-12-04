@@ -408,37 +408,6 @@
           ]
         },
         {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part, and the team&rsquo;s",
-          "blocks": [
-            {
-              "p": "I led this. I did not build the models myself, and the engineers built the pipeline. It matters to me that this page says so."
-            },
-            {
-              "split": [
-                [
-                  "What I did",
-                  [
-                    "Led the initiative end to end, from design to full deployment.",
-                    "Defined the provider-to-provider referral flows and the provider scoring for field teams.",
-                    "Directed four data engineers and led the model work.",
-                    "Ran sprint planning and the backlog, and worked with the client-facing team."
-                  ]
-                ],
-                [
-                  "What the team did",
-                  [
-                    "Built the claims-data pipeline on Databricks, Airflow and Delta Lake.",
-                    "Built and trained the referral models.",
-                    "Set up the data quality checks, releases and monitoring."
-                  ]
-                ]
-              ]
-            }
-          ]
-        },
-        {
           "id": "result",
           "nav": "The result",
           "title": "The result",
@@ -543,20 +512,6 @@
                   "a year in staff-time savings."
                 ]
               }
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "ul": [
-                "Product Owner of the 10-member team that launched the product.",
-                "Primary liaison between six cross-functional teams: engineering, visualization, business, finance and my own.",
-                "Set the product roadmap."
-              ]
             }
           ]
         },
@@ -683,16 +638,6 @@
           ]
         },
         {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "p": "I lead the platform end to end. I led the collaboration across business and technical teams to gather, curate and standardize their data assets, and I turned what they needed into epics for the work."
-            }
-          ]
-        },
-        {
           "id": "result",
           "nav": "The result",
           "title": "The result",
@@ -794,16 +739,6 @@
                   "a year in efficiency gains, projected."
                 ]
               }
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part",
-          "blocks": [
-            {
-              "p": "I did not architect this. I worked with the external consultants and the executive leadership team to define the plan, helped identify the process, and created the strategy presentations and presented them to leadership."
             }
           ]
         },
@@ -919,33 +854,6 @@
                 "An MCP server with 8 tools, and a plugin of 11 skills for agent work.",
                 "6 scheduled jobs, with a drift check that compares the job list with what is running.",
                 "Intake pipelines: rules read known templates, Claude reads the rest, and every proposal is checked against 100 rules and staged before it is written."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "part",
-          "nav": "My part",
-          "title": "My part, and the agents&rsquo;",
-          "blocks": [
-            {
-              "split": [
-                [
-                  "What I do",
-                  [
-                    "Own the problem, the rules and the architecture.",
-                    "Brief the agents and review their plans.",
-                    "Give each yes before anything merges."
-                  ]
-                ],
-                [
-                  "What the agents do",
-                  [
-                    "Write the code, in Python, Swift and TypeScript.",
-                    "Review each other&rsquo;s work, with cheaper models checking.",
-                    "Run the scheduled jobs."
-                  ]
-                ]
               ]
             }
           ]

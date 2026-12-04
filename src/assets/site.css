@@ -262,7 +262,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .sec-h{margin:88px 0 20px;font-family:var(--display);font-weight:600;font-size:clamp(30px,1.6vw + 22px,42px);line-height:1.12;letter-spacing:-0.022em;scroll-margin-top:84px}
 .para{margin:0 0 18px;font-size:19px;line-height:1.6}
 /* the diagram (the North Star's grammar): numbered steps left to right in a card, a dashed box for a group,
-   my part outlined in Royal, the result as the last box in Button, and a strip for what runs underneath */
+   then each height in turn: the result, the steps, inside each step, and what runs underneath */
 .dia{--r:var(--r-card);--pad:12px;margin:16px 0 32px;background:var(--surface);border-radius:var(--r);padding:var(--pad)}
 .dia-row{display:flex;align-items:stretch;gap:12px 22px;margin:0;padding:0;list-style:none}
 .dia-step{position:relative;flex:1 1 0;min-width:0;background:var(--page);border-radius:calc(var(--r) - var(--pad));
