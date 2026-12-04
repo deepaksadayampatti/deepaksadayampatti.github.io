@@ -1,16 +1,16 @@
-/* Ultramarine: one colour plus neutrals (AGENTS.md). The colour map is the twelve tokens below, light then dark;
+/* Slate and tie indigo: one colour plus neutrals (AGENTS.md). The colour map is the twelve tokens below, light then dark;
    every colour in this file is one of them, white, black, or a see-through version of one of these.
    checks/check_site.py holds the token names and the contrast floors: Text 10:1; Ink, Muted, Royal and white on
    Band or Button 7:1; Rail on Page 3:1; Line and Mid are never text. A new colour needs his yes. */
 
 :root{
-  --royal:#3831C4; --button:#3831C4; --band:#26218C;
-  --ink:#131131; --text:#2E2C4E; --muted:#514F72;
-  --page:#F7F7FA; --surface:#FFFFFF; --tint:#ECEBFC;
-  --mid:#C0BDF4; --rail:#7F78E4; --line:#E0DFEF;
-  --btn:var(--ink); --on-btn:var(--page); --ghost-hover:rgba(56,49,196,0.06);
+  --royal:#4F4285; --button:#4F4285; --band:#352C63;
+  --ink:#2A262F; --text:#33373D; --muted:#4E535A;
+  --page:#F4F5F7; --surface:#FFFFFF; --tint:#F3ECF4;
+  --mid:#CDD1D7; --rail:#7B818A; --line:#E1E4E8;
+  --btn:var(--ink); --on-btn:var(--page); --ghost-hover:rgba(0,0,0,0.04);
   --nav:rgba(255,255,255,0.86);
-  --lift:0 2px 6px rgba(38,33,140,0.06), 0 22px 44px rgba(38,33,140,0.14);
+  --lift:0 2px 6px rgba(0,0,0,0.04), 0 22px 44px rgba(0,0,0,0.10);
   --ease:cubic-bezier(0.2,0.8,0.2,1);
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
@@ -23,13 +23,13 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --royal:#ADA9FF; --button:#3831C4; --band:#26218C;
-    --ink:#F3F2FC; --text:#DAD9F0; --muted:#AAA8CC;
-    --page:#0D0C22; --surface:#15133A; --tint:#1E1B52;
-    --mid:#4C46B8; --rail:#6660D6; --line:#2B2858;
-    --ghost-hover:rgba(173,169,255,0.1);
-    --nav:rgba(13,12,34,0.82);
-    --lift:0 0 0 1px rgba(173,169,255,0.14), 0 22px 44px rgba(0,0,0,0.6);
+    --royal:#BCB3E6; --button:#4F4285; --band:#352C63;
+    --ink:#F4F5F7; --text:#DDE0E5; --muted:#A9AEB6;
+    --page:#16181B; --surface:#1E2125; --tint:#322D38;
+    --mid:#4A4F57; --rail:#727882; --line:#2D3136;
+    --ghost-hover:rgba(255,255,255,0.06);
+    --nav:rgba(22,24,27,0.82);
+    --lift:0 0 0 1px rgba(255,255,255,0.08), 0 22px 44px rgba(0,0,0,0.6);
   }
 }
 @media (max-width: 734px){ :root{ --px:20px; --sec:64px; } }
@@ -63,12 +63,12 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 /* ---- the bar: glass, and on the home page the name arrives as the large title leaves ---- */
 .bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--ink);border-bottom:1px solid var(--line);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+  -webkit-backdrop-filter:saturate(120%) blur(20px);backdrop-filter:saturate(120%) blur(20px)}
 .bar-in{max-width:1080px;margin:0 auto;padding:0 var(--px);min-height:56px;display:flex;align-items:center;gap:26px;box-sizing:border-box}
 .navname{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-0.02em;text-decoration:none;
   flex-grow:1;display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .mark{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;
-  background:var(--button);color:#FFFFFF;font-size:13px;font-weight:700;letter-spacing:0}
+  background:var(--band);color:#FFFFFF;font-size:13px;font-weight:700;letter-spacing:0}
 .places{display:flex;align-items:center;gap:22px}
 .nl{font-size:14px;letter-spacing:-0.01em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
   padding:0 4px;opacity:0.8;transition:opacity 0.2s var(--ease);box-shadow:inset 0 -2px 0 transparent}
@@ -98,10 +98,10 @@ section[id],footer[id]{scroll-margin-top:56px}
   transition:background-color 0.2s var(--ease),transform 0.2s var(--ease)}
 .btn-sm{font-size:15px}
 .btn-tint{background:var(--button);color:#ffffff;border:1px solid transparent}
-.btn-tint:hover{background:var(--band)}
+.btn-tint:hover{box-shadow:inset 0 0 0 100px rgba(0,0,0,0.14)}
 .btn-solid{background:var(--btn);color:var(--on-btn);border:1px solid var(--btn)}
 .btn-solid:hover{background:var(--text)}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--mid)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--rail)}
 .btn-ghost:hover{background:var(--ghost-hover)}
 .btn:active{transform:scale(0.96)}
 .btn:focus-visible{border-radius:999px}
@@ -117,9 +117,9 @@ section[id],footer[id]{scroll-margin-top:56px}
 .back .chev{transform:rotate(180deg)}
 
 /* ---- the hero sits on Band and keeps its colours in light and dark ---- */
-.hero{--ink:#FFFFFF;--text:#ECEBFC;--muted:#C0BDF4;--royal:#FFFFFF;--line:rgba(255,255,255,0.18);--mid:rgba(255,255,255,0.4);
-  --button:#FFFFFF;--btn:#FFFFFF;--on-btn:#26218C;--ghost-hover:rgba(255,255,255,0.1);
-  position:relative;overflow:clip;background:var(--band);color:var(--text)}
+.hero{--ink:#FFFFFF;--text:#F4F5F7;--muted:rgba(255,255,255,0.8);--royal:#FFFFFF;--line:rgba(255,255,255,0.18);--mid:rgba(255,255,255,0.4);
+  --button:#FFFFFF;--btn:#FFFFFF;--on-btn:var(--band);--ghost-hover:rgba(255,255,255,0.1);
+  position:relative;overflow:clip;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.18)),var(--band);color:var(--text)}
 .hero .btn-tint{color:var(--band)}
 .hero a:focus-visible{outline-color:#FFFFFF}
 .hero-in{position:relative;padding-top:128px;padding-bottom:136px}
@@ -158,9 +158,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .pic [fill=none]{fill:none}
 .card-pic{display:block;width:100%;margin:0 0 24px}
 .p-pic{max-width:380px;margin:36px 0 0}
-.tile{width:44px;height:44px;border-radius:11px;background:var(--royal);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;margin-bottom:22px}
-.tile .ico{stroke-width:1.9}
-.card-tag{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--royal)}
+.card-tag{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
 .card-title{margin:10px 0 0;font-family:var(--display);font-size:27px;font-weight:600;line-height:1.16;letter-spacing:-0.022em}
 .card-line{margin-top:12px;font-size:18px;color:var(--muted)}
 .card-result{margin-top:16px;font-size:18px;color:var(--ink);line-height:1.45;font-weight:600;flex-grow:1}
@@ -243,7 +241,6 @@ section[id],footer[id]{scroll-margin-top:56px}
 
 /* ---- a project page ---- */
 .hero-project .hero-in{padding-top:56px;padding-bottom:104px}
-.tile-lg{width:52px;height:52px;border-radius:13px;background:#FFFFFF;color:var(--band);margin:36px 0 0;display:flex}
 .kicker{margin:22px 0 14px;font-size:15px;font-weight:600;color:var(--muted)}
 .p-title{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(34px,4.6vw + 12px,64px);line-height:1.04;letter-spacing:-0.034em}
 .lede{margin:26px 0 0;font-family:var(--display);font-size:24px;line-height:1.38;letter-spacing:-0.015em;color:var(--text)}
@@ -273,7 +270,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .stats.impact b{font-size:clamp(40px,1vw + 34px,52px)}
 .stats{display:flex;flex-wrap:wrap;gap:20px 56px;margin:8px 0 28px}
 .stats > p{flex:1 1 240px;margin:0}
-.stats b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(48px,1.2vw + 40px,60px);color:var(--royal);line-height:1;letter-spacing:-0.03em}
+.stats b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(48px,1.2vw + 40px,60px);color:var(--ink);line-height:1;letter-spacing:-0.03em}
 .stats span{display:block;margin-top:12px;color:var(--muted)}
 .note{margin:0;padding:20px 24px;background:var(--surface);border-radius:18px;font-size:18px;line-height:1.55;color:var(--text)}
 .note strong{color:var(--ink)}
@@ -286,7 +283,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:600;font-size:clamp(21px,4.4vw + 4px,48px);
   line-height:1.15;letter-spacing:-0.028em;text-decoration:none;overflow-wrap:anywhere;transition:color 0.2s var(--ease)}
-.mail:hover{color:var(--royal)}
+.mail:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--royal);text-underline-offset:6px}
 .contact .btns{margin-top:28px}
 .fine{margin:72px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 
@@ -320,21 +317,20 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .what{flex-basis:300px}
   .what h3{font-size:20px}
   .bul.sub li:nth-child(n+2){display:none}   /* the phone shows each role's first line, as v3 does */
+  .glance > div:nth-child(-n+2){display:none}   /* Now and Before are the timeline's first lines */
+  .glance > div:nth-child(3){border-top:0}
+  .skill-card:nth-child(n+7){display:none}   /* the phone shows the first six skill groups */
   .cell{--inset:20px}
   #experience .pair{gap:36px;padding-top:36px}
   .pair{gap:56px}
   .pair > div{flex-basis:300px}
   .hero-project .hero-in{padding-top:24px;padding-bottom:64px}
-  .tile-lg{margin-top:24px}
   .lede{font-size:20px}
   .summary{margin-top:40px;padding:6px 22px}
   .summary dt{flex-basis:100%}
   .summary > div{padding:14px 0}
   .sec-h{margin-top:64px}
   .para{font-size:18px}
-  .flow{flex-direction:column;gap:28px}
-  .flow-box{flex-basis:auto}
-  .flow-box + .flow-box::before{left:50%;top:-18px;transform:translateX(-50%) rotate(135deg)}
   .more{margin-top:56px;padding-top:64px}
   .contact{padding-bottom:56px}
   .fine{margin-top:48px}
@@ -345,14 +341,13 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 
 /* ---- print: a project page on paper, black on white, nothing to tap ---- */
 @media print{
-  :root,.hero{--page:#FFFFFF;--surface:#FFFFFF;--tint:#FFFFFF;--ink:#000000;--text:#000000;--muted:#2E2C4E;--line:#E0DFEF;--royal:#000000}
+  :root,.hero{--page:#FFFFFF;--surface:#FFFFFF;--tint:#FFFFFF;--ink:#000000;--text:#000000;--muted:#4E535A;--line:#E1E4E8;--royal:#000000}
   @page{margin:16mm}
   body{font-size:11pt;background:#ffffff;color:#000000}
   .bar,.skip,.btns,.back,.toc,.more,.go,.role-links,.contact .btns{display:none !important}
   .hero{background:#ffffff;color:#000000}
   .hero-in,.hero-project .hero-in{padding:0 0 12pt}
   .lit{background:#ffffff;box-shadow:none;border:1px solid var(--line)}
-  .tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .wrap,.col{max-width:none;padding-left:0;padding-right:0}
   .sec-h{margin-top:20pt;font-size:18pt;break-after:avoid}
   .p-title,.name{font-size:28pt}
@@ -414,4 +409,17 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
     transition:box-shadow 0.2s ease,background-color 0.2s ease}
   .chev,.lk:hover .chev,.card:hover .chev{transform:none;transition:none}
   .back .chev{transform:rotate(180deg)}
+}
+
+/* ---- indigo leads: the band, the labels, titles and links; headings stay ink ---- */
+.what h3,.card-title,.stats b,.mail{color:var(--royal)}
+.mark{background:var(--button)}
+.row-tile{background:var(--button);color:#FFFFFF}
+@media (prefers-color-scheme: dark){ .row-tile{background:var(--tint);color:var(--ink)} }
+
+/* the flow turns to a column before its five boxes get cramped */
+@media (max-width:900px){
+  .flow{flex-direction:column;gap:28px}
+  .flow-box{flex-basis:auto}
+  .flow-box + .flow-box::before{left:50%;top:-18px;transform:translateX(-50%) rotate(135deg)}
 }

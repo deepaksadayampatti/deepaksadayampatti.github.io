@@ -85,13 +85,13 @@ with tempfile.TemporaryDirectory() as t:
     expect("a picture over 12 KB goes red", code == 1 and "over 12 KB" in err)
     code, err = plant_in_css(tmp, ".skip{", ".x{color:#" + "d4a017}\n.skip{")
     expect("an off-map colour in the stylesheet goes red", code == 1 and "not on the colour map" in err)
-    code, err = plant_in_css(tmp, "--royal:#3831C4;", "--royal:#3831C4; --gold:#" + "d4a017;")
+    code, err = plant_in_css(tmp, "--royal:#4F4285;", "--royal:#4F4285; --gold:#" + "d4a017;")
     expect("a new colour token goes red", code == 1 and "new colour token" in err)
-    code, err = plant_in_css(tmp, "--muted:#514F72;", "--muted:#" + "6E6C8C;")   # about 5:1 on Page
+    code, err = plant_in_css(tmp, "--muted:#4E535A;", "--muted:#" + "70757D;")   # about 5:1 on Page
     expect("Muted on Page at 5:1 goes red", code == 1 and "contrast: muted on page in light" in err)
-    code, err = plant_in_css(tmp, "--muted:#AAA8CC;", "--muted:#" + "7C7A9E;")
+    code, err = plant_in_css(tmp, "--muted:#A9AEB6;", "--muted:#" + "6E737B;")
     expect("Muted under its floor in dark goes red", code == 1 and "in dark" in err)
-    code, err = plant_in_css(tmp, "--muted:#C0BDF4;", "--muted:#" + "7F78E4;")
+    code, err = plant_in_css(tmp, "--muted:rgba(255,255,255,0.8);", "--muted:rgba(255,255,255,0." + "4);")
     expect("Muted under its floor on the Band hero goes red", code == 1 and "on Band in the hero" in err)
     code, err = plant_in_css(tmp, "list-style:none;overflow:clip}", "list-style:none;overflow:" + "hidden}")
     expect("overflow:hidden on a box goes red (it freezes scroll motion)", code == 1 and "motion:" in err)

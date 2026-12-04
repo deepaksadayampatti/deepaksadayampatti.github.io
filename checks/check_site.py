@@ -190,6 +190,10 @@ def colour_problems(css_path, site):
                 problems.append("site.css: contrast: %s on %s in %s is %.1f:1, under %d:1" % (f, g, mode, ratio(fc, gc), floor))
     for f in ("ink", "text", "muted", "royal"):
         fc = hero.get(f)
+        if fc and fc.startswith("rgba"):   # see-through white or black, flattened onto Band
+            *c, a = [float(n) for n in re.findall(r"[\d.]+", fc)[:4]]
+            b = rgb(hex6(light["band"]))
+            fc = "#" + "".join("%02X" % round(a * x + (1 - a) * y) for x, y in zip(c, b))
         if fc and fc.startswith("#") and ratio(fc, light["band"]) < (10 if f == "text" else 7):
             problems.append("site.css: contrast: %s on Band in the hero is %.1f:1, under %d:1"
                             % (f, ratio(fc, light["band"]), 10 if f == "text" else 7))
