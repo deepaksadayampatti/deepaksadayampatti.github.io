@@ -27,7 +27,7 @@
       "line": "I lead the data governance platform end to end, and I build the pipelines and dashboards myself.",
       "bullets": [
         "Built a Purview data governance platform cataloging the department&rsquo;s enterprise databases, with business and technical teams across the department: $2.5M in annual staff-time savings.",
-        "Built 4+ Informatica pipelines from Oracle sources through the data lake and warehouse to cubes and Power BI.",
+        "Built Informatica pipelines from source systems through the data lake and warehouse to Power BI reports.",
         "Enhanced 15+ enterprise tax dashboards, writing the SQL for new metrics."
       ],
       "projects": [
