@@ -323,6 +323,17 @@ section[id],footer[id]{scroll-margin-top:56px}
 .dia-end{background:var(--button);justify-content:center}
 .dia-end b.num{font-family:var(--display);font-size:34px;line-height:1.05;letter-spacing:-0.02em;color:#ffffff}
 .dia-step.dia-end > span{font-size:15px;line-height:1.45;color:#ffffff}
+/* Side by side, the steps share rows: every number, title and line of text starts at one height across the row,
+   however many lines a title takes. The result's figure sits in the number and title rows, so its line lines up too. */
+@media (min-width:900.02px){@supports (grid-template-rows:subgrid){
+  .dia-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(4,auto);row-gap:6px}
+  .dia-step{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:inherit;align-content:start}
+  .dia-step > .dia-n{grid-row:1}
+  .dia-step > b{grid-row:2}
+  .dia-step > span:not(.dia-n){grid-row:3}
+  .dia-step > .dia-group{grid-row:4}
+  .dia-step.dia-end > b.num{grid-row:1 / 3;align-self:end}
+}}
 .dia-base{position:relative;margin:12px 0 0;padding:14px 16px;border:1.5px dashed var(--rail);border-radius:calc(var(--r) - var(--pad));
   font-size:15px;line-height:1.5;color:var(--muted)}
 .dia-base.dia-key{border:0}
