@@ -164,6 +164,8 @@ section[id],footer[id]{scroll-margin-top:56px}
 .pt{fill:var(--tint)}.pa{fill:var(--pic-a);stroke:var(--pic-a)}.pm{fill:var(--pic-m);stroke:var(--pic-m)}
 .pr{fill:var(--rail);stroke:var(--rail)}.ps{fill:var(--surface);stroke:var(--surface)}.pl{fill:var(--pic-l);stroke:var(--pic-l)}
 .pic [fill=none]{fill:none}
+/* in Selected work the picture panel takes the page grey, so the indigo marks are the only colour in it */
+#work .pt{fill:var(--page)}
 .card-pic{display:block;width:100%;margin:0 0 24px}
 .p-pic{max-width:380px;margin:36px 0 0}
 .card-tag{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
