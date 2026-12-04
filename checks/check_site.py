@@ -12,8 +12,13 @@
     words    every word a visitor can read (text, alt, aria-label, title, description) is on
              checks/allowed-words.txt. An allow-list, not a block-list: a new word fails until a person adds it.
     budgets  every page's HTML plus the stylesheet stays under 50 KB
+    never    no page says he is job hunting: the phrases in NEVER stay off every page
+    colours  one colour plus neutrals: the twelve map tokens in src/assets/site.css are the only colours, with
+             white, black and see-through versions of these; any other colour in the stylesheet, a page or a
+             picture goes red, and so does a new token (a new colour needs his yes)
+    contrast the map's pairs meet their floors in light, dark and the Band hero (FLOORS below)
 
-    python3 checks/check_site.py [--site DIR] [--show-words]
+    python3 checks/check_site.py [--site DIR] [--css FILE] [--show-words]
 Hits name the page and the kind. Unknown words are counted, not printed, unless --show-words is given
 (on the Mac only: CI logs never show them).
 """
@@ -32,6 +37,10 @@ READ_ATTRS = ("alt", "aria-label", "title")
 _PROFILE = json.loads((ROOT / "src" / "data" / "profile.json").read_text())
 _CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
 # His own links, from the one data file: his email and LinkedIn, and any writing he links to.
+# Phrases a profile never uses. Never add target roles here: this repo is public.
+NEVER = ("looking", "open to", "next role", "seeking", "available for")
+TOKENS = ("royal", "button", "band", "ink", "text", "muted", "page", "surface", "tint", "mid", "rail", "line")
+COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)")
 OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"]} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
 
 
@@ -115,7 +124,79 @@ def words_of(texts):
     return out
 
 
-def check(site, show_words=False):
+def hex6(c):
+    c = c.lstrip("#").upper()
+    return "#" + ("".join(ch * 2 for ch in c) if len(c) == 3 else c[:6])
+
+
+def rgb(c):
+    c = hex6(c)
+    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def ratio(a, b):
+    def lum(c):
+        v = [x / 255 for x in rgb(c)]
+        v = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def scopes(css):
+    """The token values per scope: light :root, dark :root, and the Band hero (which overrides some)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    def props(block):
+        return {k: v.strip() for k, v in re.findall(r"--([\w-]+)\s*:\s*([^;}]+)", block)}
+    light = props(re.search(r"^:root\s*\{([^}]*)\}", css, re.M).group(1))
+    dm = re.search(r"prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}", css)
+    dark = dict(light, **props(dm.group(1))) if dm else dict(light)
+    hm = re.search(r"^\.hero\s*\{([^}]*)\}", css, re.M)
+    return light, dark, (props(hm.group(1)) if hm else {})
+
+
+# Floors: (fore, ground, floor). Text 10:1; Ink, Muted and Royal 7:1; white on Band and Button 7:1; Rail on Page 3:1.
+FLOORS = [(f, g, 10 if f == "text" else 7) for f in ("ink", "text", "muted", "royal") for g in ("page", "surface")] \
+    + [("#FFFFFF", "band", 7), ("#FFFFFF", "button", 7), ("rail", "page", 3)]
+
+
+def colour_problems(css_path, site):
+    problems = []
+    css = css_path.read_text()
+    light, dark, hero = scopes(css)
+    for k in sorted({k for s in (light, dark) for k, v in s.items() if v.startswith("#") and k not in TOKENS}):
+        problems.append("site.css: colours: --%s is a new colour token; a new colour needs his yes" % k)
+    allowed = {hex6(v) for s in (light, dark) for k, v in s.items() if k in TOKENS and v.startswith("#")}
+    allowed |= {"#FFFFFF", "#000000"}
+    allowed_rgb = {rgb(c) for c in allowed}
+    files = [(css_path.name, css)] + [(str(f.relative_to(site)), f.read_text())
+                                     for f in sorted(site.rglob("*")) if f.suffix in (".html", ".svg")]
+    for name, text in files:
+        bad = set()
+        for c in COLOUR.findall(text):
+            if c.startswith("#"):
+                if hex6(c) not in allowed:
+                    bad.add(c)
+            else:
+                nums = re.findall(r"[\d.]+", c)
+                if len(nums) < 3 or tuple(int(float(n)) for n in nums[:3]) not in allowed_rgb:
+                    bad.add(c)
+        if bad:
+            problems.append("%s: colours: %s not on the colour map" % (name, ", ".join(sorted(bad))))
+    for mode, scope in (("light", light), ("dark", dark)):
+        for f, g, floor in FLOORS:
+            fc, gc = scope.get(f, f), scope.get(g, g)
+            if fc.startswith("#") and gc.startswith("#") and ratio(fc, gc) < floor:
+                problems.append("site.css: contrast: %s on %s in %s is %.1f:1, under %d:1" % (f, g, mode, ratio(fc, gc), floor))
+    for f in ("ink", "text", "muted", "royal"):
+        fc = hero.get(f)
+        if fc and fc.startswith("#") and ratio(fc, light["band"]) < (10 if f == "text" else 7):
+            problems.append("site.css: contrast: %s on Band in the hero is %.1f:1, under %d:1"
+                            % (f, ratio(fc, light["band"]), 10 if f == "text" else 7))
+    return problems
+
+
+def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css"):
     problems = []
     pages = sorted(site.rglob("*.html"))
     if not pages:
@@ -185,6 +266,11 @@ def check(site, show_words=False):
                 here.append(name + ": html: no canonical address on " + SITE_URL)
             elif pg.meta["_canonical"] not in sitemap:
                 here.append(name + ": html: not listed in sitemap.xml")
+        said = " ".join(re.findall(r"[a-z]+", " ".join(pg.words).lower().replace("’", "'")))
+        for phrase in NEVER:
+            if re.search(r"\b%s\b" % phrase, said):
+                here.append(name + ": never: a phrase a profile never uses")
+                break
         unknown = sorted(words_of(pg.words) - allowed)
         if unknown:
             here.append(name + ": words: %d not on checks/allowed-words.txt" % len(unknown)
@@ -200,16 +286,18 @@ def check(site, show_words=False):
     print("budgets: heaviest page with the stylesheet %.1f KB of %d KB" % (heaviest / 1024, BUDGET // 1024))
     if not (site / "robots.txt").exists():
         problems.append("robots.txt: missing")
+    problems += colour_problems(css_path, site)
     return problems
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     site = Path(args[args.index("--site") + 1]) if "--site" in args else ROOT / "site"
-    found = check(site, "--show-words" in args)
+    css = Path(args[args.index("--css") + 1]) if "--css" in args else ROOT / "src" / "assets" / "site.css"
+    found = check(site, "--show-words" in args, css)
     if found:
         print("check_site: %d problem(s)" % len(found), file=sys.stderr)
         for f in found:
             print("  " + f, file=sys.stderr)
         sys.exit(1)
-    print("site checks clean: html, links, words, budgets (%d pages)" % len(list(site.rglob("*.html"))))
+    print("site checks clean: html, links, words, budgets, never, colours, contrast (%d pages)" % len(list(site.rglob("*.html"))))

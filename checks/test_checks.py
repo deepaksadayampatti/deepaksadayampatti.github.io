@@ -20,9 +20,9 @@ def expect(name, ok):
     print(("  ok   " if ok else "  FAIL ") + name)
 
 
-def site_check(site):
-    r = subprocess.run([sys.executable, str(ROOT / "checks" / "check_site.py"), "--site", str(site)],
-                       capture_output=True, text=True)
+def site_check(site, css=None):
+    r = subprocess.run([sys.executable, str(ROOT / "checks" / "check_site.py"), "--site", str(site)]
+                       + (["--css", str(css)] if css else []), capture_output=True, text=True)
     return r.returncode, r.stderr
 
 
@@ -34,6 +34,14 @@ def plant_in_site(tmp, text):
     page = site / "index.html"
     page.write_text(page.read_text().replace("</main>", text + "\n</main>", 1))
     return site_check(site)
+
+
+def plant_in_css(tmp, old, new):
+    css = tmp / "site.css"
+    text = (ROOT / "src" / "assets" / "site.css").read_text()
+    assert old in text, old
+    css.write_text(text.replace(old, new, 1))
+    return site_check(ROOT / "site", css)
 
 
 def scan(repo, env_extra):
@@ -62,6 +70,25 @@ with tempfile.TemporaryDirectory() as t:
     expect("an unclosed tag goes red", code == 1 and "does not close" in err)
     code, err = plant_in_site(tmp, '<p><img src="assets/site.css" alt="Sample"></p>')
     expect("an image without width, height and loading goes red", code == 1 and "needs width, height and loading" in err)
+    # One colour plus neutrals: red, green, gold and an off-map purple each go red, in a page or the stylesheet.
+    for c in ("#" + "ff0000", "#" + "34c759", "#" + "d4a017", "#" + "5856d6"):
+        code, err = plant_in_site(tmp, '<p style="color:%s">Sample</p>' % c)
+        expect("an off-map colour %s in a page goes red" % c, code == 1 and "not on the colour map" in err)
+    code, err = plant_in_site(tmp, '<p style="color:rgba(255,0,0,0.5)">Sample</p>')
+    expect("a see-through off-map colour goes red", code == 1 and "not on the colour map" in err)
+    code, err = plant_in_css(tmp, ".skip{", ".x{color:#" + "d4a017}\n.skip{")
+    expect("an off-map colour in the stylesheet goes red", code == 1 and "not on the colour map" in err)
+    code, err = plant_in_css(tmp, "--royal:#3831C4;", "--royal:#3831C4; --gold:#" + "d4a017;")
+    expect("a new colour token goes red", code == 1 and "new colour token" in err)
+    code, err = plant_in_css(tmp, "--muted:#514F72;", "--muted:#" + "6E6C8C;")   # about 5:1 on Page
+    expect("Muted on Page at 5:1 goes red", code == 1 and "contrast: muted on page in light" in err)
+    code, err = plant_in_css(tmp, "--muted:#AAA8CC;", "--muted:#" + "7C7A9E;")
+    expect("Muted under its floor in dark goes red", code == 1 and "in dark" in err)
+    code, err = plant_in_css(tmp, "--muted:#C0BDF4;", "--muted:#" + "7F78E4;")
+    expect("Muted under its floor on the Band hero goes red", code == 1 and "on Band in the hero" in err)
+    # A profile, not a job search.
+    code, err = plant_in_site(tmp, "<p>Sample is %s new work</p>" % ("open" + " to"))
+    expect("a phrase a profile never uses goes red", code == 1 and "never:" in err)
     site = tmp / "site"
     (site / "sitemap.xml").write_text("<urlset></urlset>")
     code, err = site_check(site)

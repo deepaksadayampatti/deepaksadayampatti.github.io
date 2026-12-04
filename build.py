@@ -165,7 +165,7 @@ def project_page(p):
     more = "".join(card(BY_SLUG[s], "{{root}}", 3) for s in p["next"])
     body = (
         '{{> head}}\n{{> nav}}\n<main id="main">\n<article>\n'
-        '<div class="hero hero-project"><div class="beam beam-project" aria-hidden="true"></div>'
+        '<div class="hero hero-project">'
         '<header class="col hero-in">'
         '<a class="back" href="{{root}}#work">%s All work</a>'
         '<span class="tile tile-lg k-%s">%s</span>'
