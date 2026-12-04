@@ -323,9 +323,9 @@ def check(site, show_words=False, css_path=ROOT / "src" / "assets" / "site.css")
             elif pg.meta["_canonical"] not in sitemap:
                 here.append(name + ": html: not listed in sitemap.xml")
             here += [name + ": share: " + x for x in share_problems(pg.meta, site)]
-            # Every project shows how it works as a diagram that ends in its result (README, "diagram").
-            if name.startswith("work/") and not re.search(r'<figure class="dia">.*?class="dia-step dia-end"', p.read_text(), re.S):
-                here.append(name + ": diagram: a project page with no diagram ending in its result")
+            # Every project descends from its result, as a figure that opens on it (README, "diagram").
+            if name.startswith("work/") and not re.search(r'<figure class="dia alt">.*?class="alt-end"', p.read_text(), re.S):
+                here.append(name + ": diagram: a project page with no descent from its result")
         said = " ".join(re.findall(r"[a-z]+", " ".join(pg.words).lower().replace("’", "'")))
         for phrase in NEVER:
             if re.search(r"\b%s\b" % phrase, said):

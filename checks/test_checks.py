@@ -159,11 +159,11 @@ with tempfile.TemporaryDirectory() as t:
     code, err = site_check(site)
     expect("a share card that is not a PNG goes red", code == 1 and "not a PNG" in err)
 
-    # Every project page shows its diagram.
+    # Every project page descends from its result.
     shutil.rmtree(site)
     shutil.copytree(ROOT / "site", site)
     page = site / "work" / "dictation" / "index.html"
-    page.write_text(page.read_text().replace('<figure class="dia">', '<figure>', 1))
+    page.write_text(page.read_text().replace('<figure class="dia alt">', '<figure>', 1))
     code, err = site_check(site)
     expect("a project page with no diagram goes red", code == 1 and "diagram:" in err)
 
