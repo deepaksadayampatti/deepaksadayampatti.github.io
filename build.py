@@ -141,7 +141,7 @@ SKILL_ICON = {
     "XGBoost": "forest", "Matplotlib": "scatter", "Linear and Logistic Regression": "fit", "Random Forest": "forest",
     "Decision Trees": "tree", "K-Means": "groups",
     "Linear and Integer Programming": "region", "Supply Chain Optimization": "truck", "Monte Carlo": "dice",
-    "Agents": "bot", "MCP servers": "plug", "Evaluation harnesses": "clip", "Generative AI": "spark",
+    "Agents": "bot", "MCP Servers": "plug", "Evaluation Harnesses": "clip", "Generative AI": "spark",
     "Large Language Models": "chat", "RAG": "search", "Agentic Workflows": "flow", "Core ML": "chip",
     "Product Roadmap": "map", "Business Requirements": "doc", "User Stories and Epics": "cards", "Agile Scrum": "loop",
     "UAT": "usercheck",

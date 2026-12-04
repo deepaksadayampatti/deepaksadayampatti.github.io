@@ -78,8 +78,8 @@
 
     "Claude Code": {"what": "Anthropic's coding agent", "where": "Life OS, personal project", "how": "Built a 14-part system with coding agents behind one merge gate."},
     "Agents": {"what": "AI that carries out tasks", "where": "Life OS, personal project", "how": "Run agents through a five-step playbook, from start to close."},
-    "MCP servers": {"what": "Give agents tools", "where": "Life OS, personal project", "how": "Built an MCP server exposing 8 tools for agent work."},
-    "Evaluation harnesses": {"what": "Tests that score AI output", "where": "Dictation app, personal project", "how": "Built a clean-up scorer over 182 test sentences."},
+    "MCP Servers": {"what": "Give agents tools", "where": "Life OS, personal project", "how": "Built an MCP server exposing 8 tools for agent work."},
+    "Evaluation Harnesses": {"what": "Tests that score AI output", "where": "Dictation app, personal project", "how": "Built a clean-up scorer over 182 test sentences."},
     "Claude (Opus, Sonnet, Haiku)": {"what": "Anthropic's AI models", "where": "Life OS, personal project", "how": "Use Opus, Sonnet and Haiku as coding agents on one repository."},
     "Generative AI": {"what": "AI that writes and reads", "where": "Document intake, personal project", "how": "Let Claude read unknown documents, checking every proposal against 100+ rules."},
     "Large Language Models": {"what": "Models that read and write text", "where": "Document intake, personal project", "how": "Masked personal details before Claude reads a document."},
