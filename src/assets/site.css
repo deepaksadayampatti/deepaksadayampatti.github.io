@@ -281,8 +281,14 @@ section[id],footer[id]{scroll-margin-top:56px}
 .tip-in b{font-weight:600}
 .tip-where{color:var(--muted)}
 .tip-in a{margin-top:2px;font-weight:600;color:var(--royal)}
-.chips li.has-note:hover .tip,.chips li.has-note:focus-within .tip{display:block}
-.chips li.has-note.shut .tip{display:none}
+.chips li.has-note:hover .tip,.chips li.has-note:focus-within .tip,.award.has-note:hover .tip,.award.has-note:focus-within .tip{display:block}
+.chips li.has-note.shut .tip,.award.has-note.shut .tip{display:none}
+/* An award's proof: a crop of the certificate, above its tile. */
+.award.has-note{position:relative;cursor:default}
+.award.has-note:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.award .tip-proof{width:360px;max-width:calc(100vw - 32px)}
+.tip-proof .tip-in{gap:8px;padding:8px}
+.tip-proof img{display:block;width:100%;height:auto;border-radius:6px}
 @media (max-width:600px){.tip{left:0;width:calc(100vw - 32px);max-width:none;transform:none}}
 
 /* Brand logos, each in its own colour: the one exception to one colour, skills only (his yes, Dec 4).

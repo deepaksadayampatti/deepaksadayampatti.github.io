@@ -256,10 +256,28 @@ def rows_part(key, tile=None):
     return '<ul class="cell rows%s">%s</ul>' % (" rows-icon" if tile else "", "".join(rows))
 
 
+def webp_size(name):
+    """Width and height of an award crop, read from its WebP header (VP8 or VP8L)."""
+    d = (SRC / "assets" / "awards" / (name + ".webp")).read_bytes()
+    if d[12:16] == b"VP8 ":
+        return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
+    if d[12:16] == b"VP8L":
+        v = int.from_bytes(d[21:25], "little")
+        return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    sys.exit("build: awards/%s.webp is not a plain WebP" % name)
+
+
 def awards_part():
-    """Recognition as tiles: an award icon, the award, and who gave it and when. Short, so the section reads at a glance."""
-    tiles = "".join('<li class="award">%s<b>%s</b><span>%s</span></li>' % (icon("award", 22), a, m) for a, m in PROFILE["recognition"])
-    return '<ul class="awards">%s</ul>' % tiles
+    """Recognition as tiles: an award icon, the award, and who gave it and when. Short, so the section reads at a glance.
+    A tile with proof opens a crop of the award on hover, tap or focus: the message only, never a signer, a signature or an old name."""
+    tiles = []
+    for a, m, *proof in PROFILE["recognition"]:
+        pics = "".join('<img src="{{root}}assets/awards/%s.webp" width="%d" height="%d" alt="%s, %s" loading="lazy">' % ((f,) + webp_size(f) + (a, m))
+                       for f in (proof[0] if proof else []))
+        tip = '<span class="tip tip-proof"><span class="tip-in">%s</span></span>' % pics if pics else ""
+        tiles.append('<li class="award%s"%s>%s<b>%s</b><span>%s</span>%s</li>'
+                     % (" has-note" if pics else "", ' tabindex="0"' if pics else "", icon("award", 22), a, m, tip))
+    return '<ul class="awards">%s</ul>' % "".join(tiles)
 
 
 def contrast(a, b):

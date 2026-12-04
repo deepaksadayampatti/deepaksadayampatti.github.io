@@ -104,19 +104,23 @@
   "recognition": [
     [
       "Certificate of Recognition",
-      "Virginia Tax · 2026"
+      "Virginia Tax · 2026",
+      ["vt-cert"]
     ],
     [
       "Coworker Kudos",
-      "Virginia Tax · 2026"
+      "Virginia Tax · 2026",
+      ["vt-kudos"]
     ],
     [
       "3rd place, Data Governance Maturity Contest",
-      "Virginia, large agencies · 2025"
+      "Virginia, large agencies · 2025",
+      ["odga"]
     ],
     [
       "Value Award",
-      "TheMathCompany · 2021 and 2022"
+      "TheMathCompany · 2021 and 2022",
+      ["value21", "value22"]
     ],
     [
       "Appreciation Award",
@@ -124,7 +128,8 @@
     ],
     [
       "Epitome of Excellence",
-      "TheMathCompany · 2021"
+      "TheMathCompany · 2021",
+      ["epitome"]
     ]
   ],
   "writing": [
