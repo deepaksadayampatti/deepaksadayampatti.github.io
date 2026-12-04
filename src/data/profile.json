@@ -163,7 +163,7 @@
         "ETL",
         "Data Modeling",
         "Data Warehousing",
-        "OLAP Cubes",
+        "OLAP (Online Analytical Processing) Cubes",
         "NoSQL",
         "Unstructured Data"
       ]
@@ -232,7 +232,7 @@
       [
         "Population Health",
         "Health Equity",
-        "SDOH"
+        "Social Determinants of Health (SDOH)"
       ]
     ],
     [
@@ -269,7 +269,7 @@
         "Evaluation harnesses",
         "Claude (Opus, Sonnet, Haiku)",
         "Generative AI",
-        "LLMs",
+        "Large Language Models",
         "RAG",
         "Agentic Workflows",
         "Core ML"

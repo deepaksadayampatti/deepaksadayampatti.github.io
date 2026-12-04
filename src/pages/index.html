@@ -8,11 +8,10 @@
 <div class="hero-row">
 <div class="hero-words">
 <div class="who">
-<img class="photo" src="{{root}}assets/photo.webp" width="480" height="480" alt="Deepak Sadayampatti" loading="eager">
+<img class="photo" src="{{root}}assets/photo.webp" width="480" height="480" alt="" loading="eager">
 <h1 class="name">Deepak Sadayampatti</h1>
 </div>
-<p class="value"><b>Senior Data Analyst.</b> I turn business needs into <b>data products people use</b>: I do the analysis, lead the team and own the launch. Now with AI agents too.</p>
-<p class="brief">I have worked across government, pharma and life sciences, retail and ad tech. I have <b>led project teams of 3 to 10</b>, and I still <b>build the pipelines and dashboards myself</b>. Independently, I design and run <b>a system of AI agents</b>.</p>
+<p class="value"><b>Senior Data Analyst.</b> I turn business needs into <b>data products people use</b>.</p>
 {{> pills}}
 </div>
 <dl class="lit glance" aria-label="At a glance">
@@ -27,8 +26,8 @@
 
 <section id="experience" class="band" aria-labelledby="experience-h">
 <div class="wrap sec">
-<p class="eyebrow">Experience</p>
 <h2 class="h2" id="experience-h">Where I have worked.</h2>
+<p class="lede">I have worked across government, pharma and life sciences, retail and ad tech. I have <b>led project teams of 3 to 10</b>, and I still <b>build the pipelines and dashboards myself</b>. Independently, I design and run <b>a system of AI agents</b>.</p>
 {{> roles}}
 <div class="pair">
 <div>
@@ -45,7 +44,6 @@
 
 <section id="work" aria-labelledby="work-h">
 <div class="wrap sec sec-top">
-<p class="eyebrow">Work</p>
 <h2 class="h2" id="work-h">{{count}} projects. Each opens to the full story.</h2>
 <h3 class="group-h">At work</h3>
 {{> work-cards}}
@@ -56,7 +54,6 @@
 
 <section id="skills" class="band" aria-labelledby="skills-h">
 <div class="wrap sec sec-top">
-<p class="eyebrow">Skills</p>
 <h2 class="h2" id="skills-h">What I work with.</h2>
 {{> skills}}
 </div>
@@ -64,11 +61,21 @@
 
 <section id="writing" aria-labelledby="writing-h">
 <div class="wrap sec sec-top">
-<p class="eyebrow">Writing</p>
 <h2 class="h2" id="writing-h">Sport, statistics and decisions.</h2>
 {{> writing}}
 </div>
 </section>
 
 </main>
+<script>
+/* Where the scroll-driven underline is not supported, mark the place on screen in the bar. */
+if (!CSS.supports("animation-timeline", "view()") && "IntersectionObserver" in window) {
+  const links = document.querySelectorAll(".bar .nl");
+  const io = new IntersectionObserver(seen => seen.forEach(s => {
+    if (s.isIntersecting) links.forEach(a => a.hash === "#" + s.target.id
+      ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  }), {rootMargin: "-40% 0px -59% 0px"});
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+}
+</script>
 {{> footer}}
