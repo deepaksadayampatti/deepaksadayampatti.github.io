@@ -1029,7 +1029,7 @@
       ],
       "next": [
         "life-os",
-        "supply-chain"
+        "document-intake"
       ]
     },
     {
@@ -1107,37 +1107,37 @@
         }
       ],
       "next": [
-        "supply-chain",
+        "document-intake",
         "life-os"
       ]
     },
     {
-      "slug": "supply-chain",
+      "slug": "document-intake",
       "group": "side",
-      "kind": "opt",
-      "icon": "truck",
-      "tag": "Independent · Optimization",
-      "title": "Supply chain network optimization",
-      "line": "A transportation LP and a mixed-integer model for 77,988 cars from 12 plants to 160 dealerships.",
-      "result": "Manufacturing and tariffs drive 99.9% of the $1.09B yearly cost.",
-      "kicker": "Independent · Optimization · Master&rsquo;s coursework",
-      "lede": "A car maker ships 77,988 cars a year from 12 plants to 160 dealerships. <b>I modelled the network to find the cheapest plan, and whether new rail centers pay back.</b>",
+      "kind": "ai",
+      "icon": "doc",
+      "tag": "Independent · AI agents",
+      "title": "Document intake: rules first, Claude second, a person for the doubt",
+      "line": "Rules read what they know. Claude reads the rest. A person settles the doubt.",
+      "result": "Known documents become records with no AI call.",
+      "kicker": "Independent · AI agents",
+      "lede": "Paperwork arrives by post, email and download. <b>An AI reads it, but rules decide what gets written.</b>",
       "summary": [
         [
-          "Context",
-          "Coursework during my master&rsquo;s degree."
-        ],
-        [
-          "Scope",
-          "9 models, 12 plants in the US, Canada and Mexico, 160 dealerships, 50 candidate rail transfer centers."
+          "My role",
+          "All of it: the design, the rules and the checks. Claude coding agents write the code, and I give each yes."
         ],
         [
           "Method",
-          "A transportation LP, then a mixed-integer model of which rail centers to build."
+          "Rules for known layouts, Claude for the rest, and a gate of rules on every proposal."
         ],
         [
-          "Result",
-          "An optimal plan at <strong>$1.09B</strong> a year."
+          "Checks",
+          "<strong>100+</strong> rules on every proposal, run every 15 minutes."
+        ],
+        [
+          "Stack",
+          "Python, Claude, Notion, on-device text reading."
         ]
       ],
       "sections": [
@@ -1147,7 +1147,7 @@
           "title": "The problem",
           "blocks": [
             {
-              "p": "Which plant should build each car, how should it travel, and is any of the 50 candidate rail transfer centers worth building?"
+              "p": "Keeping one clean record of each document took hours of copying, and mistakes were easy. I did not want an AI quietly guessing."
             }
           ]
         },
@@ -1159,27 +1159,27 @@
             {
               "flow": [
                 [
-                  "Course data",
-                  "Plants, models, dealers and costs, in CSV."
+                  "Doors",
+                  "Documents come in by folder or email."
                 ],
                 [
-                  "SQLite",
-                  "One database the models read."
+                  "Rules",
+                  "A known layout is read by rules, with no AI at all."
                 ],
                 [
-                  "Transportation LP",
-                  "Build, freight and tariff costs."
+                  "Claude",
+                  "Anything else goes to Claude, with personal details masked first."
                 ],
                 [
-                  "Mixed-integer model",
-                  "Which rail centers to build."
+                  "Gate",
+                  "Claude&rsquo;s answer is a proposal, never a write. Rules check every proposal."
                 ],
                 [
-                  "Plan",
-                  "The cheapest way to make and move every car."
+                  "Record",
+                  "What passes goes to a test copy first. What is still in doubt comes to me."
                 ]
               ],
-              "label": "Flow: course data, then SQLite, then the transportation LP, then the mixed-integer model, then the plan"
+              "label": "Flow: doors, then rules, then Claude, then the gate, then the record"
             }
           ]
         },
@@ -1189,21 +1189,24 @@
           "title": "The result",
           "blocks": [
             {
+              "p": "Known documents become records with no AI call. Claude is asked only on a doubt. The pattern is now a reusable skill, and a second pipeline was built on it."
+            },
+            {
               "stats": [
                 [
-                  "99.9%",
-                  "of the cost is manufacturing and tariffs."
+                  "100+",
+                  "rules check every proposal before anything is written."
                 ],
                 [
-                  "$1.09B",
-                  "a year, the optimal plan. No rail center pays back."
+                  "15 min",
+                  "between runs of the pipeline."
                 ]
               ]
             },
             {
               "note": [
-                "About the figure.",
-                "Re-solved in November 2026 with HiGHS on the course data, because the 2020 runs saved no plan."
+                "About the figures.",
+                "The rules were recounted on 30 November 2026. Documents processed and hours saved were never counted, so no figure is given."
               ]
             }
           ]
