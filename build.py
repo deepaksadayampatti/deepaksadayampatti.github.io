@@ -162,9 +162,8 @@ def block(b):
         return '<div class="col"><p class="para">%s</p></div>' % b["p"]
     if "ul" in b:
         return '<div class="col"><ul class="bul">%s</ul></div>' % "".join("<li>%s</li>" % x for x in b["ul"])
-    if "flow" in b:
-        steps = "".join('<li class="flow-box"><b>%s</b><span>%s</span></li>' % (t, s) for t, s in b["flow"])
-        return '<div class="col"><ol class="flow" aria-label="%s">%s</ol></div>' % (b["label"], steps)
+    if "diagram" in b:
+        return diagram(b["diagram"])
     if "split" in b:
         return '<div class="col"><div class="split">%s</div></div>' % "".join(
             '<div class="panel"><h3>%s</h3><ul class="bul">%s</ul></div>' % (h, "".join("<li>%s</li>" % x for x in items))
@@ -175,6 +174,24 @@ def block(b):
     if "note" in b:
         return '<div class="col"><p class="note"><strong>%s</strong> %s</p></div>' % tuple(b["note"])
     sys.exit("build: unknown block %s" % list(b))
+
+
+def diagram(d):
+    """A project's diagram, in the North Star's grammar: numbered steps left to right, a dashed box for a group,
+    one step outlined as my part, a strip for what runs underneath, and the result as the last box. Real text in
+    a list, so it reads aloud in order and turns to a column on a phone."""
+    def mark(x):
+        return '<em class="dia-mark">%s</em>' % x["mark"] if x.get("mark") else ""
+    steps = []
+    for n, s in enumerate(d["steps"], 1):
+        items = ('<ol class="dia-group">%s</ol>' % "".join("<li>%s</li>" % i for i in s["items"])) if s.get("items") else ""
+        steps.append('<li class="dia-step%s"><span class="dia-n" aria-hidden="true">%d</span>%s<b>%s</b><span>%s</span>%s</li>'
+                     % (" dia-key" if s.get("mark") else "", n, mark(s), s["name"], s["line"], items))
+    steps.append('<li class="dia-step dia-end"><b class="num">%s</b><span>%s</span></li>' % tuple(d["end"]))
+    base = d.get("base")
+    base = ('<p class="dia-base%s">%s%s</p>' % (" dia-key" if base.get("mark") else "", mark(base), base["text"])) if base else ""
+    return '<div class="wrap"><figure class="dia"><ol class="dia-row" aria-label="%s">%s</ol>%s</figure></div>' % (
+        d["label"], "".join(steps), base)
 
 
 def plain(s):

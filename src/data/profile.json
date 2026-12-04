@@ -365,34 +365,44 @@
               "p": "One pipeline on claims data, feeding referral models, feeding the maps and alerts that go to field teams."
             },
             {
-              "flow": [
-                [
-                  "Claims data",
-                  "Regular feeds."
+              "diagram": {
+                "label": "Architecture: claims data, then the Databricks pipeline run by Airflow, then referral models, then maps and alerts, ending in $0.5M a year",
+                "steps": [
+                  {
+                    "name": "Claims data",
+                    "line": "Monthly and weekly feeds, landed in AWS S3."
+                  },
+                  {
+                    "name": "Pipeline",
+                    "line": "Databricks, run by Airflow, on Delta Lake.",
+                    "items": [
+                      "Staging",
+                      "Transform",
+                      "Product"
+                    ]
+                  },
+                  {
+                    "name": "Referral models",
+                    "line": "Observed and predicted referrals, with machine learning."
+                  },
+                  {
+                    "name": "Maps and alerts",
+                    "line": "Referral flows and provider scoring, for field teams.",
+                    "mark": "My part"
+                  }
                 ],
-                [
-                  "Pipeline",
-                  "Databricks, Airflow and Delta Lake on AWS S3, with data quality checks."
+                "end": [
+                  "$0.5M",
+                  "a year in vendor costs ended."
                 ],
-                [
-                  "Referral models",
-                  "Observed and predicted referrals, with machine learning."
-                ],
-                [
-                  "Maps and alerts",
-                  "Provider-to-provider referral flows and provider scoring."
-                ],
-                [
-                  "Field teams",
-                  "Alerts delivered to field teams."
-                ]
-              ],
-              "label": "Flow: claims data, then the pipeline, then referral models, then maps and alerts, then field teams"
+                "base": {
+                  "text": "Underneath: data quality checks at every layer, releases through Jenkins and Git, monitoring in CloudWatch."
+                }
+              }
             },
             {
               "ul": [
                 "Releases through Jenkins and Git, so the business rules became ours to change.",
-                "Monitoring in CloudWatch.",
                 "Delivered in four steps: design, build, pilot, then full deployment."
               ]
             }
@@ -507,6 +517,34 @@
           "blocks": [
             {
               "p": "A reporting product on AWS, with Redshift, that redefined performance reporting for the client&rsquo;s US oncology business."
+            },
+            {
+              "diagram": {
+                "label": "Flow: six teams, then one roadmap, then the reporting product, then the oncology business, ending in $2M a year",
+                "steps": [
+                  {
+                    "name": "Six teams",
+                    "line": "Engineering, visualization, business, finance and my own."
+                  },
+                  {
+                    "name": "One roadmap",
+                    "line": "Set by me, as Product Owner of a 10-member team.",
+                    "mark": "My part"
+                  },
+                  {
+                    "name": "Reporting product",
+                    "line": "On AWS, with Redshift."
+                  },
+                  {
+                    "name": "US oncology business",
+                    "line": "Performance reporting they could rely on."
+                  }
+                ],
+                "end": [
+                  "$2M",
+                  "a year in staff-time savings."
+                ]
+              }
             }
           ]
         },
@@ -608,25 +646,35 @@
               "p": "A data catalog in Microsoft Purview, covering the path data takes from its source to the reports people read."
             },
             {
-              "flow": [
-                [
-                  "Source systems",
-                  "Operational databases."
+              "diagram": {
+                "label": "Flow: source systems, then the data lake, then the warehouse, then reports, with the Purview catalog across every step, ending in $2.5M a year",
+                "steps": [
+                  {
+                    "name": "Source systems",
+                    "line": "Operational databases."
+                  },
+                  {
+                    "name": "Data lake",
+                    "line": "Raw data, loaded by pipelines."
+                  },
+                  {
+                    "name": "Warehouse",
+                    "line": "Fact and dimension tables."
+                  },
+                  {
+                    "name": "Reports",
+                    "line": "The reports and dashboards people use."
+                  }
                 ],
-                [
-                  "Data lake",
-                  "Raw data, loaded by pipelines."
+                "end": [
+                  "$2.5M",
+                  "a year in staff-time savings."
                 ],
-                [
-                  "Warehouse",
-                  "Fact and dimension tables."
-                ],
-                [
-                  "Reports",
-                  "The reports and dashboards people use."
-                ]
-              ],
-              "label": "Flow: source systems, then the data lake, then the warehouse, then reports"
+                "base": {
+                  "text": "Across every step: the Purview catalog, with a data dictionary, lineage and a business glossary.",
+                  "mark": "My part"
+                }
+              }
             },
             {
               "ul": [
@@ -723,21 +771,33 @@
               "p": "A roadmap in three stages, building on the Purview data governance platform, with a response to each challenge across people, process and technology."
             },
             {
-              "flow": [
-                [
-                  "Establish the foundation",
-                  "Clear roles and ownership."
+              "diagram": {
+                "label": "Flow: interviews, then common challenges, then a roadmap in three stages, ending in $1M+ a year, projected",
+                "steps": [
+                  {
+                    "name": "Interviews",
+                    "line": "Across the department&rsquo;s functional areas."
+                  },
+                  {
+                    "name": "Common challenges",
+                    "line": "Finding, owning and managing data."
+                  },
+                  {
+                    "name": "Roadmap",
+                    "line": "People, process and technology, in three stages.",
+                    "mark": "My part",
+                    "items": [
+                      "Establish the foundation",
+                      "Enable scale",
+                      "Optimize and create value"
+                    ]
+                  }
                 ],
-                [
-                  "Enable scale",
-                  "Shared standards and practice."
-                ],
-                [
-                  "Optimize and create value",
-                  "Use cases tied to goals."
+                "end": [
+                  "$1M+",
+                  "a year in efficiency gains, projected."
                 ]
-              ],
-              "label": "Roadmap: establish the foundation, then enable scale, then optimize and create value"
+              }
             }
           ]
         },
@@ -827,29 +887,36 @@
               "p": "Every change follows the same five steps, and nothing merges until the gate is green."
             },
             {
-              "flow": [
-                [
-                  "Start",
-                  "The need, in plain words."
+              "diagram": {
+                "label": "Playbook: start, then plan, then build, then before merge, where I give each yes, then close",
+                "steps": [
+                  {
+                    "name": "Start",
+                    "line": "The need, in plain words."
+                  },
+                  {
+                    "name": "Plan",
+                    "line": "Reviewed before code."
+                  },
+                  {
+                    "name": "Build",
+                    "line": "Agents write the code in small steps."
+                  },
+                  {
+                    "name": "Before merge",
+                    "line": "Tests, a privacy scan and the rules. Then my yes.",
+                    "mark": "My part"
+                  },
+                  {
+                    "name": "Close",
+                    "line": "One lesson turned into a rule."
+                  }
                 ],
-                [
-                  "Plan",
-                  "What will be built and why, reviewed before code."
-                ],
-                [
-                  "Build",
-                  "Agents write the code in small steps."
-                ],
-                [
-                  "Before merge",
-                  "One required check: tests, a privacy scan and the rules."
-                ],
-                [
-                  "Close",
-                  "The work tidied, and one lesson turned into a rule."
+                "end": [
+                  "1,600+",
+                  "automated tests, run on every change."
                 ]
-              ],
-              "label": "Playbook: start, then plan, then build, then before merge, then close"
+              }
             },
             {
               "ul": [
@@ -965,25 +1032,35 @@
           "title": "What I built",
           "blocks": [
             {
-              "flow": [
-                [
-                  "Speech",
-                  "From the microphone, on a Mac or an iPhone."
+              "diagram": {
+                "label": "Flow: speech, then the speech model, then clean-up, then text, all on the device",
+                "steps": [
+                  {
+                    "name": "Speech",
+                    "line": "From the microphone, on a Mac or an iPhone."
+                  },
+                  {
+                    "name": "Speech model",
+                    "line": "Parakeet TDT 0.6B on Core ML."
+                  },
+                  {
+                    "name": "Clean-up",
+                    "line": "Scored over 182 made-up test sentences."
+                  },
+                  {
+                    "name": "Text",
+                    "line": "Typed where the cursor is."
+                  }
                 ],
-                [
-                  "Speech model",
-                  "Parakeet TDT 0.6B on Core ML, on the device."
+                "end": [
+                  "1.44%",
+                  "word error rate at 166x real-time speed."
                 ],
-                [
-                  "Clean-up",
-                  "Scored over 182 made-up test sentences."
-                ],
-                [
-                  "Text",
-                  "Typed where the cursor is."
-                ]
-              ],
-              "label": "Flow: speech, then the speech model, then clean-up, then text"
+                "base": {
+                  "text": "Every step runs on the device. Speech never leaves it.",
+                  "mark": "The point"
+                }
+              }
             }
           ]
         },
@@ -1057,6 +1134,38 @@
           "nav": "What I built",
           "title": "What I built",
           "blocks": [
+            {
+              "diagram": {
+                "label": "Flow: hard and soft rules, then an integer program, then warm starts, then a complete season",
+                "steps": [
+                  {
+                    "name": "Rules",
+                    "line": "Some can never break; others can bend, at a cost.",
+                    "items": [
+                      "Hard rules as constraints",
+                      "Soft rules priced by penalty variables"
+                    ]
+                  },
+                  {
+                    "name": "Integer program",
+                    "line": "Python and Gurobi.",
+                    "mark": "My part"
+                  },
+                  {
+                    "name": "Warm starts",
+                    "line": "Then fix and re-solve."
+                  },
+                  {
+                    "name": "Season",
+                    "line": "Every game with a date and a venue."
+                  }
+                ],
+                "end": [
+                  "1,230",
+                  "games in a complete NBA season, and 256 for the NFL."
+                ]
+              }
+            },
             {
               "ul": [
                 "Hard rules as constraints that every schedule must meet.",
@@ -1137,29 +1246,36 @@
           "title": "What I built",
           "blocks": [
             {
-              "flow": [
-                [
-                  "Doors",
-                  "Documents come in by folder or email."
+              "diagram": {
+                "label": "Flow: doors, then rules, then Claude, then the gate, then the record",
+                "steps": [
+                  {
+                    "name": "Doors",
+                    "line": "Documents come in by folder or email."
+                  },
+                  {
+                    "name": "Rules",
+                    "line": "A known layout is read with no AI at all."
+                  },
+                  {
+                    "name": "Claude",
+                    "line": "Anything else, with personal details masked first."
+                  },
+                  {
+                    "name": "Gate",
+                    "line": "100+ rules check every proposal.",
+                    "mark": "My part"
+                  },
+                  {
+                    "name": "Record",
+                    "line": "A test copy first. A doubt comes to me."
+                  }
                 ],
-                [
-                  "Rules",
-                  "A known layout is read by rules, with no AI at all."
-                ],
-                [
-                  "Claude",
-                  "Anything else goes to Claude, with personal details masked first."
-                ],
-                [
-                  "Gate",
-                  "Claude&rsquo;s answer is a proposal, never a write. Rules check every proposal."
-                ],
-                [
-                  "Record",
-                  "What passes goes to a test copy first. What is still in doubt comes to me."
+                "end": [
+                  "0",
+                  "AI calls for a known document."
                 ]
-              ],
-              "label": "Flow: doors, then rules, then Claude, then the gate, then the record"
+              }
             }
           ]
         },

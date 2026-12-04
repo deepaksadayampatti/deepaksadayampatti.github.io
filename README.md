@@ -29,7 +29,7 @@ That builds `src/` into `site/` (ignored by git), prints each page's weight, and
 ## Add a project
 
 1. Add one entry to `projects` in `src/data/profile.json`: copy an existing one and change it. `slug` names its address (`work/<slug>/`); `group` is `work` or `side`; `kind` is its kind of work (`data`, `platform`, `ai`, `opt`), kept as data, not a colour; `icon` is one of the icons in `build.py`; `next` names two other slugs for "Next project".
-2. Its page is made of `sections`, each a list of blocks: `p` (a paragraph), `ul` (a list), `flow` (steps with an `aria-label`), `split` (two panels), `stats` (big numbers) and `note`.
+2. Its page is made of `sections`, each a list of blocks: `p` (a paragraph), `ul` (a list), `diagram` (numbered steps with an `aria-label`, an optional group `items`, one step with a `mark` for my part, an `end` number and an optional `base` strip), `split` (two panels), `stats` (big numbers) and `note`.
 3. To link it from a role, add `[slug, label]` to that role's `projects`.
 4. Run `python3 build.py`, then `python3 checks/check_site.py --show-words` (on the Mac only). Read the page, and add any new words to `checks/allowed-words.txt`.
 
