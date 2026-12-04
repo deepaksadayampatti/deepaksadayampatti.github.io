@@ -8,7 +8,7 @@
     links    every link and file reference inside the site resolves, #fragments included; a bare "#"
              is allowed only on a link marked data-todo (Résumé and Email, until Deepak gives them);
              a link leaves the site only to his own contact links in src/data/profile.json (the mailto:
-             and LinkedIn); a link starting "/" or with the site's own address resolves from site/
+             and LinkedIn), his Medium pieces, and the GoatCounter script; a link starting "/" or with the site's own address resolves from site/
     words    every word a visitor can read (text, alt, aria-label, title, description) is on
              checks/allowed-words.txt. An allow-list, not a block-list: a new word fails until a person adds it.
     never    no page says he is job hunting: the phrases in NEVER stay off every page
@@ -40,7 +40,8 @@ _CONTACT, SITE_URL = _PROFILE["person"], _PROFILE["site"]["url"]
 NEVER = ("looking", "open to", "next role", "seeking", "available for")
 TOKENS = ("royal", "button", "band", "glow", "ink", "text", "muted", "page", "surface", "tint", "mid", "rail", "line")
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)")
-OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"]} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
+COUNTER = "https://gc.zgo.at/count.js"   # GoatCounter's script, the one outside file a page loads (his yes, Dec 4)
+OUTSIDE_OK = {"mailto:" + _CONTACT["email"], _CONTACT["linkedin"], COUNTER} | {w[2] for w in _PROFILE["writing"] if len(w) > 2 and w[2]}
 
 
 class Page(HTMLParser):
