@@ -294,6 +294,29 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 .contact .btns{margin-top:28px}
 .fine{margin:72px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 
+/* ---- the agents: four small agents along the foot of the home hero hand a token on, and the last lands on the stone.
+   Drawn in white on the hero; still unless motion is welcome, with a control to make them still ---- */
+.hero-in{z-index:1}
+.agents{position:absolute;left:0;bottom:0;width:100%;height:120px;pointer-events:none}
+.ag-l{fill:none;stroke:rgba(255,255,255,0.38);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ag-desk{stroke:rgba(255,255,255,0.14)}
+.ag-ant{fill:rgba(255,255,255,0.5)}
+.ag-eye{fill:rgba(255,255,255,0.75);transform-box:fill-box;transform-origin:center}
+.ag-core{fill:rgba(255,255,255,0.28)}
+.ag-t{stroke:rgba(255,255,255,0.6);stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:left center}
+.ag-wire{fill:none;stroke:rgba(255,255,255,0.12);stroke-width:1;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
+.ag-solid{fill:rgba(255,255,255,0.85)}
+.ag-ring{fill:none;stroke:rgba(255,255,255,0.6);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center}
+.ag-tok{fill:#FFFFFF;opacity:0}
+.still{display:none;position:absolute;right:16px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;
+  align-items:center;justify-content:center}
+.still input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.still:has(input:focus-visible){outline:2px solid #FFFFFF;outline-offset:-4px}
+.still-icon{width:10px;height:12px;border-left:3px solid rgba(255,255,255,0.6);border-right:3px solid rgba(255,255,255,0.6)}
+.still:hover .still-icon{border-color:#FFFFFF}
+.still:has(:checked) .still-icon{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;
+  border-color:transparent transparent transparent rgba(255,255,255,0.6)}
+
 /* ---- phone ---- */
 @media (max-width: 734px){
   .places,.bar .btn{display:none}
@@ -302,6 +325,7 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .menu-btn{display:inline-flex}
   #menu:target{display:block}
   .hero-in{padding-top:64px;padding-bottom:72px}
+  .home .hero-in{padding-bottom:128px}
   .hero-row{gap:48px}
   .hero-words,.glance{flex-basis:300px}
   body{font-size:18px}
@@ -351,6 +375,7 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   body{font-size:11pt;background:#ffffff;color:#000000}
   .bar,.skip,.btns,.back,.toc,.more,.go,.role-links,.contact .btns{display:none !important}
   .hero{background:#ffffff;color:#000000}
+  .agents,.still{display:none}
   .hero-in,.hero-project .hero-in{padding:0 0 12pt}
   .lit{background:#ffffff;box-shadow:none;border:1px solid var(--line)}
   .wrap,.col{max-width:none;padding-left:0;padding-right:0}
@@ -373,6 +398,43 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .hero-in > :nth-child(2){animation-delay:0.08s}
   .hero-in > :nth-child(3){animation-delay:0.16s}
   @keyframes arrive{from{opacity:0;translate:0 16px}}
+
+  /* The agents: one 10 s round. Each agent's turn is 2.5 s: its antenna takes the token, it thinks and types,
+     then sends the token on along its wire. The fourth sends it to the stone, which rings. */
+  .still{display:flex}
+  .agents *{animation-duration:10s;animation-iteration-count:infinite;animation-fill-mode:both}
+  .ag1 *,.ag-tok1,.ag-wire:nth-of-type(2){animation-delay:-7.5s}
+  .ag2 *,.ag-tok2,.ag-wire:nth-of-type(3){animation-delay:-5s}
+  .ag3 *,.ag-tok3,.ag-wire:nth-of-type(4){animation-delay:-2.5s}
+  .ag-ant{animation-name:ag-take}
+  .ag-core{animation-name:ag-think}
+  .ag-t{animation-name:ag-type0;animation-timing-function:var(--ease)}
+  .ag-t1{animation-name:ag-type1}
+  .ag-t2{animation-name:ag-type2}
+  .ag-tok{animation-name:ag-send}
+  .ag-tok0{offset-path:path("M222 93 Q313 14 405 39")}
+  .ag-tok1{offset-path:path("M462 93 Q553 14 645 39")}
+  .ag-tok2{offset-path:path("M702 93 Q793 14 885 39")}
+  .ag-tok3{offset-path:path("M942 93 Q978 14 1015 92")}
+  .ag-wire{animation-name:ag-lit}
+  .ag-ring{animation-name:ag-ring;animation-timing-function:var(--ease)}
+  .ag-solid{animation-name:ag-land}
+  .agents .ag-eye{animation:ag-blink 5.2s infinite}
+  .ag1 .ag-eye{animation-duration:6.1s;animation-delay:-2s}
+  .ag2 .ag-eye{animation-duration:4.7s;animation-delay:-3.4s}
+  .ag3 .ag-eye{animation-duration:5.8s;animation-delay:-1.1s}
+  .hero:has(#still:checked) .agents *{animation-play-state:paused}
+  @keyframes ag-take{0%{fill:#FFFFFF}10%,100%{fill:rgba(255,255,255,0.5)}}
+  @keyframes ag-think{0%{fill:rgba(255,255,255,0.28)}3%,12%{fill:rgba(255,255,255,0.85)}16%,100%{fill:rgba(255,255,255,0.28)}}
+  @keyframes ag-type0{0%,2%{transform:scaleX(0)}6%,100%{transform:scaleX(1)}}
+  @keyframes ag-type1{0%,5%{transform:scaleX(0)}9%,100%{transform:scaleX(1)}}
+  @keyframes ag-type2{0%,8%{transform:scaleX(0)}12%,100%{transform:scaleX(1)}}
+  @keyframes ag-send{0%,13.9%{opacity:0;offset-distance:0%}14%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+    25%{opacity:1;offset-distance:100%}25.1%,100%{opacity:0;offset-distance:100%}}
+  @keyframes ag-lit{0%,13%{stroke:rgba(255,255,255,0.12)}15%,24%{stroke:rgba(255,255,255,0.4)}27%,100%{stroke:rgba(255,255,255,0.12)}}
+  @keyframes ag-ring{0%{opacity:0.8;transform:scale(1)}22%,100%{opacity:0;transform:scale(3.2)}}
+  @keyframes ag-land{0%{fill:#FFFFFF}12%,100%{fill:rgba(255,255,255,0.85)}}
+  @keyframes ag-blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(0.1)}}
 
   @supports (animation-timeline: view()){
     /* Each heading, card, role and skill group rises into place as it enters. translate, not transform,
