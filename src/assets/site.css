@@ -59,6 +59,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 .eyebrow{margin:0 0 14px;font-family:var(--mono);line-height:1.5;font-size:15px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--royal)}
 .h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(30px,1.6vw + 22px,42px);line-height:1.1;letter-spacing:-0.022em}
 .group-h{margin:64px 0 18px;font-size:17px;font-weight:600}
+.group-h .ico{vertical-align:-2px;margin-right:7px;color:var(--royal)} /* the one ribbon, by Recognition */
 .ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .chev{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
   transition:transform 0.25s var(--ease)}
