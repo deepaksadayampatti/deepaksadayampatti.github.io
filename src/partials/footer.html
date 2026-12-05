@@ -1,7 +1,7 @@
 <footer id="contact" class="wrap contact" aria-labelledby="contact-h">
 <h2 class="eyebrow" id="contact-h">Contact</h2>
-<a class="mail" href="mailto:{{email}}">{{email}}</a>
-{{> pills-contact}}
+<p class="print-mail">{{email}}</p>
+{{> pills}}
 <p class="fine">{{> signature}}</p>
 <script>(()=>{const s=document.querySelector('.sig');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('sign');new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6)s.classList.add('signed');else if(!e.isIntersecting)s.classList.remove('signed')},{threshold:[0,.6]}).observe(s)})()</script>
 </footer>

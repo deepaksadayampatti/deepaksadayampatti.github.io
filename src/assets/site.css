@@ -393,9 +393,7 @@ section[id],footer[id]{scroll-margin-top:56px}
 /* ---- contact ---- */
 .contact{padding-top:0;padding-bottom:88px}
 main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
-.mail{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:600;font-size:clamp(21px,4.4vw + 4px,48px);
-  line-height:1.15;letter-spacing:-0.028em;text-decoration:none;overflow-wrap:anywhere;transition:color 0.2s var(--ease)}
-.mail:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--royal);text-underline-offset:6px}
+.print-mail{display:none}
 .contact .btns{margin-top:28px}
 .fine{margin:72px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 /* his signature, drawn from Allura (OFL, assets/fonts); it writes itself left to right each time the footer comes into view, and resets out of sight */
@@ -495,8 +493,7 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
   .stats b{font-size:30pt}
   .card{min-height:0;transform:none !important;box-shadow:none !important}
   .contact{padding:12pt 0 0}
-  .mail{font-size:14pt}
-  .mail::after{content:none}
+  .print-mail{display:block;margin:0;font-size:14pt}
   .fine{margin-top:12pt}
 }
 
@@ -564,7 +561,7 @@ main:has(> .hero:last-child) + .contact{padding-top:var(--sec)}
 }
 
 /* ---- indigo leads: the band, the labels, titles and links; headings stay ink ---- */
-.what h3,.card-title,.stats b,.mail{color:var(--royal)}
+.what h3,.card-title,.stats b{color:var(--royal)}
 .mark{background:var(--button)}
 
 /* the diagram turns to a column before its boxes get cramped; the line of step names, which the cards repeat, steps aside */
