@@ -2,7 +2,8 @@
 <h2 class="eyebrow" id="contact-h">Contact</h2>
 <a class="mail" href="mailto:{{email}}">{{email}}</a>
 {{> pills-contact}}
-<p class="fine">{{name}}. Richmond, Virginia.</p>
+<p class="fine">{{> signature}}</p>
+<script>(()=>{const s=document.querySelector('.sig');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('sign');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){s.classList.add('signed');o.disconnect()}},{threshold:.6}).observe(s)})()</script>
 </footer>
 </body>
 </html>
