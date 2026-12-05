@@ -149,7 +149,7 @@ documentation done driven drivers drop dropped explained explaining exposing ext
 fold follow forecast formula framework future general google's grouped groups he hospital incidents income
 introduced items itself javascript joining junior knn layers leaders length let like linked load log lowest
 maintained makers managed mapping mentored microsoft's modeled monitored multi multiple networks notebooks
-older onto oracle's organisation's outcomes output packaged packages pdfs phases pivot planned player players
+older onto oracle's organization's outcomes output packaged packages pdfs phases pivot planned player players
 possible predict predicting presenting queries query questions rating ratings rdds releasing reliable
 replacements responses results retrospectives revenue rise rolling room root rows sales scans scheduler
 scoped score scroll seaborn search seasonal served services several sharing similar software spark splits

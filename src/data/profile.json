@@ -79,7 +79,7 @@
     },
     {
       "title": "Decision Scientist",
-      "employer": "Mu Sigma Inc.",
+      "employer": "Mu Sigma",
       "dates": "June 2016 &ndash; October 2018",
       "place": "Bangalore, India",
       "line": "Analytics for the engineering and program teams of an online advertising platform. Trainee Decision Scientist until October 2017.",
@@ -813,10 +813,10 @@
       "kind": "ai",
       "icon": "layers",
       "tag": "Independent · AI Agents",
-      "title": "Life OS, a personal system run by AI agents",
-      "line": "Built in Python, Swift and TypeScript, with written rules and a gate on every merge.",
-      "result": "Every change gated by CI, with 1,600+ automated tests and a five-step playbook.",
-      "basis": "Counts as of November 2026.",
+      "title": "Life OS: AI agents that run my personal admin",
+      "line": "AI agents that keep track of paperwork, bills and to-dos, so nothing is left to memory. Built in Python, Swift and TypeScript.",
+      "result": "1,600+ automated tests check every change before it is accepted.",
+      "basis": "Counted in November 2026.",
       "kicker": "Independent · AI Agents",
       "lede": "<b>A system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, a person&rsquo;s admin and open loops were held in the head.",
       "summary": [
@@ -917,7 +917,7 @@
             {
               "note": [
                 "About the figures.",
-                "Counts as of November 2026. The repository is private, and it holds made-up data only."
+                "Counted in November 2026. The repository is private, and it holds made-up data only."
               ]
             }
           ]
@@ -1149,10 +1149,10 @@
       "kind": "ai",
       "icon": "doc",
       "tag": "Independent · AI Agents",
-      "title": "Document intake: rules first, Claude second, a person for the doubt",
-      "line": "Rules read what they know. Claude reads the rest. A person settles the doubt.",
-      "result": "Known documents become records with no AI call.",
-      "basis": "Rules recounted on 30 November 2026.",
+      "title": "Document intake: paperwork into clean records",
+      "line": "Fixed rules read familiar documents, Claude reads the rest, and anything unclear comes to me to decide.",
+      "result": "Familiar documents are recorded with no AI at all.",
+      "basis": "100+ checks, counted on 30 November 2026.",
       "kicker": "Independent · AI Agents",
       "lede": "<b>An AI reads the paperwork, but rules decide what gets written.</b> It arrives by post, email and download.",
       "summary": [
