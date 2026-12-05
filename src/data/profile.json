@@ -85,7 +85,7 @@
       "line": "Analytics for the engineering and program teams of an online advertising platform. Trainee Decision Scientist until October 2017.",
       "bullets": [
         "Built a Random Forest churn model in Python on 600+ features, leading a team of 4.",
-        "Ran an A/B test on a new ad feature and recommended the Go/No Go decision.",
+        "Ran an A/B test on a new ad feature and recommended a go/no-go decision.",
         "Designed a SQL-fed Power BI dashboard for 3 publishers that cut Program Managers&rsquo; review time."
       ],
       "projects": []
@@ -623,7 +623,7 @@
           "title": "The problem",
           "blocks": [
             {
-              "p": "People across the department spent hours finding answers. Finding the right data for an answer took too long."
+              "p": "People across the department spent hours finding the right data to answer a question."
             }
           ]
         },
@@ -668,7 +668,7 @@
             {
               "ul": [
                 "A data dictionary, data lineage and an endorsed business glossary in Purview.",
-                "Thousands of tables catalogued across the enterprise databases.",
+                "Thousands of tables cataloged across the enterprise databases.",
                 "Alongside it, I build Informatica pipelines and enterprise dashboards myself."
               ]
             }
@@ -818,7 +818,7 @@
       "result": "1,600+ automated tests check every change before it is accepted.",
       "basis": "Counted in November 2026.",
       "kicker": "Independent · AI Agents",
-      "lede": "<b>A system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, a person&rsquo;s admin and open loops were held in the head.",
+      "lede": "<b>A system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, admin and open loops lived in one person&rsquo;s head.",
       "summary": [
         [
           "My role",
@@ -892,7 +892,7 @@
                 "A written rulebook the agents read first.",
                 "An MCP server with 8 tools, and a plugin of 11 skills for agent work.",
                 "5 scheduled jobs, with a drift check that compares the job list with what is running.",
-                "Intake pipelines: rules read known templates, Claude reads the rest, and every proposal is checked against 100 rules and staged before it is written."
+                "Intake pipelines: rules read known templates, Claude reads the rest, and every proposal is checked against 100+ rules and staged before it is written."
               ]
             }
           ]
@@ -937,7 +937,7 @@
       "title": "An on-device dictation app",
       "line": "A Parakeet speech model on Core ML, with a clean-up scorer over 182 test sentences. Shipped through TestFlight.",
       "result": "1.44% word error rate at 166x real-time speed on LibriSpeech.",
-      "basis": "On LibriSpeech, on an M5 Mac.",
+      "basis": "Measured on an M5 Mac.",
       "kicker": "Independent · Mac and iPhone",
       "lede": "<b>Dictation that runs on the device, so speech never leaves it.</b>",
       "summary": [
@@ -965,7 +965,7 @@
           "title": "The problem",
           "blocks": [
             {
-              "p": "Replace a paid dictation app with one that runs on the device and keeps speech private."
+              "p": "The aim: replace a paid dictation app with one that runs on the device and keeps speech private."
             }
           ]
         },
@@ -1037,12 +1037,12 @@
       "group": "side",
       "kind": "opt",
       "icon": "cal",
-      "tag": "Independent · Optimization",
+      "tag": "Master&rsquo;s Coursework · Optimization",
       "title": "NBA and NFL schedule optimization",
       "line": "Integer programs in Python and Gurobi, with hard rules, priced soft rules and warm starts.",
       "result": "Complete schedules for a 256-game NFL season and a 1,230-game NBA season.",
       "basis": "Master&rsquo;s coursework, solved in Gurobi.",
-      "kicker": "Independent · Optimization · Master&rsquo;s Coursework",
+      "kicker": "Master&rsquo;s Coursework · Optimization",
       "lede": "<b>Integer programs that produce complete seasons.</b> A season schedule must meet hard rules and should meet many soft ones.",
       "summary": [
         [
@@ -1191,10 +1191,10 @@
           "blocks": [
             {
               "diagram": {
-                "label": "Flow: doors, then rules, then Claude, then the gate, then the record",
+                "label": "Flow: inputs, then rules, then Claude, then the gate, then the record",
                 "steps": [
                   {
-                    "name": "Doors",
+                    "name": "Inputs",
                     "line": "Documents come in by folder or email."
                   },
                   {
@@ -1211,7 +1211,7 @@
                   },
                   {
                     "name": "Record",
-                    "line": "A test copy first. A doubt comes to me."
+                    "line": "Written to a test copy first. Anything uncertain comes to me."
                   }
                 ],
                 "end": [
@@ -1228,7 +1228,7 @@
           "title": "The result",
           "blocks": [
             {
-              "p": "Known documents become records with no AI call. Claude is asked only on a doubt. The pattern is now a reusable skill, and a second pipeline was built on it."
+              "p": "Known documents become records with no AI call. Claude is called only for unfamiliar documents. The pattern is now a reusable skill, and a second pipeline was built on it."
             },
             {
               "stats": [
