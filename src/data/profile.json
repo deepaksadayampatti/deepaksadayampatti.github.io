@@ -362,7 +362,7 @@
         ],
         [
           "Team",
-          "Four data engineers, off site, and a client-facing team."
+          "Four offsite data engineers and a client-facing team."
         ],
         [
           "Time",
@@ -436,7 +436,7 @@
             },
             {
               "ul": [
-                "Releases through Jenkins and Git, so the business rules became ours to change.",
+                "Releases through Jenkins and Git, giving the client control of its business rules.",
                 "Delivered in four steps: design, build, pilot, then full deployment."
               ]
             }
@@ -532,7 +532,7 @@
                   },
                   {
                     "name": "One roadmap",
-                    "line": "Set by me, as Product Owner of a 10-member team."
+                    "line": "Set as Product Owner of a 10-member team."
                   },
                   {
                     "name": "Reporting product",
@@ -818,7 +818,7 @@
       "result": "1,600+ automated tests check every change before it is accepted.",
       "basis": "Counted in November 2026.",
       "kicker": "Independent · AI Agents",
-      "lede": "<b>A system of AI agents to close every open loop, with written rules and a gate on every merge.</b> Before it, admin and open loops lived in one person&rsquo;s head.",
+      "lede": "<b>A system of AI agents that tracks every unfinished task, with written rules and a required check on every change.</b> Before it, admin and unfinished tasks were tracked from memory.",
       "summary": [
         [
           "My role",
@@ -844,7 +844,7 @@
           "title": "The problem",
           "blocks": [
             {
-              "p": "Admin, paperwork and open loops pile up, and they live in one person&rsquo;s head. The aim is simple to say: close every open loop."
+              "p": "Admin, paperwork and unfinished tasks pile up, and keeping track of them falls to one person&rsquo;s memory. The aim: leave no task unfinished."
             }
           ]
         },
@@ -858,7 +858,7 @@
             },
             {
               "diagram": {
-                "label": "Playbook: start, then plan, then build, then before merge, where I give each yes, then close",
+                "label": "Playbook: start, then plan, then build, then review, where I approve each change, then close",
                 "steps": [
                   {
                     "name": "Start",
@@ -873,12 +873,12 @@
                     "line": "Agents write the code in small steps."
                   },
                   {
-                    "name": "Before merge",
-                    "line": "Tests, a privacy scan and the rules. Then my yes."
+                    "name": "Review",
+                    "line": "Tests, a privacy scan and the written rules, then my approval."
                   },
                   {
                     "name": "Close",
-                    "line": "One lesson turned into a rule."
+                    "line": "Each lesson becomes a written rule."
                   }
                 ],
                 "end": [
@@ -917,7 +917,7 @@
             {
               "note": [
                 "About the figures.",
-                "Counted in November 2026. The repository is private, and it holds made-up data only."
+                "Counted in November 2026. The repository is private, and it holds synthetic data only."
               ]
             }
           ]
@@ -943,7 +943,7 @@
       "summary": [
         [
           "My role",
-          "Product and evaluation."
+          "Product design and model evaluation."
         ],
         [
           "Platform",
@@ -965,7 +965,7 @@
           "title": "The problem",
           "blocks": [
             {
-              "p": "The aim: replace a paid dictation app with one that runs on the device and keeps speech private."
+              "p": "The goal was to replace a paid dictation app with one that runs on the device and keeps speech private."
             }
           ]
         },
@@ -988,7 +988,7 @@
                   },
                   {
                     "name": "Clean-up",
-                    "line": "Scored over 182 made-up test sentences."
+                    "line": "Scored over 182 synthetic test sentences."
                   },
                   {
                     "name": "Text",
@@ -1069,7 +1069,7 @@
           "title": "The problem",
           "blocks": [
             {
-              "p": "Every game needs a date and a venue. Some rules can never break; others can bend, at a cost."
+              "p": "Every game needs a date and a venue. Some rules are fixed; others can be relaxed, at a cost."
             }
           ]
         },
@@ -1084,7 +1084,7 @@
                 "steps": [
                   {
                     "name": "Rules",
-                    "line": "Some can never break; others can bend, at a cost.",
+                    "line": "Some are fixed; others can be relaxed, at a cost.",
                     "items": [
                       "Hard rules as constraints",
                       "Soft rules priced by penalty variables"
@@ -1096,7 +1096,7 @@
                   },
                   {
                     "name": "Warm starts",
-                    "line": "Then fix and re-solve."
+                    "line": "Start from a good schedule, then fix parts and re-solve."
                   },
                   {
                     "name": "Season",
@@ -1154,7 +1154,7 @@
       "result": "Familiar documents are recorded with no AI at all.",
       "basis": "100+ rules, counted on 30 November 2026.",
       "kicker": "Independent · AI Agents",
-      "lede": "<b>An AI reads the paperwork, but rules decide what gets written.</b> It arrives by post, email and download.",
+      "lede": "<b>An AI reads the paperwork, but rules decide what gets written.</b> Paperwork arrives by post, email and download.",
       "summary": [
         [
           "My role",
@@ -1180,7 +1180,7 @@
           "title": "The problem",
           "blocks": [
             {
-              "p": "Keeping one clean record of each document took hours of copying, and mistakes were easy. I did not want an AI quietly guessing."
+              "p": "Keeping one clean record of each document took hours of copying, and mistakes were easy. An AI that guessed without checks was not acceptable."
             }
           ]
         },
