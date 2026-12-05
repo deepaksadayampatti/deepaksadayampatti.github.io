@@ -54,10 +54,10 @@ call calls figures formal issues matched mine missed nights over suggested sweep
 
 # v3 (Nov 30): the home page and the eight project pages, read in full. Employer, school and place names
 # are his, with his yes to naming his employers; his name and email are his own.
-about abu act ad advertising affected against agile aim airflow alone  analysis analyst analytics anna
+about abu act ad advertising affected against agile aim airflow alone analysis analyst analytics anna
 annual another application appreciation arcgis architect architecture areas arrived article assets assistant
 august automated average award aws bachelor backlog bangalore based be being bend better bi bias binary both
-bought break bring budget building canada candidate car cars cases catalog cataloging catalogs catalogued
+bought break bring budget building canada candidate car cars cases catalog cataloging catalogs
 center centers chain challenge challenges cheaper cheapest checking chennai chicago churn ci claims clean
 clear client client's cloudwatch coding cognitive collaboration colour com community compares complete
 constraints consultants contact context control core council counties course coursework covering covers
@@ -119,8 +119,8 @@ workflows
 # The hero line (Dec 4, his yes in chat).
 too
 # The picture descriptions (Dec 4, his yes in chat).
-tag flag milestones rising road sound turning wave centre joined bars trend
-alert map pin providers days fixtures marked routes shipment warehouses
+tag flag milestones rising road sound turning wave joined bars trend
+alert map pin providers days marked routes shipment warehouses
 
 # Document intake and the trimmed work pages (his yes, Dec 4)
 answer arrives asked become but claude's common copy copying counted department's details document documents doors doubt download easy filed gets given guessing keeping know layout layouts long managing masked min minutes mistakes operational owning paper pattern pointed processed projection quietly recounted regular reusable right roles row settles shared sheets skill thousands took want
@@ -159,4 +159,5 @@ workshop
 designer
 monitor
 workflow
-spot  # Spot Award, Mu Sigma 2017 (his yes, Dec 4)
+spot # Spot Award, Mu Sigma 2017 (his yes, Dec 4)
+acceptable accepted approve bills calendar cataloged dos falls familiar findable giving goal grades guessed keep leave memory offsite organization question relaxed scrolling synthetic track tracked tracks uncertain unfamiliar unfinished
