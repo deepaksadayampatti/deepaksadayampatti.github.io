@@ -47,6 +47,7 @@ ICONS = {
     "pin": _p("M20 10c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 0 1 16 0z") + '<circle cx="12" cy="10" r="2.8"></circle>',
     "chart": _p("M5 20v-6") + _p("M12 20V4") + _p("M19 20V10"),
     "db": '<ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse>' + _p("M20 12c0 1.66-3.6 3-8 3s-8-1.34-8-3") + _p("M4 5.5v13c0 1.66 3.6 3 8 3s8-1.34 8-3v-13"),
+    "award": '<circle cx="12" cy="8" r="6"></circle>' + _p("m15.5 12.9 1.5 8.5a.5.5 0 0 1-.8.5l-3.6-2.7a1 1 0 0 0-1.2 0l-3.6 2.7a.5.5 0 0 1-.8-.5l1.5-8.5"),
     "compass": '<circle cx="12" cy="12" r="9.5"></circle>' + _p("m16 8-2.1 5.9L8 16l2.1-5.9z"),
     "layers": _p("m12 2.5 9.5 4.75L12 12 2.5 7.25z") + _p("m2.5 12 9.5 4.75L21.5 12") + _p("m2.5 16.75 9.5 4.75 9.5-4.75"),
     "mic": '<rect x="9" y="2" width="6" height="12" rx="3"></rect>' + _p("M18.5 11a6.5 6.5 0 0 1-13 0") + _p("M12 17.5V22") + _p("M8.5 22h7"),
@@ -537,7 +538,7 @@ def build():
             "title": E(meta["title"]), "description": E(meta["description"]),
             "head_meta": head_meta(rel, meta), "body_class": meta.get("body", ""),
             "name": CONTACT["name"], "email": CONTACT["email"], "chev": CHEV,
-            "icon_email": icon("email", 17), "resume_nav": resume_nav(root),
+            "icon_email": icon("email", 17), "icon_award": icon("award", 16), "resume_nav": resume_nav(root),
             "places": places_part(root, str(rel), "nl"), "menu_places": places_part(root, str(rel), "sheet-link"), "count": NUMBER.get(len(PROJECTS), str(len(PROJECTS))).capitalize(),
         }
         dest = OUT / rel
