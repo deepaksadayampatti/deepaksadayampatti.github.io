@@ -492,7 +492,7 @@ def render(text, settings, depth=0):
     drawn = {"work-cards": lambda: cards_part("work", root), "side-cards": lambda: cards_part("side", root),
              "roles": lambda: roles_part(root), "education": lambda: rows_part("education", tile="cap"),
              "recognition": awards_part, "writing": lambda: rows_part("writing", tile="doc"),
-             "skills": skills_part, "pills": lambda: pills_part(root), "pills-contact": lambda: pills_part(root, email=False)}
+             "skills": skills_part, "pills": lambda: pills_part(root)}
 
     def include(m):
         name = m.group(1)
