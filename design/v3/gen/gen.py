@@ -133,7 +133,7 @@ def glance(phone):
     rows = [("Now", "Senior Data Analyst, Virginia Department of Taxation"),
             ("Before", "Senior Data Scientist, TheMathCompany. Decision Scientist, Mu Sigma"),
             ("Education", "MS, Data Analytics Engineering, George Mason University"),
-            ("Based in", "Richmond, Virginia")]
+            ("Based in", "McLean, Virginia")]
     out = ""
     for i, (k, v) in enumerate(rows):
         bt = "" if i == 0 else " border-top: 1px solid " + LINE + ";"
